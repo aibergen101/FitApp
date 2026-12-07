@@ -1,0 +1,46 @@
+<Window x:Class="FitApp.Views.AddFoodWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource L_Nutrition_AddFood}" Width="600" Height="680"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize"
+        Background="{DynamicResource SurfaceBrush}" FontFamily="Segoe UI" FontSize="14">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <WrapPanel x:Name="MealPanel"/>
+        <DockPanel Grid.Row="1" Margin="0,6,0,8">
+            <Button DockPanel.Dock="Right" Content="{DynamicResource L_Nutrition_CustomFood}" Style="{StaticResource SecondaryButton}" Click="Custom_Click" Margin="8,0,0,0"/>
+            <TextBox x:Name="SearchBox" TextChanged="Search_Changed"/>
+        </DockPanel>
+        <ListBox x:Name="List" Grid.Row="2" SelectionChanged="List_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
+                        <TextBlock Text="{Binding Per100}" FontSize="12" Opacity="0.75" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="{DynamicResource L_Field_Grams}" Style="{StaticResource Sub}"/>
+                <TextBox x:Name="GramsBox" Text="100" TextChanged="Grams_Changed" Margin="0,4,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="PreviewText" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Bottom"/>
+        </Grid>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="{DynamicResource L_Common_Cancel}" Style="{StaticResource SecondaryButton}" IsCancel="True" MinWidth="100" Margin="0,0,8,0"/>
+            <Button Content="{DynamicResource L_Common_Add}" IsDefault="True" MinWidth="100" Click="Add_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

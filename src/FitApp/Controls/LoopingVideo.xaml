@@ -1,0 +1,13 @@
+<UserControl x:Class="FitApp.Controls.LoopingVideo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="LeftToRight">
+    <!-- Videos never mirror in Arabic (RTL) mode, so FlowDirection is fixed to LeftToRight. -->
+    <Grid>
+        <Border x:Name="Placeholder" Background="{DynamicResource Surface2Brush}" CornerRadius="{DynamicResource ControlRadius}">
+            <TextBlock Text="{DynamicResource L_NoVideo}" Style="{StaticResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <MediaElement x:Name="Player" LoadedBehavior="Manual" UnloadedBehavior="Close" IsMuted="True"
+                      Stretch="Uniform" MediaEnded="Player_MediaEnded" MediaOpened="Player_MediaOpened"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FitApp</RootNamespace>
+    <AssemblyName>FitApp</AssemblyName>
+    <ApplicationIcon>Assets\Images\app.ico</ApplicationIcon>
+    <!-- Lets the project also compile on Linux/macOS build agents (it still runs only on Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- LiveCharts pulls a few .NET Framework-only helper packages; they work fine on .NET 8 WPF. -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.11" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Videos are played from disk by MediaElement, so they are copied next to the .exe. -->
+    <Content Include="Assets\Videos\*.mp4">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Assets\Images\*.png" />
+    <EmbeddedResource Include="Data\Seed\*.json" />
+  </ItemGroup>
+
+</Project>

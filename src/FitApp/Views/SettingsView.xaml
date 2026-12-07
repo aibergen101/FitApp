@@ -1,0 +1,39 @@
+<UserControl x:Class="FitApp.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" MaxWidth="760" HorizontalAlignment="Left">
+            <TextBlock Text="{DynamicResource L_Nav_Settings}" Style="{StaticResource H1}" Margin="8,8,8,0"/>
+            <TextBlock Text="{DynamicResource L_Settings_Instant}" Style="{StaticResource Sub}" Margin="8,2,8,8"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource L_Settings_Theme}" Style="{StaticResource H2}"/>
+                    <WrapPanel x:Name="ThemePanel"/>
+                    <TextBlock Text="{DynamicResource L_Settings_ThemeHint}" Style="{StaticResource Sub}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource L_Settings_Units}" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{DynamicResource L_Field_Weight}" Style="{StaticResource FieldLabel}"/>
+                    <WrapPanel x:Name="WeightUnitPanel"/>
+                    <TextBlock Text="{DynamicResource L_Field_Height}" Style="{StaticResource FieldLabel}"/>
+                    <WrapPanel x:Name="HeightUnitPanel"/>
+                    <TextBlock Text="{DynamicResource L_Settings_UnitsHint}" Style="{StaticResource Sub}"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource L_Settings_Language}" Style="{StaticResource H2}"/>
+                    <WrapPanel x:Name="LanguagePanel"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource L_Settings_About}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="AboutText" Style="{StaticResource Sub}"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

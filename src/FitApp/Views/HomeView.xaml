@@ -1,0 +1,95 @@
+<UserControl x:Class="FitApp.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+            <TextBlock x:Name="Greeting" Style="{StaticResource H1}" Margin="8,8,8,0"/>
+            <TextBlock x:Name="DateText" Style="{StaticResource Sub}" Margin="8,2,8,8"/>
+
+            <!-- Three ways to train -->
+            <UniformGrid Columns="3">
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Bottom" x:Name="StartPlannedButton" Content="{DynamicResource L_Home_Start}" Click="StartPlanned_Click" Margin="0,12,0,0"/>
+                        <StackPanel>
+                            <TextBlock Text="📅" FontSize="26"/>
+                            <TextBlock Text="{DynamicResource L_Home_TodaysWorkout}" Style="{StaticResource H3}" Margin="0,6,0,4"/>
+                            <TextBlock x:Name="PlannedText" Style="{StaticResource Sub}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Bottom" x:Name="StartSavedButton" Content="{DynamicResource L_Home_Start}" Click="StartSaved_Click" Margin="0,12,0,0"/>
+                        <StackPanel>
+                            <TextBlock Text="💾" FontSize="26"/>
+                            <TextBlock Text="{DynamicResource L_Home_SavedWorkout}" Style="{StaticResource H3}" Margin="0,6,0,8"/>
+                            <ComboBox x:Name="TemplateCombo" DisplayMemberPath="Name"/>
+                            <TextBlock x:Name="NoTemplatesText" Text="{DynamicResource L_Home_NoSaved}" Style="{StaticResource Sub}" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Bottom" Content="{DynamicResource L_Home_Start}" Style="{StaticResource SecondaryButton}" Click="StartEmpty_Click" Margin="0,12,0,0"/>
+                        <StackPanel>
+                            <TextBlock Text="➕" FontSize="26"/>
+                            <TextBlock Text="{DynamicResource L_Home_EmptyWorkout}" Style="{StaticResource H3}" Margin="0,6,0,4"/>
+                            <TextBlock Text="{DynamicResource L_Home_EmptyHint}" Style="{StaticResource Sub}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Calories and water today -->
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{DynamicResource L_Home_LogFood}" Style="{StaticResource GhostButton}" Click="LogFood_Click"/>
+                            <TextBlock Text="{DynamicResource L_Home_CaloriesToday}" Style="{StaticResource H3}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="CaloriesText" Style="{StaticResource Big}" Margin="0,6,0,8"/>
+                        <ProgressBar x:Name="CaloriesBar"/>
+                        <TextBlock x:Name="MacrosText" Style="{StaticResource Sub}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource L_Home_WaterToday}" Style="{StaticResource H3}"/>
+                        <TextBlock x:Name="WaterText" Style="{StaticResource Big}" Margin="0,6,0,8"/>
+                        <ProgressBar x:Name="WaterBar" Foreground="{DynamicResource Chart6Brush}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="+250 ml" Style="{StaticResource SecondaryButton}" Tag="250" Click="Water_Click" Padding="10,6" Margin="0,0,6,0"/>
+                            <Button Content="+500 ml" Style="{StaticResource SecondaryButton}" Tag="500" Click="Water_Click" Padding="10,6"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Recent workouts -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource L_Home_Recent}" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="NoRecentText" Text="{DynamicResource L_Home_NoRecent}" Style="{StaticResource Sub}" Visibility="Collapsed"/>
+                    <ItemsControl x:Name="RecentList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Stats}" Style="{StaticResource Sub}"/>
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Notes}" Style="{StaticResource Sub}" FontStyle="Italic" Margin="0,4,0,0"
+                                                   Visibility="{Binding NotesVisibility}"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

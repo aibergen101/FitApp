@@ -1,0 +1,99 @@
+<UserControl x:Class="FitApp.Views.NutritionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+            <DockPanel Margin="8">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="‹" Style="{StaticResource SecondaryButton}" Click="Prev_Click" Padding="14,6"/>
+                    <Button Content="{DynamicResource L_Common_Today}" Style="{StaticResource SecondaryButton}" Click="Today_Click" Margin="6,0" Padding="14,6"/>
+                    <Button Content="›" Style="{StaticResource SecondaryButton}" Click="Next_Click" Padding="14,6"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource L_Nav_Nutrition}" Style="{StaticResource H1}"/>
+                    <TextBlock x:Name="DateText" Style="{StaticResource Sub}"/>
+                </StackPanel>
+            </DockPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Meals -->
+                <ItemsControl x:Name="MealsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Content="{DynamicResource L_Nutrition_AddFood}" Style="{StaticResource SecondaryButton}"
+                                                Padding="12,6" Click="AddFood_Click" Tag="{Binding Meal}"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource H3}" FontSize="17"/>
+                                            <TextBlock Text="{Binding Summary}" Style="{StaticResource Sub}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                    <ItemsControl ItemsSource="{Binding Entries}" Margin="0,8,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <DockPanel Margin="0,4">
+                                                    <Button DockPanel.Dock="Right" Content="✕" Style="{StaticResource IconButton}" Click="DeleteEntry_Click" Tag="{Binding Id}"/>
+                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Macros}" Style="{StaticResource Sub}" Margin="10,0" VerticalAlignment="Center"/>
+                                                    <TextBlock VerticalAlignment="Center">
+                                                        <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/>
+                                                        <Run Text="{Binding Grams, Mode=OneWay}" Foreground="{DynamicResource SubtextBrush}"/>
+                                                    </TextBlock>
+                                                </DockPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel Grid.Column="1">
+                    <!-- Daily totals -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel x:Name="TotalsPanel">
+                            <TextBlock Text="{DynamicResource L_Nutrition_DailyTotals}" Style="{StaticResource H2}"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- Water tracker -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource L_Nutrition_Water}" Style="{StaticResource H2}"/>
+                            <TextBlock x:Name="WaterText" Style="{StaticResource Big}" FontSize="24"/>
+                            <TextBlock x:Name="WaterGoalText" Style="{StaticResource Sub}" Margin="0,2,0,8"/>
+                            <WrapPanel x:Name="Glasses" Margin="0,0,0,8" FlowDirection="LeftToRight"/>
+                            <WrapPanel>
+                                <Button Content="+250 ml" Style="{StaticResource SecondaryButton}" Tag="250" Click="Water_Click" Padding="10,6" Margin="0,0,6,6"/>
+                                <Button Content="+500 ml" Style="{StaticResource SecondaryButton}" Tag="500" Click="Water_Click" Padding="10,6" Margin="0,0,6,6"/>
+                                <Button Content="{DynamicResource L_Nutrition_UndoWater}" Style="{StaticResource GhostButton}" Click="UndoWater_Click" Margin="0,0,0,6"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <!-- Vitamins and minerals -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel x:Name="VitaminsPanel">
+                            <TextBlock Text="{DynamicResource L_Nutrition_Vitamins}" Style="{StaticResource H2}"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- Ready meal plan -->
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource L_Nutrition_MealPlan}" Style="{StaticResource H2}"/>
+                            <TextBlock x:Name="PlanHint" Style="{StaticResource Sub}" Margin="0,0,0,8"/>
+                            <StackPanel x:Name="PlanPanel"/>
+                            <Button x:Name="ShowPlanButton" Content="{DynamicResource L_Nutrition_ShowPlan}" Style="{StaticResource SecondaryButton}"
+                                    Click="ShowPlan_Click" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

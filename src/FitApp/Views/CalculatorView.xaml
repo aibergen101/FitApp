@@ -1,0 +1,83 @@
+<UserControl x:Class="FitApp.Views.CalculatorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+            <TextBlock Text="{DynamicResource L_Calc_Title}" Style="{StaticResource H1}" Margin="8,8,8,0"/>
+            <TextBlock Text="{DynamicResource L_Calc_Subtitle}" Style="{StaticResource Sub}" Margin="8,2,8,8"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource L_Field_Sex}" Style="{StaticResource FieldLabel}"/>
+                        <WrapPanel x:Name="SexPanel"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource L_Field_Age}" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="AgeBox" TextChanged="Input_Changed"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock x:Name="HeightLabel" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="HeightBox" TextChanged="Input_Changed"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock x:Name="WeightLabel" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="WeightBox" TextChanged="Input_Changed"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{DynamicResource L_Field_Activity}" Style="{StaticResource FieldLabel}"/>
+                        <WrapPanel x:Name="ActivityPanel"/>
+                        <TextBlock Text="{DynamicResource L_Field_Goal}" Style="{StaticResource FieldLabel}"/>
+                        <WrapPanel x:Name="GoalPanel"/>
+                        <Button Content="{DynamicResource L_Calc_UseProfile}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"
+                                Margin="0,10,0,0" Click="UseProfile_Click"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource L_Calc_Results}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{DynamicResource L_Calc_DailyCalories}" Style="{StaticResource Sub}"/>
+                        <TextBlock x:Name="KcalText" Style="{StaticResource Big}" FontSize="40" Foreground="{DynamicResource AccentBrush}"/>
+                        <TextBlock x:Name="BmrText" Style="{StaticResource Sub}" Margin="0,0,0,12"/>
+                        <UniformGrid Columns="3">
+                            <Border Background="{DynamicResource Surface2Brush}" CornerRadius="{DynamicResource ControlRadius}" Padding="12" Margin="0,0,6,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource L_Macro_Protein}" Style="{StaticResource Sub}"/>
+                                    <TextBlock x:Name="ProteinText" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Chart1Brush}"/>
+                                    <TextBlock x:Name="ProteinPct" Style="{StaticResource Sub}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Surface2Brush}" CornerRadius="{DynamicResource ControlRadius}" Padding="12" Margin="3,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource L_Macro_Carbs}" Style="{StaticResource Sub}"/>
+                                    <TextBlock x:Name="CarbsText" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Chart3Brush}"/>
+                                    <TextBlock x:Name="CarbsPct" Style="{StaticResource Sub}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource Surface2Brush}" CornerRadius="{DynamicResource ControlRadius}" Padding="12" Margin="6,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource L_Macro_Fat}" Style="{StaticResource Sub}"/>
+                                    <TextBlock x:Name="FatText" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Chart4Brush}"/>
+                                    <TextBlock x:Name="FatPct" Style="{StaticResource Sub}"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                        <TextBlock x:Name="WaterText" Margin="0,14,0,0"/>
+                        <TextBlock x:Name="BmiText" Margin="0,6,0,0"/>
+                        <TextBlock Text="{DynamicResource L_Calc_Method}" Style="{StaticResource Sub}" FontSize="12" Margin="0,16,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
