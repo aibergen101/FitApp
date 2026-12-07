@@ -19,8 +19,8 @@ public static class DbSeeder
 
     public static void Initialize()
     {
+        EnsureCompatibleDatabase();
         using var db = new AppDbContext();
-        db.Database.EnsureCreated();
 
         var exercises = Load<List<SeedExercise>>("exercises.json");
         foreach (var e in exercises) Defaults[e.Key] = (e.Sets, e.Reps);
@@ -64,6 +64,55 @@ public static class DbSeeder
             }
         }
         db.SaveChanges();
+    }
+
+    /// <summary>
+    /// Creates the database, or replaces one whose tables don't match this version of the app
+    /// (for example a fitapp.db left by an older build). The old file is kept as a renamed backup.
+    /// </summary>
+    private static void EnsureCompatibleDatabase()
+    {
+        using (var db = new AppDbContext())
+        {
+            db.Database.EnsureCreated();
+            if (SchemaMatches(db)) return;
+        }
+
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        string backup = $"{AppDbContext.DatabasePath}.old-{DateTime.Now:yyyyMMdd-HHmmss}";
+        File.Move(AppDbContext.DatabasePath, backup);
+        foreach (var suffix in new[] { "-wal", "-shm" })
+            if (File.Exists(AppDbContext.DatabasePath + suffix)) File.Delete(AppDbContext.DatabasePath + suffix);
+
+        using var fresh = new AppDbContext();
+        fresh.Database.EnsureCreated();
+    }
+
+    /// <summary>Runs a tiny query against every table; an old or foreign schema throws "no such table/column".</summary>
+    private static bool SchemaMatches(AppDbContext db)
+    {
+        try
+        {
+            _ = db.Users.Select(x => new { x.Id, x.Username, x.PasswordHash, x.PasswordSalt, x.Theme, x.Language, x.WeightUnit, x.HeightUnit, x.TargetWeightKg, x.WantsReadyMealPlan }).FirstOrDefault();
+            _ = db.AppSettings.FirstOrDefault();
+            _ = db.Exercises.FirstOrDefault();
+            _ = db.ExerciseTexts.FirstOrDefault();
+            _ = db.Foods.FirstOrDefault();
+            _ = db.MealEntries.FirstOrDefault();
+            _ = db.WaterEntries.FirstOrDefault();
+            _ = db.WeightEntries.FirstOrDefault();
+            _ = db.WorkoutTemplates.FirstOrDefault();
+            _ = db.TemplateExercises.FirstOrDefault();
+            _ = db.PlannedWorkouts.FirstOrDefault();
+            _ = db.WorkoutSessions.FirstOrDefault();
+            _ = db.SessionExercises.FirstOrDefault();
+            _ = db.SetEntries.FirstOrDefault();
+            return true;
+        }
+        catch (Microsoft.Data.Sqlite.SqliteException)
+        {
+            return false;
+        }
     }
 
     private static T Load<T>(string file)
