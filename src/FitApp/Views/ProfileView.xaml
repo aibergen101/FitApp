@@ -28,10 +28,6 @@
 
                         <TextBlock Text="{DynamicResource L_Field_FullName}" Style="{StaticResource FieldLabel}"/>
                         <TextBox x:Name="NameBox"/>
-                        <TextBlock Text="{DynamicResource L_Field_Sex}" Style="{StaticResource FieldLabel}"/>
-                        <WrapPanel x:Name="SexPanel"/>
-                        <TextBlock Text="{DynamicResource L_Field_BirthDate}" Style="{StaticResource FieldLabel}"/>
-                        <c:BirthDateInput x:Name="BirthPicker" SelectedDateChanged="Birth_Changed" HorizontalAlignment="Left"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition/>
@@ -55,22 +51,30 @@
                         </Grid>
                         <TextBlock Text="{DynamicResource L_Field_Goal}" Style="{StaticResource FieldLabel}"/>
                         <WrapPanel x:Name="GoalPanel"/>
-                        <TextBlock Text="{DynamicResource L_Field_Experience}" Style="{StaticResource FieldLabel}"/>
-                        <WrapPanel x:Name="ExperiencePanel"/>
-                        <TextBlock Text="{DynamicResource L_Field_Activity}" Style="{StaticResource FieldLabel}"/>
-                        <WrapPanel x:Name="ActivityPanel"/>
-                        <TextBlock Text="{DynamicResource L_Field_DaysPerWeek}" Style="{StaticResource FieldLabel}"/>
-                        <WrapPanel x:Name="DaysPanel"/>
-                        <TextBlock Text="{DynamicResource L_Field_WorkoutPlanPref}" Style="{StaticResource FieldLabel}"/>
-                        <WrapPanel x:Name="WorkoutPrefPanel">
-                            <RadioButton Style="{StaticResource Chip}" GroupName="pwp" Tag="ready" Content="{DynamicResource L_Pref_ReadyWorkout}"/>
-                            <RadioButton Style="{StaticResource Chip}" GroupName="pwp" Tag="own" Content="{DynamicResource L_Pref_OwnWorkout}"/>
-                        </WrapPanel>
-                        <TextBlock Text="{DynamicResource L_Field_MealPlanPref}" Style="{StaticResource FieldLabel}"/>
-                        <WrapPanel x:Name="MealPrefPanel">
-                            <RadioButton Style="{StaticResource Chip}" GroupName="pmp" Tag="ready" Content="{DynamicResource L_Pref_ReadyMeal}"/>
-                            <RadioButton Style="{StaticResource Chip}" GroupName="pmp" Tag="own" Content="{DynamicResource L_Pref_OwnMeal}"/>
-                        </WrapPanel>
+                        <!-- Rarely changed answers, hidden until asked for -->
+                        <Button x:Name="MoreButton" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="More_Click"/>
+                        <StackPanel x:Name="MorePanel" Visibility="Collapsed">
+                            <TextBlock Text="{DynamicResource L_Field_Sex}" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel x:Name="SexPanel"/>
+                            <TextBlock Text="{DynamicResource L_Field_BirthDate}" Style="{StaticResource FieldLabel}"/>
+                            <c:BirthDateInput x:Name="BirthPicker" SelectedDateChanged="Birth_Changed" HorizontalAlignment="Left"/>
+                            <TextBlock Text="{DynamicResource L_Field_Experience}" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel x:Name="ExperiencePanel"/>
+                            <TextBlock Text="{DynamicResource L_Field_Activity}" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel x:Name="ActivityPanel"/>
+                            <TextBlock Text="{DynamicResource L_Field_DaysPerWeek}" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel x:Name="DaysPanel"/>
+                            <TextBlock Text="{DynamicResource L_Field_WorkoutPlanPref}" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel x:Name="WorkoutPrefPanel">
+                                <RadioButton Style="{StaticResource Chip}" GroupName="pwp" Tag="ready" Content="{DynamicResource L_Pref_ReadyWorkout}"/>
+                                <RadioButton Style="{StaticResource Chip}" GroupName="pwp" Tag="own" Content="{DynamicResource L_Pref_OwnWorkout}"/>
+                            </WrapPanel>
+                            <TextBlock Text="{DynamicResource L_Field_MealPlanPref}" Style="{StaticResource FieldLabel}"/>
+                            <WrapPanel x:Name="MealPrefPanel">
+                                <RadioButton Style="{StaticResource Chip}" GroupName="pmp" Tag="ready" Content="{DynamicResource L_Pref_ReadyMeal}"/>
+                                <RadioButton Style="{StaticResource Chip}" GroupName="pmp" Tag="own" Content="{DynamicResource L_Pref_OwnMeal}"/>
+                            </WrapPanel>
+                        </StackPanel>
                         <CheckBox x:Name="RebuildPlanCheck" Content="{DynamicResource L_Profile_RebuildPlan}" Margin="0,12,0,0"/>
                         <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" Margin="0,10,0,0" Visibility="Collapsed"/>
                         <Button Content="{DynamicResource L_Common_Save}" HorizontalAlignment="Left" MinWidth="160" Margin="0,16,0,0" Click="Save_Click"/>
@@ -91,15 +95,17 @@
                     <!-- Change password -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource L_Profile_ChangePassword}" Style="{StaticResource H2}"/>
-                            <TextBlock Text="{DynamicResource L_Profile_CurrentPassword}" Style="{StaticResource FieldLabel}"/>
-                            <PasswordBox x:Name="CurrentPwd"/>
-                            <TextBlock Text="{DynamicResource L_Profile_NewPassword}" Style="{StaticResource FieldLabel}"/>
-                            <PasswordBox x:Name="NewPwd"/>
-                            <TextBlock Text="{DynamicResource L_Field_ConfirmPassword}" Style="{StaticResource FieldLabel}"/>
-                            <PasswordBox x:Name="ConfirmPwd"/>
-                            <TextBlock x:Name="PwdMessage" Margin="0,8,0,0" Visibility="Collapsed"/>
-                            <Button Content="{DynamicResource L_Profile_UpdatePassword}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="Password_Click"/>
+                            <Button x:Name="PasswordToggle" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Click="PasswordToggle_Click"/>
+                            <StackPanel x:Name="PasswordPanel" Visibility="Collapsed">
+                                <TextBlock Text="{DynamicResource L_Profile_CurrentPassword}" Style="{StaticResource FieldLabel}"/>
+                                <PasswordBox x:Name="CurrentPwd"/>
+                                <TextBlock Text="{DynamicResource L_Profile_NewPassword}" Style="{StaticResource FieldLabel}"/>
+                                <PasswordBox x:Name="NewPwd"/>
+                                <TextBlock Text="{DynamicResource L_Field_ConfirmPassword}" Style="{StaticResource FieldLabel}"/>
+                                <PasswordBox x:Name="ConfirmPwd"/>
+                                <TextBlock x:Name="PwdMessage" Margin="0,8,0,0" Visibility="Collapsed"/>
+                                <Button Content="{DynamicResource L_Profile_UpdatePassword}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="Password_Click"/>
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>

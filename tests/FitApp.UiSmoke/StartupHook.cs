@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -159,6 +160,7 @@ internal static class StartupHook
         }
 
         ThemeManager.Apply(AppTheme.Performance);
+        await CheckProfile(shell);
         foreach (var lang in Enum.GetValues<AppLanguage>())
         {
             Loc.Apply(lang);
@@ -224,6 +226,58 @@ internal static class StartupHook
             Check(Repo.Exercises(db).Count(e => !e.IsCustom) == 24, "The exercise list does not have 24 built-in exercises");
         }
     }
+
+    /// <summary>The extra fields and the password form start hidden, open and close with their buttons, and saving keeps hidden answers.</summary>
+    private static async Task CheckProfile(ShellView shell)
+    {
+        shell.Go("Profile");
+        await Task.Delay(300);
+        var profile = Descendants<ProfileView>(shell).First();
+        foreach (var (button, panel) in new[] { ("MoreButton", "MorePanel"), ("PasswordToggle", "PasswordPanel") })
+        {
+            var fields = Named<StackPanel>(profile, panel);
+            Check(!fields.IsVisible, $"{panel} does not start hidden");
+            Click(profile, button);
+            await Task.Delay(300);
+            Check(fields.IsVisible, $"{button} did not open {panel}");
+        }
+        Shot("15-profile-open");
+        Click(profile, "MoreButton");
+        Click(profile, "PasswordToggle");
+        await Task.Delay(300);
+        Check(!Named<StackPanel>(profile, "MorePanel").IsVisible && !Named<StackPanel>(profile, "PasswordPanel").IsVisible, "The profile fields did not close again");
+
+        var before = HiddenAnswers();
+        var closed = Task.Run(CloseMessageBox);
+        Invoke(profile, "Save_Click");
+        Check(await closed, "Saving the profile did not confirm");
+        Check(before == HiddenAnswers(), "Saving the profile changed a hidden answer");
+    }
+
+    private static string HiddenAnswers()
+    {
+        using var db = new AppDbContext();
+        var u = db.Users.Find(Session.UserId)!;
+        return $"{u.Sex} {u.BirthDate:d} {u.Experience} {u.ActivityLevel} {u.TrainingDaysPerWeek} {u.WantsReadyWorkoutPlan} {u.WantsReadyMealPlan}";
+    }
+
+    /// <summary>Closes the next Windows message box of the app. False if none opens within 10 seconds.</summary>
+    private static bool CloseMessageBox()
+    {
+        for (int i = 0; i < 50; i++)
+        {
+            Thread.Sleep(200);
+            var box = FindWindow("#32770", "FitApp");
+            if (box != IntPtr.Zero) return PostMessage(box, 0x0010 /* WM_CLOSE */, IntPtr.Zero, IntPtr.Zero);
+        }
+        return false;
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern IntPtr FindWindow(string className, string title);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern bool PostMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
 
     private static void CheckBirthDate(BirthDateInput input)
     {

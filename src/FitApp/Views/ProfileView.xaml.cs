@@ -36,10 +36,24 @@ public partial class ProfileView : UserControl
         Ui.Check(WorkoutPrefPanel, u.WantsReadyWorkoutPlan ? "ready" : "own");
         Ui.Check(MealPrefPanel, u.WantsReadyMealPlan ? "ready" : "own");
 
+        Expand(MoreButton, MorePanel, false);
+        Expand(PasswordToggle, PasswordPanel, false);
+
         _photoPath = u.PhotoPath;
         ShowPhoto();
         _ready = true;
         Recalculate();
+    }
+
+    private void More_Click(object sender, RoutedEventArgs e) => Expand(MoreButton, MorePanel, !MorePanel.IsVisible);
+    private void PasswordToggle_Click(object sender, RoutedEventArgs e) => Expand(PasswordToggle, PasswordPanel, !PasswordPanel.IsVisible);
+
+    /// <summary>Shows or hides a group of fields and updates the text and arrow of its button.</summary>
+    private void Expand(Button button, UIElement panel, bool open)
+    {
+        panel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        string text = button == PasswordToggle ? "Profile_ChangePassword" : open ? "Profile_ShowLess" : "Profile_ShowMore";
+        button.Content = $"{Loc.T(text)}  {(open ? "▴" : "▾")}";
     }
 
     private void ShowPhoto()
@@ -112,7 +126,7 @@ public partial class ProfileView : UserControl
         if (!TryRead(out var cm, out var kg, out var age) || cm < 100 || cm > 250) { ShowError(Loc.T("Err_Height")); return; }
         if (kg < 30 || kg > 300) { ShowError(Loc.T("Err_Weight")); return; }
         if (!Units.TryParse(TargetBox.Text, out var target) || Units.DisplayToKg(target) < 30 || Units.DisplayToKg(target) > 300) { ShowError(Loc.T("Err_Weight")); return; }
-        if (age < 10 || age > 100) { ShowError(Loc.T("Err_BirthDate")); return; }
+        if (age < 10 || age > 100) { Expand(MoreButton, MorePanel, true); ShowError(Loc.T("Err_BirthDate")); return; }
 
         var old = Session.User!;
         // Keep the stored metric value when the displayed number was not changed, so no rounding drift.
