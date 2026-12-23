@@ -2,8 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ===== Text ===== -->
+    <!-- No Foreground here: text takes the color of its window or button (e.g. AccentTextBrush on accent buttons). -->
     <Style TargetType="TextBlock">
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
     <Style x:Key="H1" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
@@ -238,7 +238,8 @@
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
                         <ContentPresenter IsHitTestVisible="False" Margin="10,6,28,6" VerticalAlignment="Center"
                                           Content="{TemplateBinding SelectionBoxItem}"
-                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
                         <!-- Placeholder (the Tag text) while nothing is selected -->
                         <TextBlock x:Name="Hint" Text="{TemplateBinding Tag}" Visibility="Collapsed" IsHitTestVisible="False" Margin="10,6,28,6"
                                    VerticalAlignment="Center" TextWrapping="NoWrap" Foreground="{DynamicResource SubtextBrush}"/>

@@ -98,6 +98,7 @@ public static class Ui
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ResizeMode = ResizeMode.NoResize,
             Background = (Brush)Application.Current.Resources["SurfaceBrush"],
+            Foreground = (Brush)Application.Current.Resources["TextBrush"],
             FlowDirection = Loc.Flow,
             FontFamily = new FontFamily("Segoe UI"),
             ShowInTaskbar = false,

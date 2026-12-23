@@ -131,7 +131,7 @@ public partial class CalendarView : UserControl
             }
             if (date == DateTime.Today && !done && p.WorkoutTemplate != null)
             {
-                var start = new Button { Content = Loc.T("Cal_StartToday"), Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(6, 0, 0, 0) };
+                var start = new Button { Content = Loc.T("Cal_StartToday"), VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(10, 5, 10, 5), Margin = new Thickness(6, 0, 0, 0) };
                 start.Click += (_, _) => ShellView.Current?.StartWorkout(WorkoutSessionView.FromTemplate(p.WorkoutTemplate, p.Id));
                 DockPanel.SetDock(start, Dock.Right);
                 row.Children.Add(start);

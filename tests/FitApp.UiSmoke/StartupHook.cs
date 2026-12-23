@@ -71,6 +71,7 @@ internal static class StartupHook
         Check(main.Top >= area.Top - 1 && main.Left >= area.Left - 1 && main.Left + main.ActualWidth <= area.Right + 1
               && main.Top + main.ActualHeight <= area.Bottom + 1, "The window does not fit on the screen");
         Check(ThemeManager.Current == AppTheme.Performance, "Performance is not the default theme");
+        CheckVideoPlays(Navigator.Host!.Content, "welcome");
         Shot("01-welcome");
 
         // Sign up through the real form
@@ -140,6 +141,10 @@ internal static class StartupHook
                 await Task.Delay(page is "Progress" or "Exercises" ? 2500 : 400);
                 Shot($"10-{theme}-{page}");
                 if (page == "Progress") CheckChartBackground(shell, theme);
+                if (page == "Exercises") CheckVideoPlays(shell, "exercise");
+                if (page == "Home")
+                    Check(Descendants<TextBlock>(Descendants<System.Windows.Controls.ComboBox>(shell).First()).All(t => !t.Text.Contains("FitApp.")),
+                        "The saved workout list shows a class name");
             }
         }
 
@@ -198,6 +203,10 @@ internal static class StartupHook
             Check(Math.Abs(got.R - want.R) + Math.Abs(got.G - want.G) + Math.Abs(got.B - want.B) < 12, $"{name} background in {theme} is {got}, expected {want}");
         }
     }
+
+    /// <summary>The video opened, so Windows can decode it (yuv444p files, for example, only show "No video").</summary>
+    private static void CheckVideoPlays(object root, string what)
+        => Check(Descendants<MediaElement>((DependencyObject)root).First().NaturalVideoWidth > 0, $"The {what} video did not open");
 
     private static Task AnswerLogout(ShellView shell, string answerKey)
         => WithDialog<Window>(() => Invoke(shell, "Logout_Click"), async dlg =>

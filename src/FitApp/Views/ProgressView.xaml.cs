@@ -24,6 +24,7 @@ public partial class ProgressView : UserControl
     public ProgressView()
     {
         InitializeComponent();
+        MuscleChart.SizeChanged += (_, _) => FitDonut();
         WeightUnitText.Text = Units.WeightLabel;
         Load();
     }
@@ -121,10 +122,10 @@ public partial class ProgressView : UserControl
         {
             Name = Loc.Enum(p.group),
             Values = [p.sets],
-            InnerRadius = 55,
             Fill = new SolidColorPaint(Sk(Palette[(int)p.group % Palette.Length])),
             Stroke = new SolidColorPaint(Sk("Surface"), 2),
         }).ToArray();
+        FitDonut();
         MuscleChart.Background = ThemeManager.Brush("Surface");
         MuscleChart.LegendPosition = LegendPosition.Hidden;
         MuscleChart.TooltipTextPaint = new SolidColorPaint(Sk("Text"));
@@ -189,5 +190,12 @@ public partial class ProgressView : UserControl
         Repo.LogWeight(Units.DisplayToKg(v));
         TodayWeightBox.Text = "";
         Load();
+    }
+
+    /// <summary>Keeps the ring equally thick at any window size.</summary>
+    private void FitDonut()
+    {
+        double inner = 0.3 * Math.Min(MuscleChart.ActualWidth, MuscleChart.ActualHeight);
+        foreach (var slice in MuscleChart.Series.OfType<PieSeries<int>>()) slice.InnerRadius = inner;
     }
 }
