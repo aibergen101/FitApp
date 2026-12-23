@@ -48,7 +48,10 @@ public static class Repo
             .Where(t => t.UserId == Session.UserId).OrderBy(t => t.Name).ToList();
 
     public static List<Exercise> Exercises(AppDbContext db)
-        => db.Exercises.Include(e => e.Texts).Where(e => !e.IsCustom || e.UserId == Session.UserId).ToList();
+    {
+        var builtIn = DbSeeder.Defaults.Keys.ToList(); // leaves out exercises that only old workouts still use
+        return db.Exercises.Include(e => e.Texts).Where(e => e.IsCustom ? e.UserId == Session.UserId : builtIn.Contains(e.Key!)).ToList();
+    }
 
     public static List<WorkoutSession> Sessions(AppDbContext db, DateTime from, DateTime to)
         => db.WorkoutSessions.Include(s => s.Exercises).ThenInclude(e => e.Sets)
