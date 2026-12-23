@@ -195,7 +195,7 @@ public partial class ProgressView : UserControl
     /// <summary>Keeps the ring equally thick at any window size.</summary>
     private void FitDonut()
     {
-        double inner = 0.3 * Math.Min(MuscleChart.ActualWidth, MuscleChart.ActualHeight);
+        double inner = 0.22 * Math.Min(MuscleChart.ActualWidth, MuscleChart.ActualHeight);
         foreach (var slice in MuscleChart.Series.OfType<PieSeries<int>>()) slice.InnerRadius = inner;
     }
 }
