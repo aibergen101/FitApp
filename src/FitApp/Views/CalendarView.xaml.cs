@@ -86,7 +86,7 @@ public partial class CalendarView : UserControl
         {
             Margin = new Thickness(2),
             Padding = new Thickness(6, 4, 6, 4),
-            CornerRadius = new CornerRadius(6),
+            CornerRadius = (CornerRadius)FindResource("ControlRadius"),
             Background = ThemeManager.Brush(isSelected ? "Hover" : "Surface2"),
             BorderBrush = ThemeManager.Brush(isSelected ? "Accent" : "Border"),
             BorderThickness = new Thickness(isSelected ? 2 : 1),
@@ -170,7 +170,7 @@ public partial class CalendarView : UserControl
         {
             var card = new Border
             {
-                Background = ThemeManager.Brush("Surface2"), CornerRadius = new CornerRadius(8), Padding = new Thickness(12), Margin = new Thickness(0, 6, 0, 0),
+                Background = ThemeManager.Brush("Surface2"), CornerRadius = (CornerRadius)FindResource("ControlRadius"), Padding = new Thickness(12), Margin = new Thickness(0, 6, 0, 0),
             };
             var sp = new StackPanel();
             sp.Children.Add(new TextBlock { Text = "✓ " + s.Name, FontWeight = FontWeights.SemiBold, Foreground = ThemeManager.Brush("Success") });

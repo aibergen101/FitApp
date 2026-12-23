@@ -45,6 +45,4 @@
     <SolidColorBrush x:Key="Chart5Brush" Color="{StaticResource Chart5Color}"/>
     <SolidColorBrush x:Key="Chart6Brush" Color="{StaticResource Chart6Color}"/>
     <SolidColorBrush x:Key="ChartGridBrush" Color="{StaticResource ChartGridColor}"/>
-    <CornerRadius x:Key="CardRadius">12</CornerRadius>
-    <CornerRadius x:Key="ControlRadius">8</CornerRadius>
 </ResourceDictionary>
