@@ -88,12 +88,15 @@ public class Food
     public double Carbs { get; set; }
     public double Fat { get; set; }
     public double Fiber { get; set; }
-    public double VitaminA { get; set; }   // µg
-    public double VitaminC { get; set; }   // mg
-    public double VitaminD { get; set; }   // µg
-    public double Calcium { get; set; }    // mg
-    public double Iron { get; set; }       // mg
-    public double Potassium { get; set; }  // mg
+
+    // Not used by the app any more. Databases made by earlier versions have these as NOT NULL columns,
+    // so they stay mapped; otherwise saving a custom food there would fail.
+    public double VitaminA { get; set; }
+    public double VitaminC { get; set; }
+    public double VitaminD { get; set; }
+    public double Calcium { get; set; }
+    public double Iron { get; set; }
+    public double Potassium { get; set; }
 }
 
 public class MealEntry

@@ -8,13 +8,7 @@
   "protein": 31,
   "carbs": 0,
   "fat": 3.6,
-  "fiber": 0,
-  "vitaminA": 6,
-  "vitaminC": 0,
-  "vitaminD": 0.1,
-  "calcium": 15,
-  "iron": 1.0,
-  "potassium": 256
+  "fiber": 0
  },
  {
   "nameEn": "Beef, lean (cooked)",
@@ -25,13 +19,7 @@
   "protein": 26,
   "carbs": 0,
   "fat": 12,
-  "fiber": 0,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0.1,
-  "calcium": 18,
-  "iron": 2.6,
-  "potassium": 318
+  "fiber": 0
  },
  {
   "nameEn": "Salmon (cooked)",
@@ -42,13 +30,7 @@
   "protein": 22,
   "carbs": 0,
   "fat": 12,
-  "fiber": 0,
-  "vitaminA": 50,
-  "vitaminC": 0,
-  "vitaminD": 11,
-  "calcium": 15,
-  "iron": 0.3,
-  "potassium": 384
+  "fiber": 0
  },
  {
   "nameEn": "Tuna, canned in water",
@@ -59,13 +41,7 @@
   "protein": 26,
   "carbs": 0,
   "fat": 0.8,
-  "fiber": 0,
-  "vitaminA": 17,
-  "vitaminC": 0,
-  "vitaminD": 1.7,
-  "calcium": 11,
-  "iron": 1.0,
-  "potassium": 237
+  "fiber": 0
  },
  {
   "nameEn": "Turkey breast (cooked)",
@@ -76,13 +52,7 @@
   "protein": 30,
   "carbs": 0,
   "fat": 1,
-  "fiber": 0,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0.2,
-  "calcium": 10,
-  "iron": 0.7,
-  "potassium": 293
+  "fiber": 0
  },
  {
   "nameEn": "Egg (whole)",
@@ -93,13 +63,7 @@
   "protein": 12.6,
   "carbs": 0.7,
   "fat": 9.5,
-  "fiber": 0,
-  "vitaminA": 160,
-  "vitaminC": 0,
-  "vitaminD": 2.0,
-  "calcium": 56,
-  "iron": 1.8,
-  "potassium": 138
+  "fiber": 0
  },
  {
   "nameEn": "Egg white",
@@ -110,13 +74,7 @@
   "protein": 11,
   "carbs": 0.7,
   "fat": 0.2,
-  "fiber": 0,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 7,
-  "iron": 0.1,
-  "potassium": 163
+  "fiber": 0
  },
  {
   "nameEn": "Greek yogurt (plain)",
@@ -127,13 +85,7 @@
   "protein": 9,
   "carbs": 3.9,
   "fat": 5,
-  "fiber": 0,
-  "vitaminA": 27,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 100,
-  "iron": 0,
-  "potassium": 141
+  "fiber": 0
  },
  {
   "nameEn": "Milk (semi-skimmed)",
@@ -144,13 +96,7 @@
   "protein": 3.4,
   "carbs": 4.8,
   "fat": 1.8,
-  "fiber": 0,
-  "vitaminA": 46,
-  "vitaminC": 0,
-  "vitaminD": 1.0,
-  "calcium": 120,
-  "iron": 0,
-  "potassium": 150
+  "fiber": 0
  },
  {
   "nameEn": "Cottage cheese",
@@ -161,13 +107,7 @@
   "protein": 11,
   "carbs": 3.4,
   "fat": 4.3,
-  "fiber": 0,
-  "vitaminA": 37,
-  "vitaminC": 0,
-  "vitaminD": 0.1,
-  "calcium": 83,
-  "iron": 0.1,
-  "potassium": 104
+  "fiber": 0
  },
  {
   "nameEn": "White cheese (feta)",
@@ -178,13 +118,7 @@
   "protein": 14,
   "carbs": 4,
   "fat": 21,
-  "fiber": 0,
-  "vitaminA": 125,
-  "vitaminC": 0,
-  "vitaminD": 0.4,
-  "calcium": 493,
-  "iron": 0.7,
-  "potassium": 62
+  "fiber": 0
  },
  {
   "nameEn": "Cheddar cheese",
@@ -195,13 +129,7 @@
   "protein": 25,
   "carbs": 1.3,
   "fat": 33,
-  "fiber": 0,
-  "vitaminA": 265,
-  "vitaminC": 0,
-  "vitaminD": 0.6,
-  "calcium": 721,
-  "iron": 0.7,
-  "potassium": 98
+  "fiber": 0
  },
  {
   "nameEn": "Whey protein powder",
@@ -212,13 +140,7 @@
   "protein": 78,
   "carbs": 8,
   "fat": 5,
-  "fiber": 0,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 470,
-  "iron": 1.0,
-  "potassium": 600
+  "fiber": 0
  },
  {
   "nameEn": "Tofu",
@@ -229,13 +151,7 @@
   "protein": 8,
   "carbs": 1.9,
   "fat": 4.8,
-  "fiber": 0.3,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 350,
-  "iron": 5.4,
-  "potassium": 121
+  "fiber": 0.3
  },
  {
   "nameEn": "Lentils (cooked)",
@@ -246,13 +162,7 @@
   "protein": 9,
   "carbs": 20,
   "fat": 0.4,
-  "fiber": 7.9,
-  "vitaminA": 0,
-  "vitaminC": 1.5,
-  "vitaminD": 0,
-  "calcium": 19,
-  "iron": 3.3,
-  "potassium": 369
+  "fiber": 7.9
  },
  {
   "nameEn": "Chickpeas (cooked)",
@@ -263,13 +173,7 @@
   "protein": 8.9,
   "carbs": 27,
   "fat": 2.6,
-  "fiber": 7.6,
-  "vitaminA": 1,
-  "vitaminC": 1.3,
-  "vitaminD": 0,
-  "calcium": 49,
-  "iron": 2.9,
-  "potassium": 291
+  "fiber": 7.6
  },
  {
   "nameEn": "White rice (cooked)",
@@ -280,13 +184,7 @@
   "protein": 2.7,
   "carbs": 28,
   "fat": 0.3,
-  "fiber": 0.4,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 10,
-  "iron": 0.2,
-  "potassium": 35
+  "fiber": 0.4
  },
  {
   "nameEn": "Brown rice (cooked)",
@@ -297,13 +195,7 @@
   "protein": 2.7,
   "carbs": 26,
   "fat": 1,
-  "fiber": 1.6,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 3,
-  "iron": 0.6,
-  "potassium": 86
+  "fiber": 1.6
  },
  {
   "nameEn": "Bulgur (cooked)",
@@ -314,13 +206,7 @@
   "protein": 3.1,
   "carbs": 19,
   "fat": 0.2,
-  "fiber": 4.5,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 10,
-  "iron": 1.0,
-  "potassium": 68
+  "fiber": 4.5
  },
  {
   "nameEn": "Pasta (cooked)",
@@ -331,13 +217,7 @@
   "protein": 5.8,
   "carbs": 31,
   "fat": 0.9,
-  "fiber": 1.8,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 7,
-  "iron": 1.3,
-  "potassium": 44
+  "fiber": 1.8
  },
  {
   "nameEn": "Oats",
@@ -348,13 +228,7 @@
   "protein": 17,
   "carbs": 66,
   "fat": 7,
-  "fiber": 10.6,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 54,
-  "iron": 4.7,
-  "potassium": 429
+  "fiber": 10.6
  },
  {
   "nameEn": "Whole-wheat bread",
@@ -365,13 +239,7 @@
   "protein": 13,
   "carbs": 41,
   "fat": 3.4,
-  "fiber": 7,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 107,
-  "iron": 2.5,
-  "potassium": 248
+  "fiber": 7
  },
  {
   "nameEn": "White bread",
@@ -382,13 +250,7 @@
   "protein": 9,
   "carbs": 49,
   "fat": 3.2,
-  "fiber": 2.7,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 260,
-  "iron": 3.6,
-  "potassium": 115
+  "fiber": 2.7
  },
  {
   "nameEn": "Potato (boiled)",
@@ -399,13 +261,7 @@
   "protein": 1.9,
   "carbs": 20,
   "fat": 0.1,
-  "fiber": 1.8,
-  "vitaminA": 0,
-  "vitaminC": 13,
-  "vitaminD": 0,
-  "calcium": 5,
-  "iron": 0.3,
-  "potassium": 379
+  "fiber": 1.8
  },
  {
   "nameEn": "Sweet potato (baked)",
@@ -416,13 +272,7 @@
   "protein": 2,
   "carbs": 21,
   "fat": 0.2,
-  "fiber": 3.3,
-  "vitaminA": 961,
-  "vitaminC": 20,
-  "vitaminD": 0,
-  "calcium": 38,
-  "iron": 0.7,
-  "potassium": 475
+  "fiber": 3.3
  },
  {
   "nameEn": "Banana",
@@ -433,13 +283,7 @@
   "protein": 1.1,
   "carbs": 23,
   "fat": 0.3,
-  "fiber": 2.6,
-  "vitaminA": 3,
-  "vitaminC": 8.7,
-  "vitaminD": 0,
-  "calcium": 5,
-  "iron": 0.3,
-  "potassium": 358
+  "fiber": 2.6
  },
  {
   "nameEn": "Apple",
@@ -450,13 +294,7 @@
   "protein": 0.3,
   "carbs": 14,
   "fat": 0.2,
-  "fiber": 2.4,
-  "vitaminA": 3,
-  "vitaminC": 4.6,
-  "vitaminD": 0,
-  "calcium": 6,
-  "iron": 0.1,
-  "potassium": 107
+  "fiber": 2.4
  },
  {
   "nameEn": "Orange",
@@ -467,13 +305,7 @@
   "protein": 0.9,
   "carbs": 12,
   "fat": 0.1,
-  "fiber": 2.4,
-  "vitaminA": 11,
-  "vitaminC": 53,
-  "vitaminD": 0,
-  "calcium": 40,
-  "iron": 0.1,
-  "potassium": 181
+  "fiber": 2.4
  },
  {
   "nameEn": "Strawberries",
@@ -484,13 +316,7 @@
   "protein": 0.7,
   "carbs": 7.7,
   "fat": 0.3,
-  "fiber": 2,
-  "vitaminA": 1,
-  "vitaminC": 59,
-  "vitaminD": 0,
-  "calcium": 16,
-  "iron": 0.4,
-  "potassium": 153
+  "fiber": 2
  },
  {
   "nameEn": "Dates",
@@ -501,13 +327,7 @@
   "protein": 2.5,
   "carbs": 75,
   "fat": 0.4,
-  "fiber": 8,
-  "vitaminA": 0,
-  "vitaminC": 0.4,
-  "vitaminD": 0,
-  "calcium": 39,
-  "iron": 1.0,
-  "potassium": 656
+  "fiber": 8
  },
  {
   "nameEn": "Grapes",
@@ -518,13 +338,7 @@
   "protein": 0.7,
   "carbs": 18,
   "fat": 0.2,
-  "fiber": 0.9,
-  "vitaminA": 3,
-  "vitaminC": 3.2,
-  "vitaminD": 0,
-  "calcium": 10,
-  "iron": 0.4,
-  "potassium": 191
+  "fiber": 0.9
  },
  {
   "nameEn": "Broccoli",
@@ -535,13 +349,7 @@
   "protein": 2.8,
   "carbs": 7,
   "fat": 0.4,
-  "fiber": 2.6,
-  "vitaminA": 31,
-  "vitaminC": 89,
-  "vitaminD": 0,
-  "calcium": 47,
-  "iron": 0.7,
-  "potassium": 316
+  "fiber": 2.6
  },
  {
   "nameEn": "Spinach",
@@ -552,13 +360,7 @@
   "protein": 2.9,
   "carbs": 3.6,
   "fat": 0.4,
-  "fiber": 2.2,
-  "vitaminA": 469,
-  "vitaminC": 28,
-  "vitaminD": 0,
-  "calcium": 99,
-  "iron": 2.7,
-  "potassium": 558
+  "fiber": 2.2
  },
  {
   "nameEn": "Tomato",
@@ -569,13 +371,7 @@
   "protein": 0.9,
   "carbs": 3.9,
   "fat": 0.2,
-  "fiber": 1.2,
-  "vitaminA": 42,
-  "vitaminC": 14,
-  "vitaminD": 0,
-  "calcium": 10,
-  "iron": 0.3,
-  "potassium": 237
+  "fiber": 1.2
  },
  {
   "nameEn": "Cucumber",
@@ -586,13 +382,7 @@
   "protein": 0.7,
   "carbs": 3.6,
   "fat": 0.1,
-  "fiber": 0.5,
-  "vitaminA": 5,
-  "vitaminC": 2.8,
-  "vitaminD": 0,
-  "calcium": 16,
-  "iron": 0.3,
-  "potassium": 147
+  "fiber": 0.5
  },
  {
   "nameEn": "Carrot",
@@ -603,13 +393,7 @@
   "protein": 0.9,
   "carbs": 10,
   "fat": 0.2,
-  "fiber": 2.8,
-  "vitaminA": 835,
-  "vitaminC": 5.9,
-  "vitaminD": 0,
-  "calcium": 33,
-  "iron": 0.3,
-  "potassium": 320
+  "fiber": 2.8
  },
  {
   "nameEn": "Bell pepper",
@@ -620,13 +404,7 @@
   "protein": 1,
   "carbs": 6,
   "fat": 0.3,
-  "fiber": 2.1,
-  "vitaminA": 157,
-  "vitaminC": 128,
-  "vitaminD": 0,
-  "calcium": 7,
-  "iron": 0.4,
-  "potassium": 211
+  "fiber": 2.1
  },
  {
   "nameEn": "Lettuce",
@@ -637,13 +415,7 @@
   "protein": 1.4,
   "carbs": 2.9,
   "fat": 0.2,
-  "fiber": 1.3,
-  "vitaminA": 370,
-  "vitaminC": 9.2,
-  "vitaminD": 0,
-  "calcium": 36,
-  "iron": 0.9,
-  "potassium": 194
+  "fiber": 1.3
  },
  {
   "nameEn": "Avocado",
@@ -654,13 +426,7 @@
   "protein": 2,
   "carbs": 8.5,
   "fat": 14.7,
-  "fiber": 6.7,
-  "vitaminA": 7,
-  "vitaminC": 10,
-  "vitaminD": 0,
-  "calcium": 12,
-  "iron": 0.6,
-  "potassium": 485
+  "fiber": 6.7
  },
  {
   "nameEn": "Olive oil",
@@ -671,13 +437,7 @@
   "protein": 0,
   "carbs": 0,
   "fat": 100,
-  "fiber": 0,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 1,
-  "iron": 0.6,
-  "potassium": 1
+  "fiber": 0
  },
  {
   "nameEn": "Butter",
@@ -688,13 +448,7 @@
   "protein": 0.9,
   "carbs": 0.1,
   "fat": 81,
-  "fiber": 0,
-  "vitaminA": 684,
-  "vitaminC": 0,
-  "vitaminD": 1.5,
-  "calcium": 24,
-  "iron": 0,
-  "potassium": 24
+  "fiber": 0
  },
  {
   "nameEn": "Almonds",
@@ -705,13 +459,7 @@
   "protein": 21,
   "carbs": 22,
   "fat": 50,
-  "fiber": 12.5,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 269,
-  "iron": 3.7,
-  "potassium": 733
+  "fiber": 12.5
  },
  {
   "nameEn": "Walnuts",
@@ -722,13 +470,7 @@
   "protein": 15,
   "carbs": 14,
   "fat": 65,
-  "fiber": 6.7,
-  "vitaminA": 1,
-  "vitaminC": 1.3,
-  "vitaminD": 0,
-  "calcium": 98,
-  "iron": 2.9,
-  "potassium": 441
+  "fiber": 6.7
  },
  {
   "nameEn": "Peanut butter",
@@ -739,13 +481,7 @@
   "protein": 25,
   "carbs": 20,
   "fat": 50,
-  "fiber": 6,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 43,
-  "iron": 1.7,
-  "potassium": 649
+  "fiber": 6
  },
  {
   "nameEn": "Hummus",
@@ -756,13 +492,7 @@
   "protein": 7.9,
   "carbs": 14,
   "fat": 9.6,
-  "fiber": 6,
-  "vitaminA": 1,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 38,
-  "iron": 2.4,
-  "potassium": 228
+  "fiber": 6
  },
  {
   "nameEn": "Honey",
@@ -773,13 +503,7 @@
   "protein": 0.3,
   "carbs": 82,
   "fat": 0,
-  "fiber": 0.2,
-  "vitaminA": 0,
-  "vitaminC": 0.5,
-  "vitaminD": 0,
-  "calcium": 6,
-  "iron": 0.4,
-  "potassium": 52
+  "fiber": 0.2
  },
  {
   "nameEn": "Dark chocolate (70%)",
@@ -790,13 +514,7 @@
   "protein": 7.8,
   "carbs": 46,
   "fat": 43,
-  "fiber": 10.9,
-  "vitaminA": 2,
-  "vitaminC": 0,
-  "vitaminD": 0,
-  "calcium": 73,
-  "iron": 11.9,
-  "potassium": 715
+  "fiber": 10.9
  },
  {
   "nameEn": "Olives",
@@ -807,13 +525,7 @@
   "protein": 0.8,
   "carbs": 6,
   "fat": 10.7,
-  "fiber": 3.2,
-  "vitaminA": 20,
-  "vitaminC": 0.9,
-  "vitaminD": 0,
-  "calcium": 88,
-  "iron": 3.3,
-  "potassium": 8
+  "fiber": 3.2
  },
  {
   "nameEn": "Orange juice",
@@ -824,13 +536,7 @@
   "protein": 0.7,
   "carbs": 10,
   "fat": 0.2,
-  "fiber": 0.2,
-  "vitaminA": 10,
-  "vitaminC": 50,
-  "vitaminD": 0,
-  "calcium": 11,
-  "iron": 0.2,
-  "potassium": 200
+  "fiber": 0.2
  },
  {
   "nameEn": "Beef mince 10% fat (cooked)",
@@ -841,12 +547,6 @@
   "protein": 26,
   "carbs": 0,
   "fat": 12,
-  "fiber": 0,
-  "vitaminA": 0,
-  "vitaminC": 0,
-  "vitaminD": 0.1,
-  "calcium": 12,
-  "iron": 2.6,
-  "potassium": 330
+  "fiber": 0
  }
 ]

@@ -36,9 +36,9 @@
                 <TextBlock Text="{DynamicResource L_Field_Grams}" Style="{StaticResource Sub}"/>
                 <TextBox x:Name="GramsBox" Text="100" TextChanged="Grams_Changed" Margin="0,4,0,0"/>
             </StackPanel>
-            <StackPanel Grid.Column="1" Margin="16,0,0,0" MinHeight="78">
+            <StackPanel Grid.Column="1" Margin="16,0,0,0">
                 <TextBlock x:Name="PreviewText" FontWeight="SemiBold"/>
-                <TextBlock x:Name="MicrosText" Style="{StaticResource Sub}" Margin="0,4,0,0"/>
+                <TextBlock x:Name="FiberText" Style="{StaticResource Sub}" Margin="0,4,0,0"/>
             </StackPanel>
         </Grid>
         <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">

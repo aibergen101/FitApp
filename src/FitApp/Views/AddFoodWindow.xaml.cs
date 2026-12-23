@@ -53,25 +53,13 @@ public partial class AddFoodWindow : Window
         AddButton.IsEnabled = List.SelectedItem != null;
         if (List.SelectedItem is not Item item || !Units.TryParse(GramsBox.Text, out double g))
         {
-            PreviewText.Text = MicrosText.Text = "";
+            PreviewText.Text = FiberText.Text = "";
             return;
         }
         var f = item.Food;
         double m = g / 100;
         PreviewText.Text = Loc.F("Food_Preview", Units.Num(f.Kcal * m), Units.Num(f.Protein * m, 1), Units.Num(f.Carbs * m, 1), Units.Num(f.Fat * m, 1));
-        MicrosText.Text = Micros(f, m);
-    }
-
-    /// <summary>What the chosen amount contains (fiber, vitamins, minerals). Facts about the food only, no daily norm.</summary>
-    private static string Micros(Food f, double m)
-    {
-        (string key, double value, string unit)[] all =
-        [
-            ("Macro_Fiber", f.Fiber, "g"), ("Vit_A", f.VitaminA, "µg"), ("Vit_C", f.VitaminC, "mg"), ("Vit_D", f.VitaminD, "µg"),
-            ("Min_Calcium", f.Calcium, "mg"), ("Min_Iron", f.Iron, "mg"), ("Min_Potassium", f.Potassium, "mg"),
-        ];
-        return string.Join(" · ", all.Where(x => x.value * m >= 0.05)
-            .Select(x => $"{Loc.T(x.key)} {Units.Num(x.value * m, x.value * m < 10 ? 1 : 0)} {x.unit}"));
+        FiberText.Text = $"{Loc.T("Macro_Fiber")} {Units.Num(f.Fiber * m, 1)} g";
     }
 
     private void Search_Changed(object sender, TextChangedEventArgs e) => Refresh();

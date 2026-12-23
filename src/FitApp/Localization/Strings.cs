@@ -194,12 +194,6 @@ public static class Strings
         ["Macro_Carbs"] = ["Carbs", "الكربوهيدرات", "Karbonhidrat", "Glucides"],
         ["Macro_Fat"] = ["Fat", "الدهون", "Yağ", "Lipides"],
         ["Macro_Fiber"] = ["Fiber", "الألياف", "Lif", "Fibres"],
-        ["Vit_A"] = ["Vitamin A", "فيتامين أ", "A vitamini", "Vitamine A"],
-        ["Vit_C"] = ["Vitamin C", "فيتامين ج", "C vitamini", "Vitamine C"],
-        ["Vit_D"] = ["Vitamin D", "فيتامين د", "D vitamini", "Vitamine D"],
-        ["Min_Calcium"] = ["Calcium", "الكالسيوم", "Kalsiyum", "Calcium"],
-        ["Min_Iron"] = ["Iron", "الحديد", "Demir", "Fer"],
-        ["Min_Potassium"] = ["Potassium", "البوتاسيوم", "Potasyum", "Potassium"],
 
         // ---- Calculator ----
         ["Calc_Title"] = ["Calorie & macro calculator", "حاسبة السعرات والمغذيات", "Kalori ve makro hesaplayıcı", "Calculateur de calories et macros"],

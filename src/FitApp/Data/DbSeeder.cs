@@ -10,7 +10,7 @@ public static class DbSeeder
     private record SeedText(string Name, List<string> Steps, List<string> Tips, List<string> Mistakes);
     private record SeedExercise(string Key, string Group, string Equipment, int Sets, int Reps, Dictionary<string, SeedText> Texts);
     private record SeedFood(string NameEn, string NameAr, string NameTr, string NameFr, double Kcal, double Protein, double Carbs,
-        double Fat, double Fiber, double VitaminA, double VitaminC, double VitaminD, double Calcium, double Iron, double Potassium);
+        double Fat, double Fiber);
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
@@ -58,8 +58,6 @@ public static class DbSeeder
                 {
                     NameEn = f.NameEn, NameAr = f.NameAr, NameTr = f.NameTr, NameFr = f.NameFr,
                     Kcal = f.Kcal, Protein = f.Protein, Carbs = f.Carbs, Fat = f.Fat, Fiber = f.Fiber,
-                    VitaminA = f.VitaminA, VitaminC = f.VitaminC, VitaminD = f.VitaminD,
-                    Calcium = f.Calcium, Iron = f.Iron, Potassium = f.Potassium,
                 });
             }
         }
