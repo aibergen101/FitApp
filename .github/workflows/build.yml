@@ -37,3 +37,20 @@ jobs:
         with:
           name: screenshots
           path: screenshots
+      - name: Preview (temporary)
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
+          $q = New-Object System.Drawing.Imaging.EncoderParameters 1
+          $q.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 60L
+          foreach ($f in Get-ChildItem screenshots -Recurse -Filter *.png) {
+            if ($f.Name -notmatch '^(15|10-Performance-Profile)') { continue }
+            $i = [System.Drawing.Image]::FromFile($f.FullName)
+            $b = New-Object System.Drawing.Bitmap $i, 900, ([int](900 * $i.Height / $i.Width))
+            $m = New-Object IO.MemoryStream; $b.Save($m, $codec, $q)
+            $t = [Convert]::ToBase64String($m.ToArray())
+            Write-Host "IMGB $($f.Directory.Name)/$($f.BaseName)"
+            for ($k = 0; $k -lt $t.Length; $k += 4000) { Write-Host ("IMGD " + $t.Substring($k, [Math]::Min(4000, $t.Length - $k))) }
+          }
