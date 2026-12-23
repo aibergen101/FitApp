@@ -66,10 +66,20 @@ internal static class StartupHook
         var main = Application.Current.MainWindow!;
         await Task.Delay(3000);
 
-        // Window: the title bar with its buttons must be on screen right after start.
+        // Window: starts maximized with the title bar and its buttons on screen, also after it is restored.
         var area = SystemParameters.WorkArea;
+        var content = (FrameworkElement)main.Content;
+        var dpi = VisualTreeHelper.GetDpi(main);
+        double top = content.PointToScreen(new System.Windows.Point(0, 0)).Y / dpi.DpiScaleY;
+        double bottom = content.PointToScreen(new System.Windows.Point(0, content.ActualHeight)).Y / dpi.DpiScaleY;
+        Check(main.WindowState == WindowState.Maximized, "The window does not start maximized");
+        Check(top >= area.Top + 15 && bottom <= area.Bottom + 1, "The title bar or the bottom of the maximized window is off screen");
+        main.WindowState = WindowState.Normal;
+        await Task.Delay(500);
         Check(main.Top >= area.Top - 1 && main.Left >= area.Left - 1 && main.Left + main.ActualWidth <= area.Right + 1
-              && main.Top + main.ActualHeight <= area.Bottom + 1, "The window does not fit on the screen");
+              && main.Top + main.ActualHeight <= area.Bottom + 1, "The restored window does not fit on the screen");
+        main.WindowState = WindowState.Maximized;
+        await Task.Delay(500);
         Check(ThemeManager.Current == AppTheme.Performance, "Performance is not the default theme");
         CheckVideoPlays(Navigator.Host!.Content, "welcome");
         Shot("01-welcome");
@@ -303,11 +313,11 @@ internal static class StartupHook
     {
         var win = Application.Current.MainWindow!;
         win.Activate();
-        var p = new System.Windows.Point(win.Left, win.Top);
+        var area = SystemParameters.WorkArea; // the window is maximized
         var dpi = VisualTreeHelper.GetDpi(win);
-        using var bmp = new System.Drawing.Bitmap((int)(win.ActualWidth * dpi.DpiScaleX), (int)(win.ActualHeight * dpi.DpiScaleY));
+        using var bmp = new System.Drawing.Bitmap((int)(area.Width * dpi.DpiScaleX), (int)(area.Height * dpi.DpiScaleY));
         using (var g = System.Drawing.Graphics.FromImage(bmp))
-            g.CopyFromScreen((int)(p.X * dpi.DpiScaleX), (int)(p.Y * dpi.DpiScaleY), 0, 0, bmp.Size);
+            g.CopyFromScreen((int)(area.Left * dpi.DpiScaleX), (int)(area.Top * dpi.DpiScaleY), 0, 0, bmp.Size);
         bmp.Save(Path.Combine(_out, name + ".png"), System.Drawing.Imaging.ImageFormat.Png);
     }
 

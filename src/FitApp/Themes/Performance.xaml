@@ -1,28 +1,28 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- Performance theme: colors only. Control styles live in Styles.xaml and use these via DynamicResource. -->
-    <Color x:Key="BgColor">#0D100F</Color>
-    <Color x:Key="SurfaceColor">#181C1A</Color>
-    <Color x:Key="Surface2Color">#242A27</Color>
-    <Color x:Key="BorderColor">#38403B</Color>
-    <Color x:Key="TextColor">#F3F6F1</Color>
-    <Color x:Key="SubtextColor">#AAB3AC</Color>
-    <Color x:Key="AccentColor">#A9C93F</Color>
-    <Color x:Key="AccentTextColor">#10140A</Color>
-    <Color x:Key="Accent2Color">#D98A4E</Color>
-    <Color x:Key="SuccessColor">#55B97C</Color>
-    <Color x:Key="DangerColor">#DE6659</Color>
-    <Color x:Key="WarningColor">#DDAA45</Color>
-    <Color x:Key="NavColor">#121513</Color>
-    <Color x:Key="HoverColor">#2E3531</Color>
+    <Color x:Key="BgColor">#070A08</Color>
+    <Color x:Key="SurfaceColor">#101411</Color>
+    <Color x:Key="Surface2Color">#1B211D</Color>
+    <Color x:Key="BorderColor">#2B352F</Color>
+    <Color x:Key="TextColor">#F4F7F5</Color>
+    <Color x:Key="SubtextColor">#A8B3AC</Color>
+    <Color x:Key="AccentColor">#2FBF62</Color>
+    <Color x:Key="AccentTextColor">#04140A</Color>
+    <Color x:Key="Accent2Color">#4FA3D9</Color>
+    <Color x:Key="SuccessColor">#2FBF62</Color>
+    <Color x:Key="DangerColor">#E0645A</Color>
+    <Color x:Key="WarningColor">#E0AE48</Color>
+    <Color x:Key="NavColor">#0A0E0B</Color>
+    <Color x:Key="HoverColor">#232B26</Color>
     <Color x:Key="OverlayColor">#B3000000</Color>
-    <Color x:Key="Chart1Color">#A9C93F</Color>
-    <Color x:Key="Chart2Color">#45AFA6</Color>
-    <Color x:Key="Chart3Color">#DDAA45</Color>
-    <Color x:Key="Chart4Color">#D9695C</Color>
-    <Color x:Key="Chart5Color">#9A83D1</Color>
-    <Color x:Key="Chart6Color">#5C9FD6</Color>
-    <Color x:Key="ChartGridColor">#2B312D</Color>
+    <Color x:Key="Chart1Color">#2FBF62</Color>
+    <Color x:Key="Chart2Color">#4FA3D9</Color>
+    <Color x:Key="Chart3Color">#E0AE48</Color>
+    <Color x:Key="Chart4Color">#E0645A</Color>
+    <Color x:Key="Chart5Color">#9C86D9</Color>
+    <Color x:Key="Chart6Color">#A9B8AF</Color>
+    <Color x:Key="ChartGridColor">#212923</Color>
     <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}"/>
     <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
     <SolidColorBrush x:Key="Surface2Brush" Color="{StaticResource Surface2Color}"/>
