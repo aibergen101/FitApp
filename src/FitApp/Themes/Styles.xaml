@@ -120,8 +120,8 @@
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBrush}"/>
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavActiveBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource NavActiveTextBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

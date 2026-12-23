@@ -36,6 +36,8 @@
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
     <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
     <SolidColorBrush x:Key="NavBrush" Color="{StaticResource NavColor}"/>
+    <SolidColorBrush x:Key="NavActiveBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="NavActiveTextBrush" Color="{StaticResource AccentTextColor}"/>
     <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}"/>
     <SolidColorBrush x:Key="OverlayBrush" Color="{StaticResource OverlayColor}"/>
     <SolidColorBrush x:Key="Chart1Brush" Color="{StaticResource Chart1Color}"/>

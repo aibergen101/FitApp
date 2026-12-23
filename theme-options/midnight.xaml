@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Performance theme: colors only. Control styles live in Styles.xaml and use these via DynamicResource. -->
+    <Color x:Key="BgColor">#111926</Color>
+    <Color x:Key="SurfaceColor">#1A2434</Color>
+    <Color x:Key="Surface2Color">#243146</Color>
+    <Color x:Key="BorderColor">#2E3D55</Color>
+    <Color x:Key="TextColor">#E2E8F1</Color>
+    <Color x:Key="SubtextColor">#9BA9BE</Color>
+    <Color x:Key="AccentColor">#7FB2E5</Color>
+    <Color x:Key="AccentTextColor">#0D1A29</Color>
+    <Color x:Key="Accent2Color">#7CC4B8</Color>
+    <Color x:Key="SuccessColor">#7CC4B8</Color>
+    <Color x:Key="DangerColor">#E08E8E</Color>
+    <Color x:Key="WarningColor">#E0BC7C</Color>
+    <Color x:Key="NavColor">#0E1520</Color>
+    <Color x:Key="HoverColor">#2A3950</Color>
+    <Color x:Key="OverlayColor">#B3000000</Color>
+    <Color x:Key="Chart1Color">#7FB2E5</Color>
+    <Color x:Key="Chart2Color">#7CC4B8</Color>
+    <Color x:Key="Chart3Color">#E0BC7C</Color>
+    <Color x:Key="Chart4Color">#DE9393</Color>
+    <Color x:Key="Chart5Color">#AB9FE0</Color>
+    <Color x:Key="Chart6Color">#8FA3BD</Color>
+    <Color x:Key="ChartGridColor">#27344A</Color>
+    <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="Surface2Brush" Color="{StaticResource Surface2Color}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+    <SolidColorBrush x:Key="SubtextBrush" Color="{StaticResource SubtextColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}"/>
+    <SolidColorBrush x:Key="Accent2Brush" Color="{StaticResource Accent2Color}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="NavBrush" Color="{StaticResource NavColor}"/>
+    <SolidColorBrush x:Key="NavActiveBrush" Color="#213550"/>
+    <SolidColorBrush x:Key="NavActiveTextBrush" Color="#A6CDF2"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}"/>
+    <SolidColorBrush x:Key="OverlayBrush" Color="{StaticResource OverlayColor}"/>
+    <SolidColorBrush x:Key="Chart1Brush" Color="{StaticResource Chart1Color}"/>
+    <SolidColorBrush x:Key="Chart2Brush" Color="{StaticResource Chart2Color}"/>
+    <SolidColorBrush x:Key="Chart3Brush" Color="{StaticResource Chart3Color}"/>
+    <SolidColorBrush x:Key="Chart4Brush" Color="{StaticResource Chart4Color}"/>
+    <SolidColorBrush x:Key="Chart5Brush" Color="{StaticResource Chart5Color}"/>
+    <SolidColorBrush x:Key="Chart6Brush" Color="{StaticResource Chart6Color}"/>
+    <SolidColorBrush x:Key="ChartGridBrush" Color="{StaticResource ChartGridColor}"/>
+    <CornerRadius x:Key="CardRadius">16</CornerRadius>
+    <CornerRadius x:Key="ControlRadius">10</CornerRadius>
+</ResourceDictionary>
