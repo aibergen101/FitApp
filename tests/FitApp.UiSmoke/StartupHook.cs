@@ -124,29 +124,6 @@ internal static class StartupHook
         SeedHistory();
         var shell = (ShellView)Navigator.Host.Content;
 
-        if (Environment.GetEnvironmentVariable("FITAPP_THEMES") is string dir)
-        {
-            using (var db = new AppDbContext())
-            {
-                foreach (var f in db.Foods.OrderBy(f => f.Id).Skip(8).Take(3).ToList())
-                    db.MealEntries.Add(new MealEntry { UserId = Session.UserId, Date = DateTime.Today, Meal = MealType.Breakfast, FoodId = f.Id, Grams = 300 });
-                db.SaveChanges();
-            }
-            foreach (var file in Directory.GetFiles(dir, "*.xaml"))
-            {
-                ThemeManager.Apply(file.Contains("airy") ? AppTheme.Light : AppTheme.Performance);
-                Application.Current.Resources.MergedDictionaries[0] = (ResourceDictionary)System.Windows.Markup.XamlReader.Parse(
-                    File.ReadAllText(file).Replace("__DIR__", new Uri(dir).AbsoluteUri));
-                foreach (var page in new[] { "Home", "Progress", "Nutrition", "Exercises", "Calendar" })
-                {
-                    shell.Go(page);
-                    await Task.Delay(page is "Progress" or "Exercises" ? 2500 : 500);
-                    Shot($"{Path.GetFileNameWithoutExtension(file)}-{page}");
-                }
-            }
-            return;
-        }
-
         // Add food: pick a food in the dialog, then press Add
         shell.Go("Nutrition");
         await Task.Delay(300);

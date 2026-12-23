@@ -22,8 +22,7 @@ jobs:
         run: |
           $env:DOTNET_STARTUP_HOOKS = (Resolve-Path "tests/FitApp.UiSmoke/bin/Release/net8.0-windows/FitApp.UiSmoke.dll").Path
           $failed = $false
-          $env:FITAPP_THEMES = (Resolve-Path "theme-options").Path
-          foreach ($size in @(,@(1366, 768))) {
+          foreach ($size in @(@(1024, 768), @(1920, 1080))) {
             Set-DisplayResolution -Width $size[0] -Height $size[1] -Force | Out-Null
             Remove-Item "$env:LOCALAPPDATA/FitApp" -Recurse -Force -ErrorAction SilentlyContinue
             $env:FITAPP_SMOKE_OUT = "$pwd/screenshots/$($size[0])x$($size[1])"
@@ -46,8 +45,8 @@ jobs:
           $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
           $q = New-Object System.Drawing.Imaging.EncoderParameters 1
           $q.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 88L
-          foreach ($f in Get-ChildItem screenshots -Recurse -Filter *-*.png) {
-            if ($f.Name -match '^[0-9]') { continue }
+          foreach ($f in Get-ChildItem screenshots/1024x768 -Filter *.png) {
+            if ($f.Name -match 'Dark|Light|^3|^2[0-4]') { continue }
             $b = New-Object System.Drawing.Bitmap $f.FullName
             $m = New-Object IO.MemoryStream; $b.Save($m, $codec, $q)
             $t = [Convert]::ToBase64String($m.ToArray())
