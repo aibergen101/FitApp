@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
+    /// The app starts maximized; this is the size it gets when the user restores the window.
     /// Keeps the whole window, title bar included, inside the visible desktop. On small or scaled screens
     /// (for example 1920x1080 at 150%) the default size is taller than the desktop, which pushed the
     /// close button off the top edge until the window was resized.
