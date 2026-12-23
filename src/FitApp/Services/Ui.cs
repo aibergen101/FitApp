@@ -58,6 +58,7 @@ public static class Ui
 
         var win = Dialog(panel, title);
         yes.Click += (_, _) => { win.DialogResult = true; };
+        no.Click += (_, _) => { win.DialogResult = false; };
         win.Loaded += (_, _) => no.Focus();
         return win.ShowDialog() == true;
     }

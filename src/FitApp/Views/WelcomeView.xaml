@@ -8,8 +8,8 @@
         <Rectangle>
             <Rectangle.Fill>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Color="#8C000000" Offset="0"/>
-                    <GradientStop Color="#D9000000" Offset="1"/>
+                    <GradientStop Color="#59000000" Offset="0"/>
+                    <GradientStop Color="#A6000000" Offset="1"/>
                 </LinearGradientBrush>
             </Rectangle.Fill>
         </Rectangle>

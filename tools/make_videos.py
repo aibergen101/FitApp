@@ -1,16 +1,17 @@
 """
-Generates the app's looping videos (no internet, no licensing issues):
-  - intro.mp4: animated background for the welcome screen (8 s)
-  - <exercise_key>.mp4: technique animation for each built-in exercise (6 s, 2 reps)
+Generates technique animations for the built-in exercises that have no real footage yet (see ANIMATED).
+The other clips and intro.mp4 are real footage; sources are listed in Assets/Videos/CREDITS.md.
 All clips share the same format: 1280x720, 30 fps, H.264 (yuv420p), MP4, silent, seamless loop.
 
-Usage: python tools/make_videos.py [key ...]      (needs Pillow, NumPy and ffmpeg on PATH)
+Usage: python tools/make_videos.py [key ...]      (needs Pillow and ffmpeg on PATH)
+Passing the key of an exercise that has real footage overwrites that footage.
 """
 import math, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = 1280, 720, 30
 SS = 2  # supersampling for smooth (anti-aliased) lines
+ANIMATED = ["barbell_row", "calf_raise", "front_raise", "rear_delt_fly", "overhead_triceps_extension", "lying_leg_raise"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "FitApp", "Assets", "Videos")
 
 # Body segment lengths (world units)
@@ -18,12 +19,12 @@ TORSO, NECK, HEAD_R = 150, 12, 25
 UPPER_ARM, FOREARM = 78, 74
 THIGH, SHIN, FOOT = 106, 102, 32
 
-NEAR = (245, 247, 250)
+NEAR = (228, 230, 227)
 FAR = (138, 146, 160)
-ACCENT = (79, 139, 255)
-EQUIP = (255, 176, 32)
-EQUIP_DARK = (150, 110, 40)
-BENCH = (70, 78, 94)
+ACCENT = (138, 154, 91)
+EQUIP = (184, 147, 74)
+EQUIP_DARK = (110, 88, 46)
+BENCH = (62, 67, 64)
 
 # ---------------------------------------------------------------- math helpers
 def P(x, y): return (float(x), float(y))
@@ -469,60 +470,6 @@ def make_exercise(key, duration=6.0):
     encode(key, (render(fn, i / FPS, bg, scale, cx, floor_y) for i in range(n)), n)
 
 # ---------------------------------------------------------------- intro
-def make_intro(duration=8.0):
-    import random
-    random.seed(7)
-    n = int(duration * FPS)
-    w, h = W // 2, H // 2  # draw small, blur, upscale: soft background
-    dots = [(random.uniform(0, w), random.uniform(0, h), random.uniform(6, 40), random.uniform(20, 90),
-             random.randint(1, 2), random.uniform(0, 1), random.choice([ACCENT, (34, 197, 160), (255, 176, 32), (167, 139, 250)]))
-            for _ in range(34)]
-    runner_bg = Image.new("RGB", (W * SS, H * SS), (0, 0, 0))
-    def frames():
-        for i in range(n):
-            t = i / n
-            img = Image.new("RGB", (w, h))
-            d = ImageDraw.Draw(img)
-            for y in range(h):
-                k = y / h
-                wave = 0.5 + 0.5 * math.sin(2 * math.pi * (t + k * 0.5))
-                d.line([(0, y), (w, y)], fill=(int(10 + 14 * wave * (1 - k)), int(14 + 10 * k), int(30 + 30 * wave * (1 - k))))
-            # diagonal light bands that sweep across once per loop
-            for j in range(3):
-                x = (t + j / 3) % 1 * (w + 400) - 200
-                d.polygon([(x, 0), (x + 60, 0), (x - 140, h), (x - 200, h)], fill=(30 + 10 * j, 44 + 8 * j, 80))
-            # floating bokeh dots on circular paths (seamless loop)
-            for (x, y, r, rad, speed, ph, col) in dots:
-                a = 2 * math.pi * (speed * t + ph)
-                cx_, cy_ = x + math.cos(a) * rad, y + math.sin(a) * rad * 0.6
-                glow = 0.35 + 0.25 * math.sin(a * 2)
-                c = tuple(int(v * glow) for v in col)
-                d.ellipse([cx_ - r, cy_ - r, cx_ + r, cy_ + r], fill=c)
-            img = img.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BICUBIC)
-            # an athlete silhouette doing squats on the right, faint
-            s = Scene()
-            ex_squat(s, t * 6)  # two reps per loop (3 s period * 2 = 6 s mapped onto 8 s loop -> use t*6)
-            fig = Image.new("L", (W, H), 0)
-            fd = ImageDraw.Draw(fig)
-            scale, ox, fy = 0.95, W * 0.78, H * 0.93
-            for c in s.cmds:
-                if c[0] == "limb":
-                    _, a, b, _, wdt = c
-                    A = (ox + a[0] * scale, fy - a[1] * scale); B = (ox + b[0] * scale, fy - b[1] * scale)
-                    ww = max(2, int(wdt * scale)); fd.line([A, B], fill=255, width=ww)
-                    for q in (A, B): fd.ellipse([q[0] - ww / 2, q[1] - ww / 2, q[0] + ww / 2, q[1] + ww / 2], fill=255)
-                elif c[0] == "circle":
-                    _, cc, r, _, _ = c
-                    C = (ox + cc[0] * scale, fy - cc[1] * scale); R = r * scale
-                    fd.ellipse([C[0] - R, C[1] - R, C[0] + R, C[1] + R], fill=255)
-            fig = fig.filter(ImageFilter.GaussianBlur(1.2))
-            tint = Image.new("RGB", (W, H), (120, 160, 255))
-            img = Image.composite(Image.blend(img, tint, 0.35), img, fig)
-            yield img
-    encode("intro", frames(), n)
-
 if __name__ == "__main__":
-    keys = sys.argv[1:] or (["intro"] + list(EXERCISES))
-    for k in keys:
-        if k == "intro": make_intro()
-        else: make_exercise(k)
+    for k in sys.argv[1:] or ANIMATED:
+        make_exercise(k)

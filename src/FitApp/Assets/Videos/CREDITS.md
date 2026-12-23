@@ -1,0 +1,33 @@
+# Video sources
+
+Real footage from two free stock libraries. Clips were trimmed to 4-8 seconds, scaled to 1280x720 at 30 fps
+(the intro is 1920x1080), slightly desaturated, muted and cross-faded into a loop.
+
+- Pexels: free to use and modify, no attribution required. <https://www.pexels.com/license/>
+- Mixkit: free to use; some clips are limited to personal and educational projects. <https://mixkit.co/license/>
+  The license of each Mixkit clip below still has to be checked on its page before any commercial release.
+
+| File | Source |
+|---|---|
+| intro.mp4 | [Mixkit 52088](https://mixkit.co/free-stock-video/52088/), [Pexels 5319759](https://www.pexels.com/video/5319759/), [Mixkit 44428](https://mixkit.co/free-stock-video/44428/), [Mixkit 52091](https://mixkit.co/free-stock-video/52091/), [Pexels 5319102](https://www.pexels.com/video/5319102/) |
+| bench_press.mp4 | [Mixkit 47889](https://mixkit.co/free-stock-video/47889/) |
+| push_up.mp4 | [Mixkit 731](https://mixkit.co/free-stock-video/731/) |
+| incline_dumbbell_press.mp4 | [Mixkit 36692](https://mixkit.co/free-stock-video/36692/) |
+| dumbbell_fly.mp4 | [Pexels 3129208](https://www.pexels.com/video/3129208/) |
+| deadlift.mp4 | [Mixkit 47890](https://mixkit.co/free-stock-video/47890/) |
+| pull_up.mp4 | [Mixkit 735](https://mixkit.co/free-stock-video/735/) |
+| lat_pulldown.mp4 | [Pexels 4110016](https://www.pexels.com/video/4110016/) |
+| squat.mp4 | [Pexels 4859747](https://www.pexels.com/video/4859747/) |
+| lunge.mp4 | [Mixkit 23913](https://mixkit.co/free-stock-video/23913/) |
+| romanian_deadlift.mp4 | [Mixkit 49436](https://mixkit.co/free-stock-video/49436/) |
+| overhead_press.mp4 | [Mixkit 52091](https://mixkit.co/free-stock-video/52091/) |
+| lateral_raise.mp4 | [Pexels 5319102](https://www.pexels.com/video/5319102/) |
+| biceps_curl.mp4 | [Pexels 6326722](https://www.pexels.com/video/6326722/) |
+| hammer_curl.mp4 | [Pexels 5319099](https://www.pexels.com/video/5319099/) |
+| bench_dip.mp4 | [Pexels 8858139](https://www.pexels.com/video/8858139/) |
+| plank.mp4 | [Mixkit 36813](https://mixkit.co/free-stock-video/36813/) |
+| crunch.mp4 | [Pexels 6525485](https://www.pexels.com/video/6525485/) |
+| mountain_climber.mp4 | [Mixkit 726](https://mixkit.co/free-stock-video/726/) |
+
+The remaining exercises (barbell_row, calf_raise, front_raise, rear_delt_fly, overhead_triceps_extension,
+lying_leg_raise) are animations made by `tools/make_videos.py`.

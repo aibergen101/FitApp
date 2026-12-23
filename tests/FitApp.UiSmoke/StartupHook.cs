@@ -137,7 +137,7 @@ internal static class StartupHook
             foreach (var page in pages)
             {
                 shell.Go(page);
-                await Task.Delay(page is "Progress" or "Exercises" ? 2000 : 400);
+                await Task.Delay(page is "Progress" or "Exercises" ? 2500 : 400);
                 Shot($"10-{theme}-{page}");
                 if (page == "Progress") CheckChartBackground(shell, theme);
             }
