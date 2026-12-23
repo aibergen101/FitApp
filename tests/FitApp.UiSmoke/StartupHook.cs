@@ -134,8 +134,9 @@ internal static class StartupHook
             }
             foreach (var file in Directory.GetFiles(dir, "*.xaml"))
             {
-                using (var stream = File.OpenRead(file))
-                    Application.Current.Resources.MergedDictionaries[0] = (ResourceDictionary)System.Windows.Markup.XamlReader.Load(stream);
+                ThemeManager.Apply(file.Contains("airy") ? AppTheme.Light : AppTheme.Performance);
+                Application.Current.Resources.MergedDictionaries[0] = (ResourceDictionary)System.Windows.Markup.XamlReader.Parse(
+                    File.ReadAllText(file).Replace("__DIR__", new Uri(dir).AbsoluteUri));
                 foreach (var page in new[] { "Home", "Progress", "Nutrition", "Exercises", "Calendar" })
                 {
                     shell.Go(page);
