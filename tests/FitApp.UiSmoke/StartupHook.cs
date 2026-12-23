@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -16,44 +17,48 @@ using FitApp.Views;
 using Button = System.Windows.Controls.Button;
 using ListBox = System.Windows.Controls.ListBox;
 
-namespace FitApp.UiSmoke;
-
 /// <summary>
-/// Opens the real app on Windows, walks through every page in every theme and saves screenshots.
-/// Any unhandled exception or failed check ends the run with exit code 1.
+/// Runs inside the real FitApp.exe on Windows (as a .NET startup hook), walks through every page in every
+/// theme and saves screenshots. Any unhandled exception or failed check ends the run with exit code 1.
 /// Uses the normal database path, so run it on a build machine, not on a PC with your own FitApp data.
-/// Usage: FitApp.UiSmoke [screenshot folder]
+/// Usage: set DOTNET_STARTUP_HOOKS to FitApp.UiSmoke.dll and FITAPP_SMOKE_OUT to a folder, then start FitApp.exe.
 /// </summary>
-public static class Program
+internal static class StartupHook
 {
     private static readonly List<string> Failures = new();
-    private static string _out = "screenshots";
+    private static string _out = "";
 
-    [STAThread]
-    public static int Main(string[] args)
+    /// <summary>Called by .NET before the app's own Main.</summary>
+    public static void Initialize()
     {
-        if (args.Length > 0) _out = args[0];
+        _out = Environment.GetEnvironmentVariable("FITAPP_SMOKE_OUT") ?? Path.GetFullPath("screenshots");
         Directory.CreateDirectory(_out);
-        if (File.Exists(AppDbContext.DatabasePath))
-        {
-            Console.Error.WriteLine($"{AppDbContext.DatabasePath} already exists; refusing to touch it.");
-            return 2;
-        }
+        new Thread(Attach) { IsBackground = true }.Start();
+    }
 
-        Application.ResourceAssembly = typeof(App).Assembly;
-        var app = new App();
-        app.DispatcherUnhandledException += (_, e) => { Console.Error.WriteLine(e.Exception); Environment.Exit(1); };
-        app.InitializeComponent();
-        app.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, async () =>
+    // Separate method, so WPF is loaded only after the app itself has started.
+    private static void Attach()
+    {
+        while (Application.Current == null) Thread.Sleep(50);
+        var dispatcher = Application.Current.Dispatcher;
+        dispatcher.UnhandledExceptionFilter += (_, e) => { Failures.Add(e.Exception.ToString()); Finish(); };
+        dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, async () =>
         {
-            try { await Run(); }
+            try
+            {
+                using (var db = new AppDbContext())
+                    if (db.Users.Any()) throw new InvalidOperationException("This PC has FitApp accounts; refusing to touch them.");
+                await Run();
+            }
             catch (Exception ex) { Failures.Add(ex.ToString()); }
-            foreach (var f in Failures) Console.Error.WriteLine("FAIL: " + f);
-            Console.WriteLine(Failures.Count == 0 ? "All checks passed." : $"{Failures.Count} check(s) failed.");
-            Environment.Exit(Failures.Count == 0 ? 0 : 1);
+            Finish();
         });
-        app.Run();
-        return 0;
+    }
+
+    private static void Finish()
+    {
+        File.WriteAllLines(Path.Combine(_out, "result.txt"), Failures.Count == 0 ? ["All checks passed."] : Failures.Select(f => "FAIL: " + f));
+        Environment.Exit(Failures.Count == 0 ? 0 : 1);
     }
 
     private static async Task Run()
@@ -63,7 +68,6 @@ public static class Program
 
         // Window: the title bar with its buttons must be on screen right after start.
         var area = SystemParameters.WorkArea;
-        Console.WriteLine($"Work area {area}, window {main.Left},{main.Top} {main.ActualWidth}x{main.ActualHeight}");
         Check(main.Top >= area.Top - 1 && main.Left >= area.Left - 1 && main.Left + main.ActualWidth <= area.Right + 1
               && main.Top + main.ActualHeight <= area.Bottom + 1, "The window does not fit on the screen");
         Check(ThemeManager.Current == AppTheme.Performance, "Performance is not the default theme");
