@@ -14,3 +14,26 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - run: dotnet build FitApp.sln -c Release
+
+      # Opens the app at a small and at a full HD resolution, walks through every page and takes screenshots.
+      - name: UI smoke test
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          $env:DOTNET_STARTUP_HOOKS = (Resolve-Path "tests/FitApp.UiSmoke/bin/Release/net8.0-windows/FitApp.UiSmoke.dll").Path
+          $failed = $false
+          foreach ($size in @(@(1024, 768), @(1920, 1080))) {
+            Set-DisplayResolution -Width $size[0] -Height $size[1] -Force | Out-Null
+            Remove-Item "$env:LOCALAPPDATA/FitApp" -Recurse -Force -ErrorAction SilentlyContinue
+            $env:FITAPP_SMOKE_OUT = "$pwd/screenshots/$($size[0])x$($size[1])"
+            $app = Start-Process "src/FitApp/bin/Release/net8.0-windows/FitApp.exe" -PassThru
+            if (-not $app.WaitForExit(200000)) { $app.Kill(); Write-Host "Timed out"; $failed = $true }
+            elseif ($app.ExitCode -ne 0) { $failed = $true }
+            Get-Content "$env:FITAPP_SMOKE_OUT/result.txt"
+          }
+          if ($failed) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots

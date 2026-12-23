@@ -1,14 +1,12 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Shapes;
 using FitApp.Data;
 using FitApp.Models;
 using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Meals split into breakfast, lunch, dinner and snacks, with macros, vitamins, water and a ready meal plan.</summary>
+/// <summary>Meals split into breakfast, lunch, dinner and snacks, with macros, fiber and a ready meal plan.</summary>
 public partial class NutritionView : UserControl
 {
     private record EntryRow(int Id, string Name, string Grams, string Macros);
@@ -52,29 +50,12 @@ public partial class NutritionView : UserControl
         AddBar(TotalsPanel, Loc.T("Macro_Fat"), total.Fat, targets.Fat, "g", "Chart4");
         AddBar(TotalsPanel, Loc.T("Macro_Fiber"), total.Fiber, NutritionCalculator.FiberTarget(targets.Kcal), "g", "Chart2");
 
-        // Vitamins & minerals vs daily reference intake
-        while (VitaminsPanel.Children.Count > 1) VitaminsPanel.Children.RemoveAt(1);
-        AddBar(VitaminsPanel, Loc.T("Vit_A"), total.VitaminA, NutritionCalculator.VitaminATarget(user.Sex), "µg", "Chart5");
-        AddBar(VitaminsPanel, Loc.T("Vit_C"), total.VitaminC, NutritionCalculator.VitaminCTarget(user.Sex), "mg", "Chart3");
-        AddBar(VitaminsPanel, Loc.T("Vit_D"), total.VitaminD, NutritionCalculator.VitaminDTarget(user.Sex), "µg", "Chart6");
-        AddBar(VitaminsPanel, Loc.T("Min_Calcium"), total.Calcium, NutritionCalculator.CalciumTarget(user.Sex), "mg", "Chart1");
-        AddBar(VitaminsPanel, Loc.T("Min_Iron"), total.Iron, NutritionCalculator.IronTarget(user.Sex), "mg", "Chart4");
-        AddBar(VitaminsPanel, Loc.T("Min_Potassium"), total.Potassium, NutritionCalculator.PotassiumTarget(user.Sex), "mg", "Chart2");
-
-        // Water: goal based on body weight
-        int water = db.WaterEntries.Where(w => w.UserId == user.Id && w.Date == _date).Sum(w => (int?)w.Ml) ?? 0;
-        WaterText.Text = $"{water} / {targets.WaterMl} {Loc.T("Unit_Ml")}";
-        WaterGoalText.Text = Loc.F("Nutrition_WaterGoalHint", Units.FormatWeight(user.WeightKg));
-        Glasses.Children.Clear();
-        int glasses = (int)Math.Ceiling(targets.WaterMl / 250.0);
-        int filled = water / 250;
-        for (int i = 0; i < glasses; i++)
-            Glasses.Children.Add(new Rectangle
-            {
-                Width = 16, Height = 24, RadiusX = 3, RadiusY = 3, Margin = new Thickness(0, 0, 4, 4),
-                Fill = i < filled ? ThemeManager.Brush("Chart6") : ThemeManager.Brush("Surface2"),
-                Stroke = ThemeManager.Brush("Border"),
-            });
+        TotalsPanel.Children.Add(new TextBlock
+        {
+            Text = Loc.F("Calc_WaterLine", targets.WaterMl),
+            Style = (Style)FindResource("Sub"),
+            Margin = new Thickness(0, 12, 0, 0),
+        });
 
         BuildPlan(targets.Kcal);
     }
@@ -145,22 +126,6 @@ public partial class NutritionView : UserControl
         using var db = new AppDbContext();
         var entry = db.MealEntries.Find((int)((Button)sender).Tag);
         if (entry != null) { db.MealEntries.Remove(entry); db.SaveChanges(); }
-        Load();
-    }
-
-    private void Water_Click(object sender, RoutedEventArgs e)
-    {
-        using var db = new AppDbContext();
-        db.WaterEntries.Add(new WaterEntry { UserId = Session.UserId, Date = _date, Ml = int.Parse((string)((Button)sender).Tag) });
-        db.SaveChanges();
-        Load();
-    }
-
-    private void UndoWater_Click(object sender, RoutedEventArgs e)
-    {
-        using var db = new AppDbContext();
-        var last = db.WaterEntries.Where(w => w.UserId == Session.UserId && w.Date == _date).OrderByDescending(w => w.Id).FirstOrDefault();
-        if (last != null) { db.WaterEntries.Remove(last); db.SaveChanges(); }
         Load();
     }
 

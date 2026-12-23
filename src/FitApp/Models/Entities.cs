@@ -24,7 +24,7 @@ public class User
     public bool WantsReadyMealPlan { get; set; } = true;
 
     // Settings (applied and saved instantly from the Settings page)
-    public AppTheme Theme { get; set; } = AppTheme.Dark;
+    public AppTheme Theme { get; set; } = AppTheme.Performance;
     public AppLanguage Language { get; set; } = AppLanguage.English;
     public WeightUnit WeightUnit { get; set; } = WeightUnit.Kg;
     public HeightUnit HeightUnit { get; set; } = HeightUnit.Cm;
@@ -88,12 +88,15 @@ public class Food
     public double Carbs { get; set; }
     public double Fat { get; set; }
     public double Fiber { get; set; }
-    public double VitaminA { get; set; }   // µg
-    public double VitaminC { get; set; }   // mg
-    public double VitaminD { get; set; }   // µg
-    public double Calcium { get; set; }    // mg
-    public double Iron { get; set; }       // mg
-    public double Potassium { get; set; }  // mg
+
+    // Not used by the app any more. Databases made by earlier versions have these as NOT NULL columns,
+    // so they stay mapped; otherwise saving a custom food there would fail.
+    public double VitaminA { get; set; }
+    public double VitaminC { get; set; }
+    public double VitaminD { get; set; }
+    public double Calcium { get; set; }
+    public double Iron { get; set; }
+    public double Potassium { get; set; }
 }
 
 public class MealEntry
@@ -105,14 +108,6 @@ public class MealEntry
     public int FoodId { get; set; }
     public Food? Food { get; set; }
     public double Grams { get; set; }
-}
-
-public class WaterEntry
-{
-    public int Id { get; set; }
-    public int UserId { get; set; }
-    public DateTime Date { get; set; }
-    public int Ml { get; set; }
 }
 
 public class WeightEntry

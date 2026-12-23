@@ -1,0 +1,300 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Threading;
+using FitApp.Controls;
+using FitApp.Data;
+using FitApp.Models;
+using FitApp.Services;
+using FitApp.Views;
+using Button = System.Windows.Controls.Button;
+using ListBox = System.Windows.Controls.ListBox;
+
+/// <summary>
+/// Runs inside the real FitApp.exe on Windows (as a .NET startup hook), walks through every page in every
+/// theme and saves screenshots. Any unhandled exception or failed check ends the run with exit code 1.
+/// Uses the normal database path, so run it on a build machine, not on a PC with your own FitApp data.
+/// Usage: set DOTNET_STARTUP_HOOKS to FitApp.UiSmoke.dll and FITAPP_SMOKE_OUT to a folder, then start FitApp.exe.
+/// </summary>
+internal static class StartupHook
+{
+    private static readonly List<string> Failures = new();
+    private static string _out = "";
+
+    /// <summary>Called by .NET before the app's own Main.</summary>
+    public static void Initialize()
+    {
+        _out = Environment.GetEnvironmentVariable("FITAPP_SMOKE_OUT") ?? Path.GetFullPath("screenshots");
+        Directory.CreateDirectory(_out);
+        new Thread(Attach) { IsBackground = true }.Start();
+    }
+
+    // Separate method, so WPF is loaded only after the app itself has started.
+    private static void Attach()
+    {
+        while (Application.Current == null) Thread.Sleep(50);
+        var dispatcher = Application.Current.Dispatcher;
+        dispatcher.UnhandledExceptionFilter += (_, e) => { Failures.Add(e.Exception.ToString()); Finish(); };
+        dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, async () =>
+        {
+            try
+            {
+                using (var db = new AppDbContext())
+                    if (db.Users.Any()) throw new InvalidOperationException("This PC has FitApp accounts; refusing to touch them.");
+                await Run();
+            }
+            catch (Exception ex) { Failures.Add(ex.ToString()); }
+            Finish();
+        });
+    }
+
+    private static void Finish()
+    {
+        File.WriteAllLines(Path.Combine(_out, "result.txt"), Failures.Count == 0 ? ["All checks passed."] : Failures.Select(f => "FAIL: " + f));
+        Environment.Exit(Failures.Count == 0 ? 0 : 1);
+    }
+
+    private static async Task Run()
+    {
+        var main = Application.Current.MainWindow!;
+        await Task.Delay(3000);
+
+        // Window: the title bar with its buttons must be on screen right after start.
+        var area = SystemParameters.WorkArea;
+        Check(main.Top >= area.Top - 1 && main.Left >= area.Left - 1 && main.Left + main.ActualWidth <= area.Right + 1
+              && main.Top + main.ActualHeight <= area.Bottom + 1, "The window does not fit on the screen");
+        Check(ThemeManager.Current == AppTheme.Performance, "Performance is not the default theme");
+        CheckVideoPlays(Navigator.Host!.Content, "welcome");
+        Shot("01-welcome");
+
+        // Sign up through the real form
+        Navigator.Go(new SignUpView());
+        var signUp = (SignUpView)Navigator.Host!.Content;
+        await Task.Delay(300);
+        Named<System.Windows.Controls.TextBox>(signUp, "NameBox").Text = "Alex Morgan";
+        Named<System.Windows.Controls.TextBox>(signUp, "UsernameBox").Text = "alex";
+        Named<PasswordBox>(signUp, "PasswordBox").Password = "test-password";
+        Named<PasswordBox>(signUp, "ConfirmBox").Password = "test-password";
+        await Task.Delay(300);
+        Shot("02-signup-1");
+        Click(signUp, "NextButton");
+        var birth = Named<BirthDateInput>(signUp, "BirthPicker");
+        Check(birth.SelectedDate == null, "Date of birth should start empty");
+        Named<System.Windows.Controls.TextBox>(signUp, "HeightBox").Text = "180";
+        Named<System.Windows.Controls.TextBox>(signUp, "WeightBox").Text = "78";
+        await Task.Delay(300);
+        Shot("03-signup-2-empty");
+        Click(signUp, "NextButton");
+        Check(Named<TextBlock>(signUp, "ErrorText").Visibility == Visibility.Visible, "An empty date of birth was accepted");
+        CheckBirthDate(birth);
+        birth.SelectedDate = new DateTime(1998, 4, 17);
+        var year = Named<System.Windows.Controls.ComboBox>(birth, "YearBox");
+        year.IsDropDownOpen = true;
+        await Task.Delay(600);
+        Shot("04-signup-2-year-list");
+        year.IsDropDownOpen = false;
+        for (int step = 3; step <= 5; step++)
+        {
+            Click(signUp, "NextButton");
+            await Task.Delay(300);
+            Shot($"05-signup-{step}");
+        }
+        Click(signUp, "NextButton");
+        await Task.Delay(500);
+        Check(Navigator.Host.Content is ShellView, "Sign up did not open the app");
+        Check(Session.User?.BirthDate == new DateTime(1998, 4, 17), "Wrong date of birth saved");
+
+        SeedHistory();
+        var shell = (ShellView)Navigator.Host.Content;
+
+        // Add food: pick a food in the dialog, then press Add
+        shell.Go("Nutrition");
+        await Task.Delay(300);
+        var nutrition = Descendants<NutritionView>(shell).First();
+        await WithDialog<AddFoodWindow>(() => Descendants<Button>(nutrition).First(b => b.Tag is MealType)
+            .RaiseEvent(new RoutedEventArgs(Button.ClickEvent)), async dlg =>
+        {
+            var list = Named<ListBox>(dlg, "List");
+            Check(list.Items.Count >= 50, $"Food list has only {list.Items.Count} items");
+            list.SelectedIndex = 3;
+            await Task.Delay(300);
+            Shot("06-add-food");
+            Click(dlg, "AddButton");
+        });
+        using (var db = new AppDbContext())
+            Check(db.MealEntries.Count(m => m.UserId == Session.UserId && m.Date == DateTime.Today) == 1, "The food was not saved");
+
+        string[] pages = ["Home", "Exercises", "Calendar", "Nutrition", "Calculator", "Progress", "Profile", "Settings"];
+        foreach (var theme in new[] { AppTheme.Performance, AppTheme.Dark, AppTheme.Light })
+        {
+            ThemeManager.Apply(theme);
+            foreach (var page in pages)
+            {
+                shell.Go(page);
+                await Task.Delay(page is "Progress" or "Exercises" ? 2500 : 400);
+                Shot($"10-{theme}-{page}");
+                if (page == "Progress") CheckChartBackground(shell, theme);
+                if (page == "Exercises") CheckVideoPlays(shell, "exercise");
+                if (page == "Home")
+                    Check(Descendants<TextBlock>(Descendants<System.Windows.Controls.ComboBox>(shell).First()).All(t => !t.Text.Contains("FitApp.")),
+                        "The saved workout list shows a class name");
+            }
+        }
+
+        ThemeManager.Apply(AppTheme.Performance);
+        foreach (var lang in Enum.GetValues<AppLanguage>())
+        {
+            Loc.Apply(lang);
+            foreach (var page in pages) { shell.Go(page); await Task.Delay(150); }
+            shell.Go("Progress");
+            await Task.Delay(1500);
+            Shot($"20-{lang}-Progress");
+        }
+        Loc.Apply(AppLanguage.English);
+
+        // Every built-in exercise has a video file
+        shell.Go("Exercises");
+        using (var db = new AppDbContext())
+            foreach (var ex in db.Exercises.Where(e => !e.IsCustom).ToList())
+                Check(Display.VideoPath(ex) != null, $"No video for {ex.Key}");
+
+        // Log out: "No" stays, "Yes" leaves
+        await AnswerLogout(shell, "Common_No");
+        Check(Session.User != null && Navigator.Host.Content is ShellView, "\"No\" logged out anyway");
+        await AnswerLogout(shell, "Common_Yes");
+        Check(Session.User == null && Navigator.Host.Content is WelcomeView, "\"Yes\" did not log out");
+        foreach (var lang in Enum.GetValues<AppLanguage>())
+        {
+            Loc.Apply(lang);
+            await Task.Delay(400);
+            Shot($"30-welcome-{lang}");
+        }
+    }
+
+    private static void CheckBirthDate(BirthDateInput input)
+    {
+        input.SelectedDate = new DateTime(2004, 2, 29);
+        Named<System.Windows.Controls.ComboBox>(input, "YearBox").SelectedItem = 2003;
+        Check(input.SelectedDate == new DateTime(2003, 2, 28), "29 February was kept in a non-leap year");
+        Named<System.Windows.Controls.ComboBox>(input, "MonthBox").SelectedIndex = 0;
+        Named<System.Windows.Controls.ComboBox>(input, "DayBox").SelectedItem = 31;
+        Check(input.SelectedDate == new DateTime(2003, 1, 31), "31 January cannot be chosen");
+    }
+
+    /// <summary>The corner of each chart must have the card color of the theme, not white.</summary>
+    private static void CheckChartBackground(ShellView shell, AppTheme theme)
+    {
+        foreach (var name in new[] { "WeightChart", "MuscleChart" })
+        {
+            var chart = Descendants<FrameworkElement>(shell).First(e => e.Name == name);
+            var p = chart.PointToScreen(new System.Windows.Point(3, 3));
+            using var bmp = new System.Drawing.Bitmap(1, 1);
+            using var g = System.Drawing.Graphics.FromImage(bmp);
+            g.CopyFromScreen((int)p.X, (int)p.Y, 0, 0, bmp.Size);
+            var got = bmp.GetPixel(0, 0);
+            var want = ThemeManager.Color("Surface");
+            Check(Math.Abs(got.R - want.R) + Math.Abs(got.G - want.G) + Math.Abs(got.B - want.B) < 12, $"{name} background in {theme} is {got}, expected {want}");
+        }
+    }
+
+    /// <summary>The video opened, so Windows can decode it (yuv444p files, for example, only show "No video").</summary>
+    private static void CheckVideoPlays(object root, string what)
+        => Check(Descendants<MediaElement>((DependencyObject)root).First().NaturalVideoWidth > 0, $"The {what} video did not open");
+
+    private static Task AnswerLogout(ShellView shell, string answerKey)
+        => WithDialog<Window>(() => Invoke(shell, "Logout_Click"), async dlg =>
+        {
+            await Task.Delay(300);
+            Shot("25-logout");
+            Descendants<Button>(dlg).First(b => (string)b.Content == Loc.T(answerKey)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        });
+
+    /// <summary>Runs an action that opens a modal dialog and drives the dialog while it is open.</summary>
+    private static async Task WithDialog<T>(Action open, Func<T, Task> drive) where T : Window
+    {
+        var done = new TaskCompletionSource();
+        _ = Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Background, async () =>
+        {
+            try
+            {
+                await Task.Delay(700);
+                var dlg = Application.Current.Windows.OfType<T>().FirstOrDefault(w => w != Application.Current.MainWindow && w.IsVisible)
+                          ?? throw new InvalidOperationException($"{typeof(T).Name} did not open");
+                await drive(dlg);
+                await Task.Delay(200);
+                if (dlg.IsVisible) { Failures.Add($"{dlg.Title} stayed open"); dlg.Close(); }
+                done.SetResult();
+            }
+            catch (Exception ex) { done.SetException(ex); }
+        });
+        open();
+        await done.Task;
+    }
+
+    private static void SeedHistory()
+    {
+        using var db = new AppDbContext();
+        int uid = Session.UserId;
+        var exercises = db.Exercises.ToList();
+        for (int d = 6; d >= 1; d--)
+        {
+            var date = DateTime.Today.AddDays(-d);
+            db.WeightEntries.Add(new WeightEntry { UserId = uid, Date = date, WeightKg = 79.5 - 0.2 * (6 - d) });
+            foreach (var food in db.Foods.OrderBy(f => f.Id).Skip(d).Take(5).ToList())
+                db.MealEntries.Add(new MealEntry { UserId = uid, Date = date, Meal = MealType.Lunch, FoodId = food.Id, Grams = 220 + 20 * d });
+            db.WorkoutSessions.Add(new WorkoutSession
+            {
+                UserId = uid, Name = "Full body", StartedAt = date.AddHours(18), DurationSeconds = 3000 + 60 * d,
+                Exercises = exercises.Where((_, i) => i % 6 == d % 6 || i % 5 == 0).Select((x, i) => new SessionExercise
+                {
+                    ExerciseId = x.Id, Order = i,
+                    Sets = Enumerable.Range(1, 3).Select(n => new SetEntry { SetNumber = n, Reps = 10, WeightKg = 40 }).ToList(),
+                }).ToList(),
+            });
+        }
+        db.SaveChanges();
+    }
+
+    private static void Shot(string name)
+    {
+        var win = Application.Current.MainWindow!;
+        win.Activate();
+        var p = new System.Windows.Point(win.Left, win.Top);
+        var dpi = VisualTreeHelper.GetDpi(win);
+        using var bmp = new System.Drawing.Bitmap((int)(win.ActualWidth * dpi.DpiScaleX), (int)(win.ActualHeight * dpi.DpiScaleY));
+        using (var g = System.Drawing.Graphics.FromImage(bmp))
+            g.CopyFromScreen((int)(p.X * dpi.DpiScaleX), (int)(p.Y * dpi.DpiScaleY), 0, 0, bmp.Size);
+        bmp.Save(Path.Combine(_out, name + ".png"), System.Drawing.Imaging.ImageFormat.Png);
+    }
+
+    private static void Check(bool ok, string message)
+    {
+        if (!ok) Failures.Add(message);
+    }
+
+    private static T Named<T>(FrameworkElement root, string name) where T : class
+        => root.FindName(name) as T ?? throw new InvalidOperationException($"{name} not found");
+
+    private static void Click(FrameworkElement root, string name)
+        => Named<Button>(root, name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+    private static void Invoke(object target, string method)
+        => target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(target, [target, new RoutedEventArgs()]);
+
+    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T t) yield return t;
+            foreach (var x in Descendants<T>(child)) yield return x;
+        }
+    }
+}

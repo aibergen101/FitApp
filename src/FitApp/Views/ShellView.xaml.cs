@@ -111,7 +111,7 @@ public partial class ShellView : UserControl, IDisposable
 
     private void Logout_Click(object sender, RoutedEventArgs e)
     {
-        if (ActiveWorkout != null && !Ui.Confirm(Loc.T("Workout_DiscardOnLogout"))) return;
+        if (!Ui.Confirm(Loc.T(ActiveWorkout != null ? "Workout_DiscardOnLogout" : "Logout_Confirm"), Loc.T("Nav_Logout"))) return;
         ActiveWorkout?.Stop();
         Session.User = null;
         Navigator.Go(new WelcomeView());

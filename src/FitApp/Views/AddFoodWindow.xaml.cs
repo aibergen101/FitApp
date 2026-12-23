@@ -25,6 +25,7 @@ public partial class AddFoodWindow : Window
         Meal = meal;
         Ui.FillChips(MealPanel, "meal", meal, m => Meal = m);
         LoadFoods();
+        UpdatePreview();
         Loaded += (_, _) => SearchBox.Focus();
     }
 
@@ -48,10 +49,17 @@ public partial class AddFoodWindow : Window
 
     private void UpdatePreview()
     {
-        if (List.SelectedItem is not Item item || !Units.TryParse(GramsBox.Text, out double g)) { PreviewText.Text = ""; return; }
+        if (!IsInitialized) return; // GramsBox raises TextChanged while the XAML is still loading
+        AddButton.IsEnabled = List.SelectedItem != null;
+        if (List.SelectedItem is not Item item || !Units.TryParse(GramsBox.Text, out double g))
+        {
+            PreviewText.Text = FiberText.Text = "";
+            return;
+        }
         var f = item.Food;
         double m = g / 100;
         PreviewText.Text = Loc.F("Food_Preview", Units.Num(f.Kcal * m), Units.Num(f.Protein * m, 1), Units.Num(f.Carbs * m, 1), Units.Num(f.Fat * m, 1));
+        FiberText.Text = $"{Loc.T("Macro_Fiber")} {Units.Num(f.Fiber * m, 1)} g";
     }
 
     private void Search_Changed(object sender, TextChangedEventArgs e) => Refresh();

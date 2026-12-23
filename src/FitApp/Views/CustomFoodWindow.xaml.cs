@@ -6,7 +6,7 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Create a custom food with calories, macros and vitamins per 100 g.</summary>
+/// <summary>Create a custom food with calories, macros and fiber per 100 g.</summary>
 public partial class CustomFoodWindow : Window
 {
     private readonly Dictionary<string, TextBox> _boxes = new();
@@ -14,14 +14,12 @@ public partial class CustomFoodWindow : Window
     private static readonly (string key, string label, bool required)[] FieldDefs =
     [
         ("Kcal", "Macro_Calories", true), ("Protein", "Macro_Protein", true), ("Carbs", "Macro_Carbs", true), ("Fat", "Macro_Fat", true),
-        ("Fiber", "Macro_Fiber", false), ("VitaminA", "Vit_A", false), ("VitaminC", "Vit_C", false), ("VitaminD", "Vit_D", false),
-        ("Calcium", "Min_Calcium", false), ("Iron", "Min_Iron", false), ("Potassium", "Min_Potassium", false),
+        ("Fiber", "Macro_Fiber", false),
     ];
 
     private static readonly Dictionary<string, string> UnitOf = new()
     {
         ["Kcal"] = "kcal", ["Protein"] = "g", ["Carbs"] = "g", ["Fat"] = "g", ["Fiber"] = "g",
-        ["VitaminA"] = "µg", ["VitaminC"] = "mg", ["VitaminD"] = "µg", ["Calcium"] = "mg", ["Iron"] = "mg", ["Potassium"] = "mg",
     };
 
     public Food? Created { get; private set; }
@@ -57,8 +55,6 @@ public partial class CustomFoodWindow : Window
             NameEn = name, NameAr = name, NameTr = name, NameFr = name,
             IsCustom = true, UserId = Session.UserId,
             Kcal = V("Kcal"), Protein = V("Protein"), Carbs = V("Carbs"), Fat = V("Fat"), Fiber = V("Fiber"),
-            VitaminA = V("VitaminA"), VitaminC = V("VitaminC"), VitaminD = V("VitaminD"),
-            Calcium = V("Calcium"), Iron = V("Iron"), Potassium = V("Potassium"),
         };
         using var db = new AppDbContext();
         db.Foods.Add(food);

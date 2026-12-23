@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitApp.Views;
 
-/// <summary>Home: greeting, three ways to train, today's calories and water, recent workouts.</summary>
+/// <summary>Home: greeting, three ways to train, today's calories, recent workouts.</summary>
 public partial class HomeView : UserControl
 {
     private record RecentItem(string Title, string Stats, string Notes)
@@ -60,17 +60,13 @@ public partial class HomeView : UserControl
         NoTemplatesText.Visibility = templates.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
         StartSavedButton.IsEnabled = templates.Count > 0;
 
-        // Calories and water
+        // Calories
         var targets = NutritionCalculator.For(user);
         var totals = Repo.Totals(Repo.Meals(db, DateTime.Today));
         CaloriesText.Text = $"{Units.Num(totals.Kcal)} / {Units.Num(targets.Kcal)} {Loc.T("Unit_Kcal")}";
         CaloriesBar.Maximum = targets.Kcal;
         CaloriesBar.Value = Math.Min(totals.Kcal, targets.Kcal);
         MacrosText.Text = Loc.F("Home_MacrosLine", Units.Num(totals.Protein), targets.Protein, Units.Num(totals.Carbs), targets.Carbs, Units.Num(totals.Fat), targets.Fat);
-        int water = db.WaterEntries.Where(w => w.UserId == user.Id && w.Date == DateTime.Today).Sum(w => (int?)w.Ml) ?? 0;
-        WaterText.Text = $"{water} / {targets.WaterMl} {Loc.T("Unit_Ml")}";
-        WaterBar.Maximum = targets.WaterMl;
-        WaterBar.Value = Math.Min(water, targets.WaterMl);
 
         // Recent workouts with their notes
         var recent = db.WorkoutSessions.Include(s => s.Exercises).ThenInclude(e => e.Sets)
@@ -96,12 +92,6 @@ public partial class HomeView : UserControl
 
     private void StartEmpty_Click(object sender, RoutedEventArgs e)
         => ShellView.Current?.StartWorkout(new WorkoutSessionView(Loc.T("Home_EmptyWorkout"), []));
-
-    private void Water_Click(object sender, RoutedEventArgs e)
-    {
-        Repo.AddWater(int.Parse((string)((Button)sender).Tag));
-        Load();
-    }
 
     private void LogFood_Click(object sender, RoutedEventArgs e) => ShellView.Current?.Go("Nutrition");
 }

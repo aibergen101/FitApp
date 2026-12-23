@@ -4,24 +4,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitApp.Services;
 
-public record NutritionTotals(double Kcal, double Protein, double Carbs, double Fat, double Fiber,
-    double VitaminA, double VitaminC, double VitaminD, double Calcium, double Iron, double Potassium);
+public record NutritionTotals(double Kcal, double Protein, double Carbs, double Fat, double Fiber);
 
 /// <summary>Common database queries used by several pages.</summary>
 public static class Repo
 {
     public static NutritionTotals Totals(IEnumerable<MealEntry> entries)
     {
-        double k = 0, p = 0, c = 0, f = 0, fi = 0, va = 0, vc = 0, vd = 0, ca = 0, fe = 0, po = 0;
+        double k = 0, p = 0, c = 0, f = 0, fi = 0;
         foreach (var e in entries)
         {
             if (e.Food == null) continue;
             double m = e.Grams / 100;
             k += e.Food.Kcal * m; p += e.Food.Protein * m; c += e.Food.Carbs * m; f += e.Food.Fat * m; fi += e.Food.Fiber * m;
-            va += e.Food.VitaminA * m; vc += e.Food.VitaminC * m; vd += e.Food.VitaminD * m;
-            ca += e.Food.Calcium * m; fe += e.Food.Iron * m; po += e.Food.Potassium * m;
         }
-        return new NutritionTotals(k, p, c, f, fi, va, vc, vd, ca, fe, po);
+        return new NutritionTotals(k, p, c, f, fi);
     }
 
     public static List<MealEntry> Meals(AppDbContext db, DateTime date)
@@ -31,19 +28,6 @@ public static class Repo
     {
         using var db = new AppDbContext();
         return Totals(Meals(db, date)).Kcal;
-    }
-
-    public static int WaterOn(DateTime date)
-    {
-        using var db = new AppDbContext();
-        return db.WaterEntries.Where(w => w.UserId == Session.UserId && w.Date == date.Date).Sum(w => (int?)w.Ml) ?? 0;
-    }
-
-    public static void AddWater(int ml)
-    {
-        using var db = new AppDbContext();
-        db.WaterEntries.Add(new WaterEntry { UserId = Session.UserId, Date = DateTime.Today, Ml = ml });
-        db.SaveChanges();
     }
 
     /// <summary>Logs today's weigh-in (replacing an earlier one from today) and updates the profile weight.</summary>

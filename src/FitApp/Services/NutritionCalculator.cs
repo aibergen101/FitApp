@@ -71,12 +71,6 @@ public static class NutritionCalculator
         _ => "Bmi_Obese",
     };
 
-    // Daily reference intakes used for the vitamins & minerals bars.
-    public static double VitaminATarget(Sex s) => s == Sex.Male ? 900 : 700;     // µg
-    public static double VitaminCTarget(Sex s) => s == Sex.Male ? 90 : 75;       // mg
-    public static double VitaminDTarget(Sex s) => 15;                            // µg
-    public static double CalciumTarget(Sex s) => 1000;                           // mg
-    public static double IronTarget(Sex s) => s == Sex.Male ? 8 : 18;            // mg
-    public static double PotassiumTarget(Sex s) => s == Sex.Male ? 3400 : 2600;  // mg
+    /// <summary>14 g of fiber per 1000 kcal.</summary>
     public static double FiberTarget(double kcal) => Math.Round(kcal / 1000 * 14); // g
 }

@@ -41,31 +41,18 @@
                 </Border>
             </UniformGrid>
 
-            <!-- Calories and water today -->
-            <UniformGrid Columns="2">
-                <Border Style="{StaticResource Card}">
-                    <StackPanel>
-                        <DockPanel>
-                            <Button DockPanel.Dock="Right" Content="{DynamicResource L_Home_LogFood}" Style="{StaticResource GhostButton}" Click="LogFood_Click"/>
-                            <TextBlock Text="{DynamicResource L_Home_CaloriesToday}" Style="{StaticResource H3}"/>
-                        </DockPanel>
-                        <TextBlock x:Name="CaloriesText" Style="{StaticResource Big}" Margin="0,6,0,8"/>
-                        <ProgressBar x:Name="CaloriesBar"/>
-                        <TextBlock x:Name="MacrosText" Style="{StaticResource Sub}" Margin="0,8,0,0"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Card}">
-                    <StackPanel>
-                        <TextBlock Text="{DynamicResource L_Home_WaterToday}" Style="{StaticResource H3}"/>
-                        <TextBlock x:Name="WaterText" Style="{StaticResource Big}" Margin="0,6,0,8"/>
-                        <ProgressBar x:Name="WaterBar" Foreground="{DynamicResource Chart6Brush}"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                            <Button Content="+250 ml" Style="{StaticResource SecondaryButton}" Tag="250" Click="Water_Click" Padding="10,6" Margin="0,0,6,0"/>
-                            <Button Content="+500 ml" Style="{StaticResource SecondaryButton}" Tag="500" Click="Water_Click" Padding="10,6"/>
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-            </UniformGrid>
+            <!-- Calories today -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource L_Home_LogFood}" Style="{StaticResource GhostButton}" Click="LogFood_Click"/>
+                        <TextBlock Text="{DynamicResource L_Home_CaloriesToday}" Style="{StaticResource H3}"/>
+                    </DockPanel>
+                    <TextBlock x:Name="CaloriesText" Style="{StaticResource Big}" Margin="0,6,0,8"/>
+                    <ProgressBar x:Name="CaloriesBar"/>
+                    <TextBlock x:Name="MacrosText" Style="{StaticResource Sub}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
 
             <!-- Recent workouts -->
             <Border Style="{StaticResource Card}">
