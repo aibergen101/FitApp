@@ -5,7 +5,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <!-- Index 0 is replaced at runtime by ThemeManager (Dark / Light / Performance). -->
-                <ResourceDictionary Source="Themes/Dark.xaml"/>
+                <ResourceDictionary Source="Themes/Performance.xaml"/>
                 <ResourceDictionary Source="Themes/Styles.xaml"/>
                 <!-- Interface strings (L_...) are added at runtime by Loc.Apply. -->
             </ResourceDictionary.MergedDictionaries>

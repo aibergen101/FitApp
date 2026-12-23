@@ -10,6 +10,8 @@ public static class Strings
     {
         // ---- Common ----
         ["Common_Ok"] = ["OK", "موافق", "Tamam", "OK"],
+        ["Common_Yes"] = ["Yes", "نعم", "Evet", "Oui"],
+        ["Common_No"] = ["No", "لا", "Hayır", "Non"],
         ["Common_Cancel"] = ["Cancel", "إلغاء", "İptal", "Annuler"],
         ["Common_Save"] = ["Save", "حفظ", "Kaydet", "Enregistrer"],
         ["Common_Add"] = ["Add", "إضافة", "Ekle", "Ajouter"],
@@ -32,10 +34,11 @@ public static class Strings
         ["Fmt_Sets"] = ["{0} sets", "{0} مجموعات", "{0} set", "{0} séries"],
 
         // ---- Welcome / login ----
-        ["Welcome_Tagline"] = ["Train right. Eat for your goal.", "تدرّب بشكل صحيح. تغذَّ لهدفك.", "Doğru antrenman yap. Hedefin için beslen.", "Entraîne-toi bien. Mange pour ton objectif."],
+        ["Welcome_Tagline"] = ["Stronger than yesterday.", "أقوى من الأمس.", "Dünden daha güçlü.", "Plus fort qu'hier."],
+        ["Welcome_Subtitle"] = ["Your training plan, nutrition and progress in one place, built around your goal.", "خطة تدريبك وتغذيتك وتقدمك في مكان واحد، مصممة حول هدفك.", "Antrenman planın, beslenmen ve gelişimin tek yerde, hedefine göre hazırlandı.", "Ton programme, ta nutrition et tes progrès au même endroit, construits autour de ton objectif."],
         ["Welcome_SignUp"] = ["Sign up", "إنشاء حساب", "Kayıt ol", "S'inscrire"],
         ["Welcome_LogIn"] = ["Log in", "تسجيل الدخول", "Giriş yap", "Se connecter"],
-        ["Welcome_Offline"] = ["Works fully offline — your data stays on this computer.", "يعمل دون إنترنت بالكامل — بياناتك تبقى على هذا الجهاز.", "Tamamen çevrimdışı çalışır — verilerin bu bilgisayarda kalır.", "Fonctionne entièrement hors ligne — tes données restent sur cet ordinateur."],
+        ["Welcome_Offline"] = ["No internet, no excuses. Everything works offline.", "بلا إنترنت، بلا أعذار. كل شيء يعمل دون اتصال.", "İnternet yok, bahane yok. Her şey çevrimdışı çalışır.", "Pas d'internet, pas d'excuses. Tout fonctionne hors ligne."],
         ["Login_Title"] = ["Welcome back", "مرحباً بعودتك", "Tekrar hoş geldin", "Bon retour"],
         ["Login_Subtitle"] = ["Log in to continue your training.", "سجّل الدخول لمتابعة تدريبك.", "Antrenmanına devam etmek için giriş yap.", "Connecte-toi pour continuer ton entraînement."],
         ["Login_Error"] = ["Wrong username or password.", "اسم المستخدم أو كلمة المرور غير صحيحة.", "Kullanıcı adı veya şifre yanlış.", "Nom d'utilisateur ou mot de passe incorrect."],
@@ -49,6 +52,9 @@ public static class Strings
         ["Field_ConfirmPassword"] = ["Confirm password", "تأكيد كلمة المرور", "Şifreyi onayla", "Confirmer le mot de passe"],
         ["Field_Sex"] = ["Sex", "الجنس", "Cinsiyet", "Sexe"],
         ["Field_BirthDate"] = ["Date of birth", "تاريخ الميلاد", "Doğum tarihi", "Date de naissance"],
+        ["Birth_Year"] = ["Year", "السنة", "Yıl", "Année"],
+        ["Birth_Month"] = ["Month", "الشهر", "Ay", "Mois"],
+        ["Birth_Day"] = ["Day", "اليوم", "Gün", "Jour"],
         ["Field_Age"] = ["Age", "العمر", "Yaş", "Âge"],
         ["Field_Units"] = ["Units", "الوحدات", "Birimler", "Unités"],
         ["Field_Height"] = ["Height", "الطول", "Boy", "Taille"],
@@ -82,6 +88,11 @@ public static class Strings
 
         // ---- Sign up ----
         ["SignUp_Step"] = ["Step {0} of {1}", "الخطوة {0} من {1}", "Adım {0} / {1}", "Étape {0} sur {1}"],
+        ["SignUp_Motivation1"] = ["Every result starts with a first step. Take yours.", "كل نتيجة تبدأ بخطوة أولى. ابدأ خطوتك الآن.", "Her sonuç bir ilk adımla başlar. Şimdi sıra sende.", "Chaque résultat commence par un premier pas. Fais le tien."],
+        ["SignUp_Motivation2"] = ["No two athletes are the same. Your calories and macros start from your body.", "لا يوجد رياضيان متشابهان. سعراتك ومغذياتك تبدأ من جسمك.", "Hiçbir sporcu bir diğerinin aynısı değildir. Kalorilerin ve makroların senin vücuduna göre hesaplanır.", "Aucun athlète ne ressemble à un autre. Tes calories et tes macros partent de ton corps."],
+        ["SignUp_Motivation3"] = ["Know what you train for. Every set and every meal will count toward it.", "اعرف لماذا تتدرب. كل مجموعة وكل وجبة ستقرّبك من هدفك.", "Ne için çalıştığını bil. Her set ve her öğün seni hedefine yaklaştırır.", "Sache pourquoi tu t'entraînes. Chaque série et chaque repas compteront."],
+        ["SignUp_Motivation4"] = ["Start from where you are. The plan is set to your level.", "ابدأ من حيث أنت. الخطة تناسب مستواك.", "Bulunduğun yerden başla. Plan seviyene göre hazırlanır.", "Pars de là où tu en es. Le programme s'adapte à ton niveau."],
+        ["SignUp_Motivation5"] = ["Your plan, your rules. Discipline does the rest.", "خطتك وقواعدك. والباقي على الانضباط.", "Senin planın, senin kuralların. Gerisi disiplin işi.", "Ton programme, tes règles. La discipline fait le reste."],
         ["SignUp_AccountTitle"] = ["Create your account", "أنشئ حسابك", "Hesabını oluştur", "Crée ton compte"],
         ["SignUp_BodyTitle"] = ["About you", "معلومات عنك", "Seni tanıyalım", "À propos de toi"],
         ["SignUp_GoalTitle"] = ["What is your goal?", "ما هو هدفك؟", "Hedefin nedir?", "Quel est ton objectif ?"],
@@ -109,6 +120,7 @@ public static class Strings
         ["Nav_Profile"] = ["Profile", "الملف الشخصي", "Profil", "Profil"],
         ["Nav_Settings"] = ["Settings", "الإعدادات", "Ayarlar", "Paramètres"],
         ["Nav_Logout"] = ["Log out", "تسجيل الخروج", "Çıkış yap", "Se déconnecter"],
+        ["Logout_Confirm"] = ["Are you sure you want to log out? Your progress is saved on this computer.", "هل تريد بالتأكيد تسجيل الخروج؟ تقدمك محفوظ على هذا الجهاز.", "Çıkış yapmak istediğine emin misin? İlerlemen bu bilgisayarda kayıtlı.", "Veux-tu vraiment te déconnecter ? Tes progrès sont enregistrés sur cet ordinateur."],
         ["Nav_WorkoutInProgress"] = ["Workout in progress", "تمرين جارٍ", "Devam eden antrenman", "Séance en cours"],
 
         // ---- Home ----
@@ -126,7 +138,6 @@ public static class Strings
         ["Home_ExerciseCount"] = ["{0} exercises", "{0} تمارين", "{0} egzersiz", "{0} exercices"],
         ["Home_NoSaved"] = ["No saved workouts yet. Use \"Save as a workout\" during a session.", "لا توجد تمارين محفوظة بعد. استخدم \"حفظ كتمرين\" أثناء الجلسة.", "Henüz kayıtlı antrenman yok. Seans sırasında \"Antrenman olarak kaydet\"i kullan.", "Aucune séance enregistrée. Utilise « Enregistrer comme séance » pendant l'entraînement."],
         ["Home_CaloriesToday"] = ["Calories today", "السعرات اليوم", "Bugünkü kalori", "Calories aujourd'hui"],
-        ["Home_WaterToday"] = ["Water today", "الماء اليوم", "Bugünkü su", "Eau aujourd'hui"],
         ["Home_LogFood"] = ["Log food", "سجّل الطعام", "Yemek ekle", "Noter un repas"],
         ["Home_MacrosLine"] = ["Protein {0}/{1} g · Carbs {2}/{3} g · Fat {4}/{5} g", "بروتين {0}/{1} غ · كربوهيدرات {2}/{3} غ · دهون {4}/{5} غ", "Protein {0}/{1} g · Karb. {2}/{3} g · Yağ {4}/{5} g", "Protéines {0}/{1} g · Glucides {2}/{3} g · Lipides {4}/{5} g"],
         ["Home_Recent"] = ["Recent workouts", "التمارين الأخيرة", "Son antrenmanlar", "Séances récentes"],
@@ -170,10 +181,7 @@ public static class Strings
         ["Nutrition_CustomFood"] = ["+ Custom food", "+ طعام مخصص", "+ Özel yiyecek", "+ Aliment perso"],
         ["Nutrition_MealSummary"] = ["{0} kcal · P {1} g · C {2} g · F {3} g", "{0} سعرة · ب {1} غ · ك {2} غ · د {3} غ", "{0} kcal · P {1} g · K {2} g · Y {3} g", "{0} kcal · P {1} g · G {2} g · L {3} g"],
         ["Nutrition_DailyTotals"] = ["Daily totals", "إجمالي اليوم", "Günlük toplam", "Totaux du jour"],
-        ["Nutrition_Vitamins"] = ["Vitamins & minerals", "الفيتامينات والمعادن", "Vitaminler ve mineraller", "Vitamines et minéraux"],
         ["Nutrition_Water"] = ["Water", "الماء", "Su", "Eau"],
-        ["Nutrition_UndoWater"] = ["Undo", "تراجع", "Geri al", "Annuler"],
-        ["Nutrition_WaterGoalHint"] = ["Goal = 35 ml per kg of body weight ({0}).", "الهدف = 35 مل لكل كغ من وزن الجسم ({0}).", "Hedef = vücut ağırlığının kg'ı başına 35 ml ({0}).", "Objectif = 35 ml par kg de poids corporel ({0})."],
         ["Nutrition_MealPlan"] = ["Suggested meal plan", "خطة الوجبات المقترحة", "Önerilen beslenme planı", "Plan de repas proposé"],
         ["Nutrition_PlanHint"] = ["Built from the food database to match about {0} kcal.", "مبنية من قاعدة بيانات الأطعمة لتناسب حوالي {0} سعرة.", "Yaklaşık {0} kcal'ye uyacak şekilde besin veritabanından hazırlandı.", "Construit à partir de la base d'aliments pour environ {0} kcal."],
         ["Nutrition_ShowPlan"] = ["Show suggested plan", "اعرض الخطة المقترحة", "Önerilen planı göster", "Afficher le plan proposé"],
@@ -200,7 +208,7 @@ public static class Strings
         ["Calc_Results"] = ["Results", "النتائج", "Sonuçlar", "Résultats"],
         ["Calc_DailyCalories"] = ["Daily calories for your goal", "السعرات اليومية لهدفك", "Hedefin için günlük kalori", "Calories quotidiennes pour ton objectif"],
         ["Calc_BmrLine"] = ["BMR {0} kcal · maintenance (TDEE) {1} kcal", "معدل الأيض الأساسي {0} سعرة · سعرات الثبات {1} سعرة", "BMH {0} kcal · koruma (TDEE) {1} kcal", "Métabolisme de base {0} kcal · maintien (TDEE) {1} kcal"],
-        ["Calc_WaterLine"] = ["Water: {0} ml per day", "الماء: {0} مل يومياً", "Su: günde {0} ml", "Eau : {0} ml par jour"],
+        ["Calc_WaterLine"] = ["Recommended water: {0} ml per day", "كمية الماء الموصى بها: {0} مل يومياً", "Önerilen su: günde {0} ml", "Eau recommandée : {0} ml par jour"],
         ["Calc_Method"] = ["Mifflin–St Jeor equation × activity factor, adjusted for your goal. Protein 1.6–2.2 g/kg, fat ≥25% of calories, carbs fill the rest.",
                            "معادلة ميفلين-سانت جيور × عامل النشاط، معدّلة حسب هدفك. البروتين 1.6–2.2 غ/كغ، الدهون ≥25% من السعرات، والباقي كربوهيدرات.",
                            "Mifflin–St Jeor denklemi × aktivite katsayısı, hedefine göre ayarlanır. Protein 1,6–2,2 g/kg, yağ kalorinin ≥%25'i, kalan karbonhidrat.",
@@ -259,7 +267,7 @@ public static class Strings
         // ---- Settings ----
         ["Settings_Instant"] = ["Changes apply and save instantly.", "تُطبَّق التغييرات وتُحفظ فوراً.", "Değişiklikler anında uygulanır ve kaydedilir.", "Les modifications s'appliquent et s'enregistrent immédiatement."],
         ["Settings_Theme"] = ["Theme", "المظهر", "Tema", "Thème"],
-        ["Settings_ThemeHint"] = ["Performance is a high-contrast, flat theme for training in the gym.", "مظهر الأداء عالي التباين ومسطح للتدريب في النادي.", "Performans, salonda antrenman için yüksek kontrastlı, sade bir temadır.", "Performance est un thème plat à fort contraste, pensé pour la salle."],
+        ["Settings_ThemeHint"] = ["Performance is the base theme: calm, dark and minimal, made for training.", "مظهر الأداء هو المظهر الأساسي: داكن وهادئ وبسيط، مصمم للتدريب.", "Performans temel temadır: koyu, sakin ve sade, antrenman için tasarlandı.", "Performance est le thème de base : sombre, calme et minimaliste, pensé pour l'entraînement."],
         ["Settings_Units"] = ["Units", "الوحدات", "Birimler", "Unités"],
         ["Settings_UnitsHint"] = ["Data is always stored in kg and cm, so switching never changes your numbers.", "تُخزَّن البيانات دائماً بالكغ والسم، لذا لا يغيّر التبديل أرقامك.", "Veriler her zaman kg ve cm olarak saklanır, bu yüzden değiştirmek sayılarını bozmaz.", "Les données sont toujours stockées en kg et cm : changer d'unité ne modifie jamais tes chiffres."],
         ["Settings_Language"] = ["Language", "اللغة", "Dil", "Langue"],

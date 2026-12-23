@@ -99,7 +99,6 @@ public static class DbSeeder
             _ = db.ExerciseTexts.FirstOrDefault();
             _ = db.Foods.FirstOrDefault();
             _ = db.MealEntries.FirstOrDefault();
-            _ = db.WaterEntries.FirstOrDefault();
             _ = db.WeightEntries.FirstOrDefault();
             _ = db.WorkoutTemplates.FirstOrDefault();
             _ = db.TemplateExercises.FirstOrDefault();

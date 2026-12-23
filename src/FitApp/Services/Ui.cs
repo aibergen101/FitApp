@@ -43,8 +43,24 @@ public static class Ui
         }
     }
 
-    public static bool Confirm(string message)
-        => MessageBox.Show(Application.Current.MainWindow, message, "FitApp", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+    /// <summary>Asks a yes/no question in a themed dialog. "No" is the default, so Enter or Esc never confirms by accident.</summary>
+    public static bool Confirm(string message, string title = "FitApp")
+    {
+        var no = new Button { Content = Loc.T("Common_No"), IsDefault = true, IsCancel = true, MinWidth = 100 };
+        var yes = new Button { Content = Loc.T("Common_Yes"), MinWidth = 100, Margin = new Thickness(0, 0, 8, 0),
+            Style = (Style)Application.Current.Resources["SecondaryButton"] };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        buttons.Children.Add(yes);
+        buttons.Children.Add(no);
+        var panel = new StackPanel { Margin = new Thickness(24), Width = 380 };
+        panel.Children.Add(new TextBlock { Text = message, FontSize = 15, Margin = new Thickness(0, 0, 0, 22) });
+        panel.Children.Add(buttons);
+
+        var win = Dialog(panel, title);
+        yes.Click += (_, _) => { win.DialogResult = true; };
+        win.Loaded += (_, _) => no.Focus();
+        return win.ShowDialog() == true;
+    }
 
     public static void Info(string message)
         => MessageBox.Show(Application.Current.MainWindow, message, "FitApp", MessageBoxButton.OK, MessageBoxImage.Information);

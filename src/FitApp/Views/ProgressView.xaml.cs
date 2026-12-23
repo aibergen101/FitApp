@@ -56,6 +56,7 @@ public partial class ProgressView : UserControl
 
     private void StyleChart(CartesianChart chart)
     {
+        chart.Background = ThemeManager.Brush("Surface"); // without this the chart canvas is painted white
         chart.LegendTextPaint = new SolidColorPaint(Sk("Text"));
         chart.TooltipTextPaint = new SolidColorPaint(Sk("Text"));
         chart.TooltipBackgroundPaint = new SolidColorPaint(Sk("Surface2"));
@@ -124,6 +125,7 @@ public partial class ProgressView : UserControl
             Fill = new SolidColorPaint(Sk(Palette[(int)p.group % Palette.Length])),
             Stroke = new SolidColorPaint(Sk("Surface"), 2),
         }).ToArray();
+        MuscleChart.Background = ThemeManager.Brush("Surface");
         MuscleChart.LegendPosition = LegendPosition.Hidden;
         MuscleChart.TooltipTextPaint = new SolidColorPaint(Sk("Text"));
         MuscleChart.TooltipBackgroundPaint = new SolidColorPaint(Sk("Surface2"));

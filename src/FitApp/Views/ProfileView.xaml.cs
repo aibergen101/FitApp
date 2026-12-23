@@ -25,7 +25,6 @@ public partial class ProfileView : UserControl
         NameBox.Text = u.FullName;
         Ui.FillChips(SexPanel, "psex", u.Sex, _ => Recalculate());
         BirthPicker.SelectedDate = u.BirthDate;
-        BirthPicker.DisplayDateEnd = DateTime.Today;
         HeightBox.Text = Units.Num(Units.CmToDisplay(u.HeightCm), 1);
         WeightBox.Text = Units.Num(Units.KgToDisplay(u.WeightKg), 1);
         TargetBox.Text = Units.Num(Units.KgToDisplay(u.TargetWeightKg), 1);
@@ -86,7 +85,7 @@ public partial class ProfileView : UserControl
     }
 
     private void Input_Changed(object sender, TextChangedEventArgs e) => Recalculate();
-    private void Birth_Changed(object? sender, SelectionChangedEventArgs e) => Recalculate();
+    private void Birth_Changed(object? sender, EventArgs e) => Recalculate();
 
     private void Photo_Click(object sender, RoutedEventArgs e)
     {

@@ -24,7 +24,7 @@ public class User
     public bool WantsReadyMealPlan { get; set; } = true;
 
     // Settings (applied and saved instantly from the Settings page)
-    public AppTheme Theme { get; set; } = AppTheme.Dark;
+    public AppTheme Theme { get; set; } = AppTheme.Performance;
     public AppLanguage Language { get; set; } = AppLanguage.English;
     public WeightUnit WeightUnit { get; set; } = WeightUnit.Kg;
     public HeightUnit HeightUnit { get; set; } = HeightUnit.Cm;
@@ -105,14 +105,6 @@ public class MealEntry
     public int FoodId { get; set; }
     public Food? Food { get; set; }
     public double Grams { get; set; }
-}
-
-public class WaterEntry
-{
-    public int Id { get; set; }
-    public int UserId { get; set; }
-    public DateTime Date { get; set; }
-    public int Ml { get; set; }
 }
 
 public class WeightEntry

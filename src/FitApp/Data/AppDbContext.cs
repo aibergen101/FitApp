@@ -10,7 +10,6 @@ public class AppDbContext : DbContext
     public DbSet<ExerciseText> ExerciseTexts => Set<ExerciseText>();
     public DbSet<Food> Foods => Set<Food>();
     public DbSet<MealEntry> MealEntries => Set<MealEntry>();
-    public DbSet<WaterEntry> WaterEntries => Set<WaterEntry>();
     public DbSet<WeightEntry> WeightEntries => Set<WeightEntry>();
     public DbSet<WorkoutTemplate> WorkoutTemplates => Set<WorkoutTemplate>();
     public DbSet<TemplateExercise> TemplateExercises => Set<TemplateExercise>();
@@ -42,7 +41,6 @@ public class AppDbContext : DbContext
         b.Entity<AppSetting>().HasKey(s => s.Key);
         b.Entity<ExerciseText>().HasIndex(t => new { t.ExerciseId, t.Lang }).IsUnique();
         b.Entity<MealEntry>().HasIndex(m => new { m.UserId, m.Date });
-        b.Entity<WaterEntry>().HasIndex(w => new { w.UserId, w.Date });
         b.Entity<WeightEntry>().HasIndex(w => new { w.UserId, w.Date });
         b.Entity<PlannedWorkout>().HasIndex(p => new { p.UserId, p.Date });
         b.Entity<WorkoutSession>().HasIndex(s => new { s.UserId, s.StartedAt });

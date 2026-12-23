@@ -1,4 +1,6 @@
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Interop;
 using System.Windows.Media;
 using FitApp.Models;
 
@@ -7,7 +9,7 @@ namespace FitApp.Services;
 /// <summary>Swaps the color dictionary (Dark / Light / Performance) at runtime.</summary>
 public static class ThemeManager
 {
-    public static AppTheme Current { get; private set; } = AppTheme.Dark;
+    public static AppTheme Current { get; private set; } = AppTheme.Performance;
     public static event Action? ThemeChanged;
 
     public static void Apply(AppTheme theme)
@@ -17,8 +19,23 @@ public static class ThemeManager
         // Index 0 is always the color dictionary (see App.xaml).
         dicts[0] = dict;
         Current = theme;
+        foreach (Window w in Application.Current.Windows) StyleTitleBar(w);
         ThemeChanged?.Invoke();
     }
+
+    /// <summary>Makes the Windows title bar dark or light to match the theme (Windows 10 2004 and newer; ignored elsewhere).</summary>
+    public static void StyleTitleBar(Window window)
+    {
+        var handle = new WindowInteropHelper(window).Handle;
+        if (handle == IntPtr.Zero) return;
+        int dark = Current == AppTheme.Light ? 0 : 1;
+        _ = DwmSetWindowAttribute(handle, UseImmersiveDarkMode, ref dark, sizeof(int));
+    }
+
+    private const int UseImmersiveDarkMode = 20;
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
     public static Color Color(string key) => Application.Current.Resources[key + "Color"] is Color c ? c : Colors.Gray;
 

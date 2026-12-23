@@ -1,0 +1,9 @@
+<UserControl x:Class="FitApp.Controls.BirthDateInput"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Orientation="Horizontal">
+        <ComboBox x:Name="DayBox" Width="90" MaxDropDownHeight="280" Tag="{DynamicResource L_Birth_Day}" SelectionChanged="Box_Changed"/>
+        <ComboBox x:Name="MonthBox" Width="150" MaxDropDownHeight="280" Margin="8,0" Tag="{DynamicResource L_Birth_Month}" SelectionChanged="Box_Changed"/>
+        <ComboBox x:Name="YearBox" Width="110" MaxDropDownHeight="280" Tag="{DynamicResource L_Birth_Year}" SelectionChanged="Box_Changed"/>
+    </StackPanel>
+</UserControl>

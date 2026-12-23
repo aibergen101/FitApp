@@ -29,7 +29,7 @@ public static class AppSettings
 
     public static AppTheme LastTheme
     {
-        get => Enum.TryParse<AppTheme>(Get("Theme"), out var t) ? t : AppTheme.Dark;
+        get => Enum.TryParse<AppTheme>(Get("Theme"), out var t) ? t : AppTheme.Performance;
         set => Set("Theme", value.ToString());
     }
 }

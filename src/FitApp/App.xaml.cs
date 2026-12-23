@@ -12,6 +12,10 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
 
+        // Every window (dialogs too) gets a title bar that matches the theme.
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+            new RoutedEventHandler((s, _) => ThemeManager.StyleTitleBar((Window)s)));
+
         DbSeeder.Initialize();
         ThemeManager.Apply(AppSettings.LastTheme);
         Loc.Apply(AppSettings.LastLanguage);

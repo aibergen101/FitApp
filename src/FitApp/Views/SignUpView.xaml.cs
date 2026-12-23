@@ -24,8 +24,6 @@ public partial class SignUpView : UserControl
         Ui.FillChips(ActivityPanel, "act", ActivityLevel.Moderate);
         for (int d = 2; d <= 6; d++)
             DaysPanel.Children.Add(new RadioButton { Style = (Style)FindResource("Chip"), GroupName = "days", Tag = d.ToString(), Content = d.ToString(), IsChecked = d == 3 });
-        BirthPicker.SelectedDate = new DateTime(2000, 1, 1);
-        BirthPicker.DisplayDateEnd = DateTime.Today;
         UpdateUnitLabels();
         ShowStep();
     }
@@ -69,6 +67,7 @@ public partial class SignUpView : UserControl
         Step4.Visibility = _step == 4 ? Visibility.Visible : Visibility.Collapsed;
         Step5.Visibility = _step == 5 ? Visibility.Visible : Visibility.Collapsed;
         StepText.Text = Loc.F("SignUp_Step", _step, 5);
+        MotivationText.Text = Loc.T($"SignUp_Motivation{_step}");
         StepProgress.Value = _step;
         NextButton.Content = Loc.T(_step == 5 ? "SignUp_Finish" : "Common_Next");
         ErrorText.Visibility = Visibility.Collapsed;
@@ -161,7 +160,7 @@ public partial class SignUpView : UserControl
             WeightUnit = _weightUnit,
             HeightUnit = _heightUnit,
             Language = Loc.Language,
-            Theme = ThemeManager.Current,
+            Theme = AppTheme.Performance,
         };
 
         using (var db = new AppDbContext())

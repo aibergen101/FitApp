@@ -62,26 +62,6 @@
                             <TextBlock Text="{DynamicResource L_Nutrition_DailyTotals}" Style="{StaticResource H2}"/>
                         </StackPanel>
                     </Border>
-                    <!-- Water tracker -->
-                    <Border Style="{StaticResource Card}">
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource L_Nutrition_Water}" Style="{StaticResource H2}"/>
-                            <TextBlock x:Name="WaterText" Style="{StaticResource Big}" FontSize="24"/>
-                            <TextBlock x:Name="WaterGoalText" Style="{StaticResource Sub}" Margin="0,2,0,8"/>
-                            <WrapPanel x:Name="Glasses" Margin="0,0,0,8" FlowDirection="LeftToRight"/>
-                            <WrapPanel>
-                                <Button Content="+250 ml" Style="{StaticResource SecondaryButton}" Tag="250" Click="Water_Click" Padding="10,6" Margin="0,0,6,6"/>
-                                <Button Content="+500 ml" Style="{StaticResource SecondaryButton}" Tag="500" Click="Water_Click" Padding="10,6" Margin="0,0,6,6"/>
-                                <Button Content="{DynamicResource L_Nutrition_UndoWater}" Style="{StaticResource GhostButton}" Click="UndoWater_Click" Margin="0,0,0,6"/>
-                            </WrapPanel>
-                        </StackPanel>
-                    </Border>
-                    <!-- Vitamins and minerals -->
-                    <Border Style="{StaticResource Card}">
-                        <StackPanel x:Name="VitaminsPanel">
-                            <TextBlock Text="{DynamicResource L_Nutrition_Vitamins}" Style="{StaticResource H2}"/>
-                        </StackPanel>
-                    </Border>
                     <!-- Ready meal plan -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
