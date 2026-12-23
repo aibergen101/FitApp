@@ -36,8 +36,6 @@
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
     <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
     <SolidColorBrush x:Key="NavBrush" Color="{StaticResource NavColor}"/>
-    <SolidColorBrush x:Key="NavActiveBrush" Color="#2F3B35"/>
-    <SolidColorBrush x:Key="NavActiveTextBrush" Color="#A9D3BA"/>
     <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}"/>
     <SolidColorBrush x:Key="OverlayBrush" Color="{StaticResource OverlayColor}"/>
     <SolidColorBrush x:Key="Chart1Brush" Color="{StaticResource Chart1Color}"/>
@@ -47,6 +45,4 @@
     <SolidColorBrush x:Key="Chart5Brush" Color="{StaticResource Chart5Color}"/>
     <SolidColorBrush x:Key="Chart6Brush" Color="{StaticResource Chart6Color}"/>
     <SolidColorBrush x:Key="ChartGridBrush" Color="{StaticResource ChartGridColor}"/>
-    <CornerRadius x:Key="CardRadius">14</CornerRadius>
-    <CornerRadius x:Key="ControlRadius">9</CornerRadius>
 </ResourceDictionary>
