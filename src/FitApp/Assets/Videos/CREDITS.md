@@ -1,6 +1,6 @@
 # Video sources
 
-Real footage from two free stock libraries. Clips were trimmed to 4-8 seconds, scaled to 1280x720 at 30 fps
+Real footage from two free stock libraries. Clips were trimmed to 4-9 seconds, scaled to 1280x720 at 30 fps
 (the intro is 1920x1080), slightly desaturated, muted and cross-faded into a loop.
 
 - Pexels: free to use and modify, no attribution required. <https://www.pexels.com/license/>
@@ -18,7 +18,7 @@ Real footage from two free stock libraries. Clips were trimmed to 4-8 seconds, s
 | pull_up.mp4 | [Mixkit 735](https://mixkit.co/free-stock-video/735/) |
 | lat_pulldown.mp4 | [Pexels 4110016](https://www.pexels.com/video/4110016/) |
 | squat.mp4 | [Pexels 4859747](https://www.pexels.com/video/4859747/) |
-| lunge.mp4 | [Mixkit 23913](https://mixkit.co/free-stock-video/23913/) |
+| reverse_lunge.mp4 | [Mixkit 23913](https://mixkit.co/free-stock-video/23913/) |
 | romanian_deadlift.mp4 | [Mixkit 49436](https://mixkit.co/free-stock-video/49436/) |
 | overhead_press.mp4 | [Mixkit 52091](https://mixkit.co/free-stock-video/52091/) |
 | lateral_raise.mp4 | [Pexels 5319102](https://www.pexels.com/video/5319102/) |
@@ -28,6 +28,9 @@ Real footage from two free stock libraries. Clips were trimmed to 4-8 seconds, s
 | plank.mp4 | [Mixkit 36813](https://mixkit.co/free-stock-video/36813/) |
 | crunch.mp4 | [Pexels 6525485](https://www.pexels.com/video/6525485/) |
 | mountain_climber.mp4 | [Mixkit 726](https://mixkit.co/free-stock-video/726/) |
-
-The remaining exercises (barbell_row, calf_raise, front_raise, rear_delt_fly, overhead_triceps_extension,
-lying_leg_raise) are animations made by `tools/make_videos.py`.
+| seated_row.mp4 | [Pexels 4367572](https://www.pexels.com/video/4367572/) |
+| one_arm_row.mp4 | [Pexels 5319424](https://www.pexels.com/video/5319424/) |
+| dumbbell_shoulder_press.mp4 | [Pexels 4367541](https://www.pexels.com/video/4367541/) |
+| parallel_dip.mp4 | [Pexels 5046452](https://www.pexels.com/video/5046452/) |
+| hanging_leg_raise.mp4 | [Pexels 10441577](https://www.pexels.com/video/10441577/) |
+| step_up.mp4 | [Mixkit 44428](https://mixkit.co/free-stock-video/44428/) |

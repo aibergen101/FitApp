@@ -18,8 +18,7 @@ for e in EXERCISES:
     ex.append(item)
 json.dump(ex, open(os.path.join(out, "exercises.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-cols = ["nameEn", "nameAr", "nameTr", "nameFr", "kcal", "protein", "carbs", "fat", "fiber",
-        "vitaminA", "vitaminC", "vitaminD", "calcium", "iron", "potassium"]
+cols = ["nameEn", "nameAr", "nameTr", "nameFr", "kcal", "protein", "carbs", "fat", "fiber"]
 foods = [dict(zip(cols, f)) for f in FOODS]
 json.dump(foods, open(os.path.join(out, "foods.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(ex), "exercises,", len(foods), "foods")

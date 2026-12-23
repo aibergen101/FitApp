@@ -446,74 +446,147 @@
   }
  },
  {
-  "key": "barbell_row",
+  "key": "seated_row",
   "group": "Back",
-  "equipment": "Barbell",
+  "equipment": "Cable machine",
   "sets": 4,
-  "reps": 8,
+  "reps": 10,
   "texts": {
    "en": {
-    "name": "Barbell Row",
+    "name": "Seated Cable Row",
     "steps": [
-     "Hold the bar with an overhand grip and hinge forward to about 45°.",
-     "Keep your back flat and let the bar hang below the shoulders.",
-     "Row the bar to your lower ribs, then lower it under control."
+     "Sit with your feet on the platform and knees slightly bent, then take the handle.",
+     "Sit tall with your arms straight and feel the stretch in your back.",
+     "Pull the handle to your stomach, then let it go back slowly."
     ],
     "tips": [
      "Lead with the elbows and squeeze the shoulder blades.",
-     "Keep the knees slightly bent."
+     "Keep your chest up during the whole set."
     ],
     "mistakes": [
-     "Jerking the weight up with the lower back.",
-     "Standing more upright with every rep."
+     "Leaning far back to move the weight.",
+     "Shrugging the shoulders toward the ears."
     ]
    },
    "ar": {
-    "name": "التجديف بالبار",
+    "name": "التجديف جالساً بالكيبل",
     "steps": [
-     "امسك البار بقبضة علوية وانحنِ للأمام بزاوية 45° تقريباً.",
-     "حافظ على استقامة ظهرك واترك البار متدلياً تحت الكتفين.",
-     "اسحب البار نحو أسفل الأضلاع ثم أنزله بتحكم."
+     "اجلس وقدماك على المنصة مع ثني خفيف في الركبتين ثم أمسك المقبض.",
+     "اجلس باستقامة وذراعاك ممدودتان واشعر بتمدد الظهر.",
+     "اسحب المقبض نحو بطنك ثم أعده ببطء."
     ],
     "tips": [
      "قُد الحركة بالمرفقين واضغط لوحي الكتف.",
-     "أبقِ الركبتين مثنيتين قليلاً."
+     "أبقِ صدرك مرفوعاً طوال المجموعة."
     ],
     "mistakes": [
-     "رفع الوزن بحركة نتر من أسفل الظهر.",
-     "الاستقامة أكثر مع كل تكرار."
+     "الميل كثيراً للخلف لتحريك الوزن.",
+     "رفع الكتفين نحو الأذنين."
     ]
    },
    "tr": {
-    "name": "Barbell Row",
+    "name": "Oturarak Kablo Row",
     "steps": [
-     "Barı üstten tutuşla tut ve yaklaşık 45° öne eğil.",
-     "Sırtını düz tut ve barın omuzların altında sarkmasına izin ver.",
-     "Barı alt kaburgalarına çek, sonra kontrollü indir."
+     "Ayaklarını platforma koy, dizlerini hafif bük ve tutamacı al.",
+     "Kolların düz, sırtın dik otur ve sırtındaki gerilmeyi hisset.",
+     "Tutamacı karnına çek, sonra yavaşça geri bırak."
     ],
     "tips": [
      "Hareketi dirseklerle başlat ve kürek kemiklerini sık.",
-     "Dizlerini hafif bükülü tut."
+     "Set boyunca göğsünü dik tut."
     ],
     "mistakes": [
-     "Ağırlığı belden silkerek kaldırmak.",
-     "Her tekrarda biraz daha dikleşmek."
+     "Ağırlığı çekmek için fazla geriye yatmak.",
+     "Omuzları kulaklara doğru kaldırmak."
     ]
    },
    "fr": {
-    "name": "Rowing barre",
+    "name": "Rowing assis à la poulie",
     "steps": [
-     "Prends la barre en pronation et penche-toi à environ 45°.",
-     "Garde le dos plat et laisse la barre pendre sous les épaules.",
-     "Tire la barre vers le bas des côtes, puis redescends-la avec contrôle."
+     "Assieds-toi, pieds sur la plateforme et genoux légèrement fléchis, puis prends la poignée.",
+     "Tiens-toi droit, bras tendus, et sens l'étirement dans le dos.",
+     "Tire la poignée vers le ventre, puis laisse-la revenir lentement."
     ],
     "tips": [
      "Mène le mouvement avec les coudes et serre les omoplates.",
-     "Garde les genoux légèrement fléchis."
+     "Garde la poitrine haute pendant toute la série."
     ],
     "mistakes": [
-     "Donner un coup de reins pour monter la charge.",
-     "Se redresser un peu plus à chaque répétition."
+     "Se pencher loin en arrière pour tirer la charge.",
+     "Hausser les épaules vers les oreilles."
+    ]
+   }
+  }
+ },
+ {
+  "key": "one_arm_row",
+  "group": "Back",
+  "equipment": "Dumbbell",
+  "sets": 3,
+  "reps": 10,
+  "texts": {
+   "en": {
+    "name": "One-Arm Dumbbell Row",
+    "steps": [
+     "Lean forward with one hand on a bench and hold the dumbbell in the other.",
+     "Keep your back flat and let the arm hang straight down.",
+     "Pull the dumbbell to your hip, then lower it slowly. Do both sides."
+    ],
+    "tips": [
+     "Keep the elbow close to your body.",
+     "Pause for a moment at the top."
+    ],
+    "mistakes": [
+     "Twisting the torso to lift the weight.",
+     "Rounding the back."
+    ]
+   },
+   "ar": {
+    "name": "التجديف بالدمبل بذراع واحدة",
+    "steps": [
+     "انحنِ للأمام واستند بيد على البنش وأمسك الدمبل باليد الأخرى.",
+     "حافظ على استقامة ظهرك واترك الذراع متدلية للأسفل.",
+     "اسحب الدمبل نحو الورك ثم أنزله ببطء. كرر للجهتين."
+    ],
+    "tips": [
+     "أبقِ المرفق قريباً من الجسم.",
+     "توقف لحظة في الأعلى."
+    ],
+    "mistakes": [
+     "لف الجذع لرفع الوزن.",
+     "تقويس الظهر."
+    ]
+   },
+   "tr": {
+    "name": "Tek Kol Dumbbell Row",
+    "steps": [
+     "Bir elini sehpaya koyup öne eğil, diğer elinle dumbbell'ı tut.",
+     "Sırtını düz tut ve kolunu aşağı sarkıt.",
+     "Dumbbell'ı kalçana doğru çek, sonra yavaşça indir. İki tarafı da çalıştır."
+    ],
+    "tips": [
+     "Dirseğini vücuduna yakın tut.",
+     "En üstte kısa bir an bekle."
+    ],
+    "mistakes": [
+     "Ağırlığı kaldırmak için gövdeyi döndürmek.",
+     "Sırtı yuvarlamak."
+    ]
+   },
+   "fr": {
+    "name": "Rowing haltère à un bras",
+    "steps": [
+     "Penche-toi en avant, une main sur un banc, et tiens l'haltère dans l'autre.",
+     "Garde le dos plat et laisse le bras pendre.",
+     "Tire l'haltère vers la hanche, puis redescends lentement. Fais les deux côtés."
+    ],
+    "tips": [
+     "Garde le coude près du corps.",
+     "Marque une courte pause en haut."
+    ],
+    "mistakes": [
+     "Tourner le buste pour lever la charge.",
+     "Arrondir le dos."
     ]
    }
   }
@@ -669,22 +742,22 @@
   }
  },
  {
-  "key": "lunge",
+  "key": "reverse_lunge",
   "group": "Legs",
-  "equipment": "Dumbbells",
+  "equipment": "Bodyweight",
   "sets": 3,
   "reps": 10,
   "texts": {
    "en": {
-    "name": "Walking Lunge",
+    "name": "Reverse Lunge",
     "steps": [
-     "Stand tall with a dumbbell in each hand.",
-     "Step forward and lower until both knees are bent about 90°.",
-     "Push through the front heel and step into the next lunge."
+     "Stand tall with your feet hip-width apart.",
+     "Step back with one leg and lower until both knees are bent to about 90°.",
+     "Push through the front heel to stand up again. Do both legs."
     ],
     "tips": [
      "Keep your torso upright.",
-     "Take steps long enough that the front knee stays above the ankle."
+     "Hold dumbbells once bodyweight feels easy."
     ],
     "mistakes": [
      "Front knee collapsing inward.",
@@ -692,15 +765,15 @@
     ]
    },
    "ar": {
-    "name": "الطعن بالمشي",
+    "name": "الطعن الخلفي",
     "steps": [
-     "قف باستقامة ممسكاً دمبل بكل يد.",
-     "تقدّم بخطوة وانزل حتى تنثني الركبتان بزاوية 90° تقريباً.",
-     "ادفع بكعب القدم الأمامية وانتقل إلى الطعنة التالية."
+     "قف باستقامة وقدماك بعرض الوركين.",
+     "ارجع خطوة للخلف بساق واحدة وانزل حتى تنثني الركبتان بزاوية 90° تقريباً.",
+     "ادفع بكعب القدم الأمامية لتقف من جديد. كرر للساقين."
     ],
     "tips": [
      "أبقِ جذعك مستقيماً.",
-     "اجعل الخطوة طويلة بما يكفي لتبقى الركبة الأمامية فوق الكاحل."
+     "أمسك دمبلين عندما يصبح وزن الجسم سهلاً."
     ],
     "mistakes": [
      "انهيار الركبة الأمامية للداخل.",
@@ -708,15 +781,15 @@
     ]
    },
    "tr": {
-    "name": "Yürüyen Lunge",
+    "name": "Geriye Lunge",
     "steps": [
-     "Her elinde bir dumbbell ile dik dur.",
-     "Öne bir adım at ve iki diz de yaklaşık 90° bükülene kadar in.",
-     "Öndeki topuktan iterek bir sonraki lunge'a geç."
+     "Ayakların kalça genişliğinde, dik dur.",
+     "Bir bacağınla geriye adım at ve iki diz de yaklaşık 90° bükülene kadar in.",
+     "Öndeki topuktan iterek tekrar ayağa kalk. İki bacağı da çalıştır."
     ],
     "tips": [
      "Gövdeni dik tut.",
-     "Ön diz ayak bileğinin üstünde kalacak kadar uzun adım at."
+     "Vücut ağırlığı kolay gelince dumbbell kullan."
     ],
     "mistakes": [
      "Ön dizin içe çökmesi.",
@@ -724,15 +797,15 @@
     ]
    },
    "fr": {
-    "name": "Fentes marchées",
+    "name": "Fentes arrière",
     "steps": [
-     "Tiens-toi droit avec un haltère dans chaque main.",
-     "Fais un pas en avant et descends jusqu'à ce que les deux genoux soient à environ 90°.",
-     "Pousse sur le talon avant et enchaîne la fente suivante."
+     "Tiens-toi droit, pieds écartés à la largeur des hanches.",
+     "Recule une jambe et descends jusqu'à ce que les deux genoux soient à environ 90°.",
+     "Pousse sur le talon avant pour te relever. Fais les deux jambes."
     ],
     "tips": [
      "Garde le buste droit.",
-     "Fais des pas assez longs pour que le genou avant reste au-dessus de la cheville."
+     "Prends des haltères quand le poids du corps devient facile."
     ],
     "mistakes": [
      "Laisser le genou avant rentrer vers l'intérieur.",
@@ -815,74 +888,74 @@
   }
  },
  {
-  "key": "calf_raise",
+  "key": "step_up",
   "group": "Legs",
-  "equipment": "Bodyweight",
+  "equipment": "Dumbbells",
   "sets": 3,
-  "reps": 15,
+  "reps": 10,
   "texts": {
    "en": {
-    "name": "Standing Calf Raise",
+    "name": "Dumbbell Step-Up",
     "steps": [
-     "Stand with the balls of your feet on a step, heels hanging off.",
-     "Rise up onto your toes as high as you can.",
-     "Lower the heels slowly below the step for a full stretch."
+     "Stand in front of a stable box with a dumbbell in each hand.",
+     "Place one whole foot on the box and push through the heel to stand up on it.",
+     "Step down slowly with control, then change legs."
     ],
     "tips": [
-     "Pause for one second at the top.",
-     "Hold a wall for balance if needed."
+     "Let the leg on the box do the work.",
+     "Keep your chest up and look ahead."
     ],
     "mistakes": [
-     "Bouncing quickly through the reps.",
-     "Bending the knees to help."
+     "Jumping off the back foot.",
+     "Dropping down without control."
     ]
    },
    "ar": {
-    "name": "رفع السمانة واقفاً",
+    "name": "الصعود على الصندوق بالدمبل",
     "steps": [
-     "قف ومقدمة قدميك على درجة والكعبان متدليان.",
-     "ارتفع على أطراف أصابعك لأعلى ما تستطيع.",
-     "أنزل الكعبين ببطء تحت مستوى الدرجة لتمدد كامل."
+     "قف أمام صندوق ثابت وفي كل يد دمبل.",
+     "ضع القدم كاملة على الصندوق وادفع بالكعب حتى تقف فوقه.",
+     "انزل ببطء وتحكم ثم بدّل الساق."
     ],
     "tips": [
-     "توقف ثانية واحدة في الأعلى.",
-     "استند على الحائط للتوازن إن احتجت."
+     "اجعل الساق التي على الصندوق تقوم بالعمل.",
+     "أبقِ صدرك مرفوعاً وانظر للأمام."
     ],
     "mistakes": [
-     "الارتداد السريع خلال التكرارات.",
-     "ثني الركبتين للمساعدة."
+     "القفز بدفع القدم الخلفية.",
+     "النزول دون تحكم."
     ]
    },
    "tr": {
-    "name": "Ayakta Calf Raise",
+    "name": "Dumbbell Step-Up",
     "steps": [
-     "Ayak parmak uçların bir basamakta, topukların boşlukta olacak şekilde dur.",
-     "Parmak uçlarında olabildiğince yükseğe çık.",
-     "Tam gerilme için topuklarını basamağın altına yavaşça indir."
+     "Her elinde bir dumbbell ile sağlam bir kutunun önünde dur.",
+     "Bir ayağını tamamen kutuya koy ve topuktan iterek kutunun üstüne çık.",
+     "Yavaş ve kontrollü in, sonra bacak değiştir."
     ],
     "tips": [
-     "En üstte bir saniye bekle.",
-     "Gerekirse denge için duvara tutun."
+     "İşi kutunun üstündeki bacak yapsın.",
+     "Göğsünü dik tut ve ileri bak."
     ],
     "mistakes": [
-     "Tekrarlarda hızlıca sekmek.",
-     "Yardım almak için dizleri bükmek."
+     "Arkadaki ayakla zıplamak.",
+     "Kontrolsüz inmek."
     ]
    },
    "fr": {
-    "name": "Extension des mollets debout",
+    "name": "Montée sur box avec haltères",
     "steps": [
-     "Place l'avant des pieds sur une marche, talons dans le vide.",
-     "Monte sur la pointe des pieds le plus haut possible.",
-     "Redescends lentement les talons sous la marche pour un étirement complet."
+     "Place-toi devant une box stable, un haltère dans chaque main.",
+     "Pose tout le pied sur la box et pousse sur le talon pour monter dessus.",
+     "Redescends lentement avec contrôle, puis change de jambe."
     ],
     "tips": [
-     "Marque une pause d'une seconde en haut.",
-     "Tiens-toi à un mur pour l'équilibre si besoin."
+     "C'est la jambe posée sur la box qui travaille.",
+     "Garde la poitrine haute et regarde devant toi."
     ],
     "mistakes": [
-     "Rebondir rapidement entre les répétitions.",
-     "Plier les genoux pour s'aider."
+     "Sauter avec le pied arrière.",
+     "Se laisser tomber à la descente."
     ]
    }
   }
@@ -1034,147 +1107,74 @@
   }
  },
  {
-  "key": "front_raise",
+  "key": "dumbbell_shoulder_press",
   "group": "Shoulders",
   "equipment": "Dumbbells",
   "sets": 3,
-  "reps": 12,
+  "reps": 10,
   "texts": {
    "en": {
-    "name": "Front Raise",
+    "name": "Seated Dumbbell Shoulder Press",
     "steps": [
-     "Stand holding dumbbells in front of your thighs.",
-     "Raise one or both arms straight forward to shoulder height.",
-     "Lower under control."
+     "Sit with your back against the bench and hold the dumbbells at shoulder height.",
+     "Press them up until your arms are almost straight.",
+     "Lower them slowly back to your shoulders."
     ],
     "tips": [
-     "Keep a tiny bend in the elbows.",
-     "Keep the torso still."
+     "Keep your back and head against the bench.",
+     "Keep the wrists straight above the elbows."
     ],
     "mistakes": [
-     "Leaning back to swing the weight up.",
-     "Raising far above shoulder height."
+     "Arching the lower back.",
+     "Dropping the dumbbells too fast."
     ]
    },
    "ar": {
-    "name": "الرفع الأمامي",
+    "name": "ضغط الكتف بالدمبل جالساً",
     "steps": [
-     "قف ممسكاً الدمبلز أمام فخذيك.",
-     "ارفع ذراعاً أو الذراعين مستقيمتين للأمام حتى مستوى الكتف.",
-     "أنزل بتحكم."
+     "اجلس وظهرك مسنود إلى البنش وأمسك الدمبلين عند مستوى الكتفين.",
+     "ادفعهما للأعلى حتى تكاد ذراعاك تستقيمان.",
+     "أنزلهما ببطء إلى مستوى الكتفين."
     ],
     "tips": [
-     "حافظ على ثني بسيط في المرفقين.",
-     "أبقِ الجذع ثابتاً."
+     "أبقِ ظهرك ورأسك على المسند.",
+     "حافظ على استقامة الرسغين فوق المرفقين."
     ],
     "mistakes": [
-     "الميل للخلف لأرجحة الوزن.",
-     "الرفع لأعلى بكثير من مستوى الكتف."
+     "تقويس أسفل الظهر.",
+     "إنزال الدمبلين بسرعة كبيرة."
     ]
    },
    "tr": {
-    "name": "Front Raise",
+    "name": "Oturarak Dumbbell Omuz Press",
     "steps": [
-     "Dumbbellları uyluklarının önünde tutarak dur.",
-     "Bir ya da iki kolunu omuz hizasına kadar düz öne kaldır.",
-     "Kontrollü şekilde indir."
+     "Sırtını sehpaya yasla ve dumbbell'ları omuz hizasında tut.",
+     "Kolların neredeyse düzleşene kadar yukarı it.",
+     "Yavaşça omuz hizasına indir."
     ],
     "tips": [
-     "Dirseklerde çok hafif bir bükülme bırak.",
-     "Gövdeni sabit tut."
+     "Sırtını ve başını sehpadan ayırma.",
+     "Bilekleri dirseklerin üstünde düz tut."
     ],
     "mistakes": [
-     "Ağırlığı sallamak için geriye yaslanmak.",
-     "Omuz hizasının çok üstüne kaldırmak."
+     "Beli fazla kavislendirmek.",
+     "Dumbbell'ları çok hızlı indirmek."
     ]
    },
    "fr": {
-    "name": "Élévations frontales",
+    "name": "Développé épaules assis aux haltères",
     "steps": [
-     "Tiens-toi debout, haltères devant les cuisses.",
-     "Lève un bras ou les deux bien droits vers l'avant jusqu'à la hauteur des épaules.",
-     "Redescends avec contrôle."
+     "Assieds-toi, le dos contre le banc, haltères à hauteur d'épaules.",
+     "Pousse-les vers le haut jusqu'à avoir les bras presque tendus.",
+     "Redescends-les lentement à hauteur d'épaules."
     ],
     "tips": [
-     "Garde une très légère flexion des coudes.",
-     "Garde le buste immobile."
+     "Garde le dos et la tête contre le banc.",
+     "Garde les poignets droits au-dessus des coudes."
     ],
     "mistakes": [
-     "Se pencher en arrière pour lancer la charge.",
-     "Monter bien au-dessus des épaules."
-    ]
-   }
-  }
- },
- {
-  "key": "rear_delt_fly",
-  "group": "Shoulders",
-  "equipment": "Dumbbells",
-  "sets": 3,
-  "reps": 15,
-  "texts": {
-   "en": {
-    "name": "Bent-Over Rear Delt Fly",
-    "steps": [
-     "Hinge forward until your torso is almost parallel to the floor, dumbbells hanging down.",
-     "Raise the arms out to the sides, squeezing the back of the shoulders.",
-     "Lower slowly without letting the weights touch."
-    ],
-    "tips": [
-     "Use light weights and a slow tempo.",
-     "Keep your neck in line with your back."
-    ],
-    "mistakes": [
-     "Using the back muscles to yank the weight.",
-     "Standing up during the set."
-    ]
-   },
-   "ar": {
-    "name": "الرفرفة الخلفية منحنياً",
-    "steps": [
-     "انحنِ للأمام حتى يصبح جذعك موازياً تقريباً للأرض والدمبلز متدلية.",
-     "ارفع الذراعين للجانبين مع ضغط خلف الكتفين.",
-     "أنزل ببطء دون أن تتلامس الأوزان."
-    ],
-    "tips": [
-     "استخدم أوزاناً خفيفة وإيقاعاً بطيئاً.",
-     "أبقِ رقبتك على خط واحد مع ظهرك."
-    ],
-    "mistakes": [
-     "استخدام عضلات الظهر لنتر الوزن.",
-     "الوقوف خلال المجموعة."
-    ]
-   },
-   "tr": {
-    "name": "Eğilerek Arka Omuz Fly",
-    "steps": [
-     "Gövden neredeyse yere paralel olana kadar öne eğil, dumbbelllar aşağıda sarksın.",
-     "Omuzlarının arkasını sıkarak kollarını yanlara kaldır.",
-     "Ağırlıklar birbirine değmeden yavaşça indir."
-    ],
-    "tips": [
-     "Hafif ağırlık ve yavaş tempo kullan.",
-     "Boynunu sırtınla aynı hizada tut."
-    ],
-    "mistakes": [
-     "Ağırlığı sırt kaslarıyla silkmek.",
-     "Set sırasında doğrulmak."
-    ]
-   },
-   "fr": {
-    "name": "Oiseau penché",
-    "steps": [
-     "Penche-toi jusqu'à ce que le buste soit presque parallèle au sol, haltères pendants.",
-     "Lève les bras sur les côtés en contractant l'arrière des épaules.",
-     "Redescends lentement sans que les haltères se touchent."
-    ],
-    "tips": [
-     "Utilise des charges légères et un tempo lent.",
-     "Garde la nuque dans l'alignement du dos."
-    ],
-    "mistakes": [
-     "Utiliser le dos pour arracher la charge.",
-     "Se redresser pendant la série."
+     "Cambrer le bas du dos.",
+     "Laisser redescendre les haltères trop vite."
     ]
    }
   }
@@ -1399,74 +1399,74 @@
   }
  },
  {
-  "key": "overhead_triceps_extension",
+  "key": "parallel_dip",
   "group": "Arms",
-  "equipment": "Dumbbell",
+  "equipment": "Parallel bars",
   "sets": 3,
-  "reps": 12,
+  "reps": 8,
   "texts": {
    "en": {
-    "name": "Overhead Triceps Extension",
+    "name": "Parallel Bar Dip",
     "steps": [
-     "Hold one dumbbell with both hands straight above your head.",
-     "Bend the elbows to lower the dumbbell behind your head.",
-     "Straighten the arms to lift it back up."
+     "Hold the bars and lift yourself up with straight arms.",
+     "Bend the elbows and lower until your upper arms are about parallel to the floor.",
+     "Push back up until your arms are straight."
     ],
     "tips": [
-     "Keep the elbows pointing forward and close to your head.",
-     "Keep your core tight to avoid arching."
+     "Keep the elbows pointing back.",
+     "Use a band or an assisted machine if full reps are too hard."
     ],
     "mistakes": [
-     "Letting the elbows flare out.",
-     "Arching the lower back."
+     "Going too deep and straining the shoulders.",
+     "Swinging the legs for momentum."
     ]
    },
    "ar": {
-    "name": "تمديد الترايسبس فوق الرأس",
+    "name": "الغطس على المتوازي",
     "steps": [
-     "امسك دمبل واحداً بكلتا يديك مستقيماً فوق رأسك.",
-     "اثنِ المرفقين لإنزال الدمبل خلف رأسك.",
-     "مدّ الذراعين لرفعه مجدداً."
+     "أمسك القضيبين وارفع جسمك بذراعين مستقيمتين.",
+     "اثنِ المرفقين وانزل حتى يصبح العضدان موازيين للأرض تقريباً.",
+     "ادفع للأعلى حتى تستقيم ذراعاك."
     ],
     "tips": [
-     "أبقِ المرفقين متجهين للأمام وقريبين من رأسك.",
-     "شدّ الجذع لتجنب تقوّس الظهر."
+     "اجعل المرفقين متجهين للخلف.",
+     "استخدم شريطاً مطاطياً أو جهاز مساعدة إذا كانت التكرارات صعبة."
     ],
     "mistakes": [
-     "فتح المرفقين للخارج.",
-     "تقوّس أسفل الظهر."
+     "النزول أكثر من اللازم وإجهاد الكتفين.",
+     "أرجحة الساقين لاكتساب الزخم."
     ]
    },
    "tr": {
-    "name": "Overhead Triceps Extension",
+    "name": "Paralel Bar Dips",
     "steps": [
-     "Bir dumbbell'ı iki elinle başının üzerinde düz tut.",
-     "Dirseklerini bükerek dumbbell'ı başının arkasına indir.",
-     "Kollarını düzelterek tekrar kaldır."
+     "Barları tut ve kolların düz olacak şekilde kendini yukarı kaldır.",
+     "Dirseklerini bük ve üst kolların yere yaklaşık paralel olana kadar in.",
+     "Kolların düzleşene kadar kendini yukarı it."
     ],
     "tips": [
-     "Dirsekleri öne dönük ve başına yakın tut.",
-     "Belini kavislendirmemek için karnını sık."
+     "Dirseklerin geriye baksın.",
+     "Tam tekrarlar zorsa direnç bandı veya destekli makine kullan."
     ],
     "mistakes": [
-     "Dirseklerin dışa açılması.",
-     "Beli kavislendirmek."
+     "Fazla derine inip omuzları zorlamak.",
+     "Hız almak için bacakları sallamak."
     ]
    },
    "fr": {
-    "name": "Extension triceps au-dessus de la tête",
+    "name": "Dips aux barres parallèles",
     "steps": [
-     "Tiens un haltère à deux mains, bras tendus au-dessus de la tête.",
-     "Plie les coudes pour descendre l'haltère derrière la tête.",
-     "Tends les bras pour le remonter."
+     "Tiens les barres et soulève-toi, bras tendus.",
+     "Plie les coudes et descends jusqu'à ce que les bras soient à peu près parallèles au sol.",
+     "Pousse pour remonter jusqu'à tendre les bras."
     ],
     "tips": [
-     "Garde les coudes vers l'avant et près de la tête.",
-     "Gaine le tronc pour ne pas te cambrer."
+     "Garde les coudes dirigés vers l'arrière.",
+     "Utilise un élastique ou une machine assistée si c'est trop difficile."
     ],
     "mistakes": [
-     "Laisser les coudes s'écarter.",
-     "Cambrer le bas du dos."
+     "Descendre trop bas et forcer sur les épaules.",
+     "Balancer les jambes pour prendre de l'élan."
     ]
    }
   }
@@ -1618,74 +1618,74 @@
   }
  },
  {
-  "key": "lying_leg_raise",
+  "key": "hanging_leg_raise",
   "group": "Core",
-  "equipment": "Bodyweight",
+  "equipment": "Pull-up bar",
   "sets": 3,
-  "reps": 12,
+  "reps": 10,
   "texts": {
    "en": {
-    "name": "Lying Leg Raise",
+    "name": "Hanging Leg Raise",
     "steps": [
-     "Lie on your back, legs straight, hands under your hips.",
-     "Raise your legs until they point to the ceiling.",
-     "Lower them slowly without letting the heels touch the floor."
+     "Hang from the bar with straight arms and tight abs.",
+     "Raise your legs in front of you, at least to hip height.",
+     "Lower them slowly without swinging."
     ],
     "tips": [
-     "Press your lower back into the floor.",
-     "Bend the knees slightly to make it easier."
+     "Bend the knees if straight legs are too hard.",
+     "Curl the hips up at the top."
     ],
     "mistakes": [
-     "Arching the lower back.",
-     "Dropping the legs quickly."
+     "Swinging the body for momentum.",
+     "Letting the legs drop."
     ]
    },
    "ar": {
-    "name": "رفع الساقين مستلقياً",
+    "name": "رفع الساقين معلّقاً",
     "steps": [
-     "استلقِ على ظهرك والساقان مستقيمتان واليدان تحت الحوض.",
-     "ارفع ساقيك حتى تشيرا إلى السقف.",
-     "أنزلهما ببطء دون أن يلمس الكعبان الأرض."
+     "تعلّق بالبار بذراعين مستقيمتين وشدّ عضلات البطن.",
+     "ارفع ساقيك أمامك حتى مستوى الورك على الأقل.",
+     "أنزلهما ببطء دون تأرجح."
     ],
     "tips": [
-     "اضغط أسفل ظهرك على الأرض.",
-     "اثنِ الركبتين قليلاً لتسهيل التمرين."
+     "اثنِ الركبتين إذا كان رفع الساقين مستقيمتين صعباً.",
+     "لف الحوض للأعلى في نهاية الحركة."
     ],
     "mistakes": [
-     "تقوّس أسفل الظهر.",
-     "إسقاط الساقين بسرعة."
+     "أرجحة الجسم لاكتساب الزخم.",
+     "ترك الساقين تسقطان."
     ]
    },
    "tr": {
-    "name": "Yatarak Bacak Kaldırma",
+    "name": "Asılı Bacak Kaldırma",
     "steps": [
-     "Sırtüstü uzan, bacaklar düz, ellerin kalçanın altında.",
-     "Bacaklarını tavanı gösterene kadar kaldır.",
-     "Topuklar yere değmeden yavaşça indir."
+     "Kolların düz, karnın sıkı şekilde bara asıl.",
+     "Bacaklarını önünde en az kalça hizasına kadar kaldır.",
+     "Sallanmadan yavaşça indir."
     ],
     "tips": [
-     "Belini yere bastır.",
-     "Kolaylaştırmak için dizlerini hafif bük."
+     "Düz bacak zorsa dizlerini bük.",
+     "En üstte kalçanı yukarı doğru kıvır."
     ],
     "mistakes": [
-     "Beli kavislendirmek.",
-     "Bacakları hızlıca düşürmek."
+     "Hız almak için vücudu sallamak.",
+     "Bacakları aşağı bırakmak."
     ]
    },
    "fr": {
-    "name": "Relevés de jambes allongé",
+    "name": "Relevé de jambes suspendu",
     "steps": [
-     "Allonge-toi sur le dos, jambes tendues, mains sous les hanches.",
-     "Lève les jambes jusqu'à ce qu'elles pointent vers le plafond.",
-     "Redescends-les lentement sans que les talons touchent le sol."
+     "Suspends-toi à la barre, bras tendus et abdos serrés.",
+     "Monte les jambes devant toi, au moins à hauteur de hanches.",
+     "Redescends-les lentement sans te balancer."
     ],
     "tips": [
-     "Plaque le bas du dos au sol.",
-     "Plie légèrement les genoux pour simplifier."
+     "Plie les genoux si c'est trop difficile jambes tendues.",
+     "Enroule le bassin en haut du mouvement."
     ],
     "mistakes": [
-     "Cambrer le bas du dos.",
-     "Laisser tomber les jambes rapidement."
+     "Balancer le corps pour prendre de l'élan.",
+     "Laisser tomber les jambes."
     ]
    }
   }

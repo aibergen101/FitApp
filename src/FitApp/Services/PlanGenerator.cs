@@ -9,15 +9,15 @@ public static class PlanGenerator
 {
     private static readonly Dictionary<string, string[]> Workouts = new()
     {
-        ["Plan_FullBodyA"] = ["squat", "bench_press", "barbell_row", "overhead_press", "plank"],
-        ["Plan_FullBodyB"] = ["deadlift", "incline_dumbbell_press", "lat_pulldown", "lunge", "biceps_curl", "crunch"],
-        ["Plan_UpperA"] = ["bench_press", "barbell_row", "overhead_press", "lat_pulldown", "biceps_curl", "overhead_triceps_extension"],
-        ["Plan_LowerA"] = ["squat", "romanian_deadlift", "calf_raise", "plank", "lying_leg_raise"],
+        ["Plan_FullBodyA"] = ["squat", "bench_press", "seated_row", "overhead_press", "plank"],
+        ["Plan_FullBodyB"] = ["deadlift", "incline_dumbbell_press", "lat_pulldown", "reverse_lunge", "biceps_curl", "crunch"],
+        ["Plan_UpperA"] = ["bench_press", "seated_row", "overhead_press", "lat_pulldown", "biceps_curl", "parallel_dip"],
+        ["Plan_LowerA"] = ["squat", "romanian_deadlift", "step_up", "plank", "hanging_leg_raise"],
         ["Plan_UpperB"] = ["incline_dumbbell_press", "pull_up", "lateral_raise", "dumbbell_fly", "hammer_curl", "bench_dip"],
-        ["Plan_LowerB"] = ["deadlift", "lunge", "calf_raise", "crunch", "mountain_climber"],
-        ["Plan_Push"] = ["bench_press", "overhead_press", "incline_dumbbell_press", "lateral_raise", "overhead_triceps_extension", "bench_dip"],
-        ["Plan_Pull"] = ["deadlift", "pull_up", "barbell_row", "rear_delt_fly", "biceps_curl", "hammer_curl"],
-        ["Plan_Legs"] = ["squat", "romanian_deadlift", "lunge", "calf_raise", "plank", "lying_leg_raise"],
+        ["Plan_LowerB"] = ["deadlift", "reverse_lunge", "step_up", "crunch", "mountain_climber"],
+        ["Plan_Push"] = ["bench_press", "overhead_press", "incline_dumbbell_press", "lateral_raise", "parallel_dip", "bench_dip"],
+        ["Plan_Pull"] = ["deadlift", "pull_up", "seated_row", "one_arm_row", "biceps_curl", "hammer_curl"],
+        ["Plan_Legs"] = ["squat", "romanian_deadlift", "reverse_lunge", "step_up", "plank", "hanging_leg_raise"],
     };
 
     /// <summary>Which workouts rotate, depending on training days per week.</summary>

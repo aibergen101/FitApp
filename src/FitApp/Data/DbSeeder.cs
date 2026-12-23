@@ -17,6 +17,18 @@ public static class DbSeeder
     /// <summary>Default sets/reps for each built-in exercise (used by the ready-made plans).</summary>
     public static Dictionary<string, (int sets, int reps)> Defaults { get; } = new();
 
+    /// <summary>Exercises of earlier versions without real footage, and what took their place.</summary>
+    private static readonly Dictionary<string, string> Replaced = new()
+    {
+        ["barbell_row"] = "seated_row",
+        ["rear_delt_fly"] = "one_arm_row",
+        ["lunge"] = "reverse_lunge",
+        ["calf_raise"] = "step_up",
+        ["front_raise"] = "dumbbell_shoulder_press",
+        ["overhead_triceps_extension"] = "parallel_dip",
+        ["lying_leg_raise"] = "hanging_leg_raise",
+    };
+
     public static void Initialize()
     {
         EnsureCompatibleDatabase();
@@ -25,29 +37,27 @@ public static class DbSeeder
         var exercises = Load<List<SeedExercise>>("exercises.json");
         foreach (var e in exercises) Defaults[e.Key] = (e.Sets, e.Reps);
 
-        if (!db.Exercises.Any(e => !e.IsCustom))
+        var known = db.Exercises.Where(e => !e.IsCustom).Select(e => e.Key).ToHashSet();
+        foreach (var e in exercises.Where(e => !known.Contains(e.Key)))
         {
-            foreach (var e in exercises)
+            var ex = new Exercise
             {
-                var ex = new Exercise
+                Key = e.Key,
+                MuscleGroup = Enum.Parse<MuscleGroup>(e.Group),
+                Equipment = e.Equipment,
+            };
+            foreach (var (lang, t) in e.Texts)
+            {
+                ex.Texts.Add(new ExerciseText
                 {
-                    Key = e.Key,
-                    MuscleGroup = Enum.Parse<MuscleGroup>(e.Group),
-                    Equipment = e.Equipment,
-                };
-                foreach (var (lang, t) in e.Texts)
-                {
-                    ex.Texts.Add(new ExerciseText
-                    {
-                        Lang = lang,
-                        Name = t.Name,
-                        Steps = string.Join("\n", t.Steps),
-                        Tips = string.Join("\n", t.Tips),
-                        Mistakes = string.Join("\n", t.Mistakes),
-                    });
-                }
-                db.Exercises.Add(ex);
+                    Lang = lang,
+                    Name = t.Name,
+                    Steps = string.Join("\n", t.Steps),
+                    Tips = string.Join("\n", t.Tips),
+                    Mistakes = string.Join("\n", t.Mistakes),
+                });
             }
+            db.Exercises.Add(ex);
         }
 
         if (!db.Foods.Any(f => !f.IsCustom))
@@ -60,6 +70,29 @@ public static class DbSeeder
                     Kcal = f.Kcal, Protein = f.Protein, Carbs = f.Carbs, Fat = f.Fat, Fiber = f.Fiber,
                 });
             }
+        }
+        db.SaveChanges();
+        ReplaceOldExercises(db);
+    }
+
+    /// <summary>
+    /// Databases from earlier versions still have the exercises in <see cref="Replaced"/>. Saved workouts get the new exercise.
+    /// An old one that was already trained stays in the database, so the history keeps its name (Repo.Exercises hides it).
+    /// </summary>
+    private static void ReplaceOldExercises(AppDbContext db)
+    {
+        var byKey = db.Exercises.Where(e => !e.IsCustom).ToDictionary(e => e.Key!);
+        foreach (var (oldKey, newKey) in Replaced)
+        {
+            if (!byKey.TryGetValue(oldKey, out var old)) continue;
+            int newId = byKey[newKey].Id;
+            foreach (var item in db.TemplateExercises.Where(t => t.ExerciseId == old.Id).ToList())
+            {
+                if (db.TemplateExercises.Any(t => t.WorkoutTemplateId == item.WorkoutTemplateId && t.ExerciseId == newId)) db.TemplateExercises.Remove(item);
+                else item.ExerciseId = newId;
+            }
+            db.SaveChanges();
+            if (!db.SessionExercises.Any(s => s.ExerciseId == old.Id)) db.Exercises.Remove(old);
         }
         db.SaveChanges();
     }

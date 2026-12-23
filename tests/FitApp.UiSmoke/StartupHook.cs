@@ -165,6 +165,8 @@ internal static class StartupHook
             foreach (var ex in db.Exercises.Where(e => !e.IsCustom).ToList())
                 Check(Display.VideoPath(ex) != null, $"No video for {ex.Key}");
 
+        CheckOldExercises();
+
         // Log out: "No" stays, "Yes" leaves
         await AnswerLogout(shell, "Common_No");
         Check(Session.User != null && Navigator.Host.Content is ShellView, "\"No\" logged out anyway");
@@ -175,6 +177,41 @@ internal static class StartupHook
             Loc.Apply(lang);
             await Task.Delay(400);
             Shot($"30-welcome-{lang}");
+        }
+    }
+
+    /// <summary>A database from an earlier version: saved workouts get the new exercise, finished workouts keep the old one.</summary>
+    private static void CheckOldExercises()
+    {
+        int templateId, sessionId;
+        using (var db = new AppDbContext())
+        {
+            var trained = new Exercise { Key = "barbell_row", MuscleGroup = MuscleGroup.Back };
+            trained.Texts.Add(new ExerciseText { Lang = "en", Name = "Barbell Row" });
+            var unused = new Exercise { Key = "front_raise", MuscleGroup = MuscleGroup.Shoulders };
+            var template = new WorkoutTemplate
+            {
+                UserId = Session.UserId, Name = "Old workout",
+                Exercises = [new TemplateExercise { Exercise = trained, Order = 0 }, new TemplateExercise { Exercise = unused, Order = 1 }],
+            };
+            var session = new WorkoutSession
+            {
+                UserId = Session.UserId, Name = "Old session", StartedAt = DateTime.Today.AddDays(-40),
+                Exercises = [new SessionExercise { Exercise = trained, Sets = [new SetEntry { SetNumber = 1, Reps = 8, WeightKg = 50 }] }],
+            };
+            db.WorkoutTemplates.Add(template);
+            db.WorkoutSessions.Add(session);
+            db.SaveChanges();
+            (templateId, sessionId) = (template.Id, session.Id);
+        }
+        DbSeeder.Initialize();
+        using (var db = new AppDbContext())
+        {
+            var keys = db.TemplateExercises.Where(t => t.WorkoutTemplateId == templateId).OrderBy(t => t.Order).Select(t => t.Exercise!.Key).ToList();
+            Check(keys.SequenceEqual(["seated_row", "dumbbell_shoulder_press"]), $"Old saved workout became: {string.Join(", ", keys)}");
+            Check(db.SessionExercises.Any(s => s.WorkoutSessionId == sessionId && s.Exercise!.Key == "barbell_row"), "The old workout history was changed");
+            Check(!db.Exercises.Any(e => e.Key == "front_raise"), "An unused old exercise stayed");
+            Check(Repo.Exercises(db).Count(e => !e.IsCustom) == 24, "The exercise list does not have 24 built-in exercises");
         }
     }
 

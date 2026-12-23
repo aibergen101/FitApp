@@ -22,7 +22,7 @@ Or open `FitApp.sln` in Visual Studio and press F5. The first start creates the 
 | Database | SQLite through Entity Framework Core 8 (`%LocalAppData%\FitApp\fitapp.db`) |
 | Charts | LiveCharts2 (SkiaSharp) |
 | Passwords | PBKDF2-SHA256, 100 000 iterations, random 16-byte salt per user |
-| Videos | Real stock footage from Mixkit and Pexels (`Assets/Videos/CREDITS.md`), 6 exercises are still animations; H.264 MP4, silent, seamless loop |
+| Videos | Real stock footage from Mixkit and Pexels (`Assets/Videos/CREDITS.md`); H.264 MP4, silent, seamless loop |
 
 ## Features
 
@@ -59,13 +59,12 @@ tests/
 tools/
   exercise_content.py, food_content.py   Source of the seed data (edit here)
   build_seed.py                          Rebuilds Data/Seed/*.json
-  make_videos.py                         Regenerates the animated technique videos (needs Python, Pillow, ffmpeg)
 ```
 
 ## Changing content
 
 - **Texts**: add or edit a line in `src/FitApp/Localization/Strings.cs` (English, Arabic, Turkish, French).
-- **Foods / exercises**: edit `tools/food_content.py` or `tools/exercise_content.py`, run `python tools/build_seed.py`, then delete `%LocalAppData%\FitApp\fitapp.db` so it is recreated.
-- **Videos**: replace the MP4 with the same file name in `Assets/Videos` (1280x720, 4-8 s).
+- **Foods / exercises**: edit `tools/food_content.py` or `tools/exercise_content.py`, run `python tools/build_seed.py`. New exercises are added at the next start; to load changed foods or texts, delete `%LocalAppData%\FitApp\fitapp.db`.
+- **Videos**: replace the MP4 with the same file name in `Assets/Videos` (H.264, yuv420p, 1280x720, 4-10 s).
 
 Note: the schema is created with `EnsureCreated`. After changing entity classes, delete the database file so it is created again.
