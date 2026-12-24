@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FitApp</RootNamespace>
     <AssemblyName>FitApp</AssemblyName>
-    <ApplicationIcon>Assets\Images\app.ico</ApplicationIcon>
+    <ApplicationIcon>Assets\Images\icon-lime.ico</ApplicationIcon>
     <!-- Lets the project also compile on Linux/macOS build agents (it still runs only on Windows). -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <!-- LiveCharts pulls a few .NET Framework-only helper packages; they work fine on .NET 8 WPF. -->
@@ -25,6 +25,8 @@
     <Content Include="Assets\Videos\*.mp4">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <!-- Window icons, picked by theme in ThemeManager. The .exe file itself always has the default theme's icon (ApplicationIcon). -->
+    <Resource Include="Assets\Images\*.ico" />
     <EmbeddedResource Include="Data\Seed\*.json" />
   </ItemGroup>
 

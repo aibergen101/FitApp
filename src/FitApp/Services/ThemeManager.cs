@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using FitApp.Models;
 
 namespace FitApp.Services;
@@ -19,12 +20,29 @@ public static class ThemeManager
         // Index 0 is always the color dictionary (see App.xaml).
         dicts[0] = dict;
         Current = theme;
-        foreach (Window w in Application.Current.Windows) StyleTitleBar(w);
+        _icon = LoadIcon(theme);
+        foreach (Window w in Application.Current.Windows) StyleWindow(w);
         ThemeChanged?.Invoke();
     }
 
+    private static BitmapFrame? _icon;
+
+    /// <summary>Lime icon for Performance, blue for Dark and Light.</summary>
+    private static BitmapFrame LoadIcon(AppTheme theme)
+    {
+        string file = theme == AppTheme.Performance ? "icon-lime" : "icon-blue";
+        return BitmapFrame.Create(new Uri($"pack://application:,,,/Assets/Images/{file}.ico"));
+    }
+
+    /// <summary>Gives a window the icon (title bar and taskbar) and the title bar of the current theme.</summary>
+    public static void StyleWindow(Window window)
+    {
+        window.Icon = _icon;
+        StyleTitleBar(window);
+    }
+
     /// <summary>Makes the Windows title bar dark or light to match the theme (Windows 10 2004 and newer; ignored elsewhere).</summary>
-    public static void StyleTitleBar(Window window)
+    private static void StyleTitleBar(Window window)
     {
         var handle = new WindowInteropHelper(window).Handle;
         if (handle == IntPtr.Zero) return;
