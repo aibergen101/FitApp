@@ -314,6 +314,7 @@ public static class Strings
         ["AppTheme_Dark"] = ["Dark", "داكن", "Koyu", "Sombre"],
         ["AppTheme_Light"] = ["Light", "فاتح", "Açık", "Clair"],
         ["AppTheme_Performance"] = ["Performance", "الأداء", "Performans", "Performance"],
+        ["AppTheme_NewYear"] = ["New Year", "رأس السنة", "Yılbaşı", "Nouvel An"],
 
         // ---- Dates ----
         ["Month_1"] = ["January", "يناير", "Ocak", "janvier"],

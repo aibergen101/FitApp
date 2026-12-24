@@ -16,6 +16,6 @@ public enum WeightUnit { Kg, Lb }
 
 public enum HeightUnit { Cm, In }
 
-public enum AppTheme { Dark, Light, Performance }
+public enum AppTheme { Dark, Light, Performance, NewYear }
 
 public enum AppLanguage { English, Arabic, Turkish, French }
