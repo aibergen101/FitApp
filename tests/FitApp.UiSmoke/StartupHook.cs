@@ -132,10 +132,12 @@ internal static class StartupHook
             Check(db.MealEntries.Count(m => m.UserId == Session.UserId && m.Date == DateTime.Today) == 1, "The food was not saved");
 
         string[] pages = ["Home", "Exercises", "Calendar", "Nutrition", "Calculator", "Progress", "Profile", "Settings"];
-        foreach (var theme in new[] { AppTheme.Performance, AppTheme.Dark, AppTheme.Light })
+        foreach (var theme in new[] { AppTheme.Performance, AppTheme.Dark, AppTheme.Light, AppTheme.NewYear })
         {
             ThemeManager.Apply(theme);
             CheckIcon(main, theme);
+            await Task.Delay(100);
+            CheckDecor(shell, theme);
             foreach (var page in pages)
             {
                 shell.Go(page);
@@ -180,6 +182,11 @@ internal static class StartupHook
             await Task.Delay(400);
             Shot($"30-welcome-{lang}");
         }
+        Loc.Apply(AppLanguage.English);
+        ThemeManager.Apply(AppTheme.NewYear);
+        await Task.Delay(400);
+        CheckDecor((DependencyObject)Navigator.Host.Content, AppTheme.NewYear);
+        Shot("31-welcome-NewYear");
     }
 
     /// <summary>Starts full screen over the taskbar with its own buttons; leaves and re-enters full screen without losing the title bar.</summary>
@@ -351,13 +358,22 @@ internal static class StartupHook
         }
     }
 
-    /// <summary>The window icon is lime (much more green than blue) in Performance and blue in the other themes.</summary>
+    /// <summary>Snow, garland and tree show in the New Year theme and nowhere else.</summary>
+    private static void CheckDecor(DependencyObject root, AppTheme theme)
+    {
+        foreach (var decor in Descendants<NewYearDecor>(root))
+            Check(decor.Children.Count > 0 == (theme == AppTheme.NewYear), $"{decor.Kind} has {decor.Children.Count} parts in {theme}");
+    }
+
+    /// <summary>The window icon is lime in Performance, red in New Year and blue in the other themes.</summary>
     private static void CheckIcon(Window window, AppTheme theme)
     {
         var icon = new FormatConvertedBitmap((BitmapSource)window.Icon, PixelFormats.Bgra32, null, 0);
         var pixel = new byte[4];
         icon.CopyPixels(new Int32Rect(icon.PixelWidth / 2, icon.PixelHeight / 6, 1, 1), pixel, 4, 0);
-        Check(pixel[1] > pixel[0] == (theme == AppTheme.Performance), $"Wrong window icon in {theme}: blue {pixel[0]}, green {pixel[1]}");
+        string color = pixel[0] > pixel[2] ? "blue" : pixel[1] > pixel[2] ? "lime" : "red";
+        string want = theme switch { AppTheme.Performance => "lime", AppTheme.NewYear => "red", _ => "blue" };
+        Check(color == want, $"The window icon in {theme} is {color}, expected {want}");
     }
 
     /// <summary>The video opened, so Windows can decode it (yuv444p files, for example, only show "No video").</summary>
