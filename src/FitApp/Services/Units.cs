@@ -21,7 +21,6 @@ public static class Units
     public static string HeightLabel => Loc.T(HeightUnit == HeightUnit.Cm ? "Unit_Cm" : "Unit_In");
 
     public static string FormatWeight(double kg) => $"{Num(KgToDisplay(kg), 1)} {WeightLabel}";
-    public static string FormatHeight(double cm) => $"{Num(CmToDisplay(cm), 1)} {HeightLabel}";
 
     public static string Num(double v, int decimals = 0) => Math.Round(v, decimals).ToString("0." + new string('#', Math.Max(decimals, 0)), CultureInfo.InvariantCulture).TrimEnd('.');
 

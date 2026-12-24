@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using FitApp.Controls;
 using FitApp.Data;
@@ -146,6 +147,7 @@ internal static class StartupHook
         foreach (var theme in new[] { AppTheme.Performance, AppTheme.Dark, AppTheme.Light })
         {
             ThemeManager.Apply(theme);
+            CheckIcon(main, theme);
             foreach (var page in pages)
             {
                 shell.Go(page);
@@ -303,6 +305,15 @@ internal static class StartupHook
             var want = ThemeManager.Color("Surface");
             Check(Math.Abs(got.R - want.R) + Math.Abs(got.G - want.G) + Math.Abs(got.B - want.B) < 12, $"{name} background in {theme} is {got}, expected {want}");
         }
+    }
+
+    /// <summary>The window icon is lime (much more green than blue) in Performance and blue in the other themes.</summary>
+    private static void CheckIcon(Window window, AppTheme theme)
+    {
+        var icon = new FormatConvertedBitmap((BitmapSource)window.Icon, PixelFormats.Bgra32, null, 0);
+        var pixel = new byte[4];
+        icon.CopyPixels(new Int32Rect(icon.PixelWidth / 2, icon.PixelHeight / 6, 1, 1), pixel, 4, 0);
+        Check(pixel[1] > pixel[0] == (theme == AppTheme.Performance), $"Wrong window icon in {theme}: blue {pixel[0]}, green {pixel[1]}");
     }
 
     /// <summary>The video opened, so Windows can decode it (yuv444p files, for example, only show "No video").</summary>

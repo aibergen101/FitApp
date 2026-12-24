@@ -9,13 +9,11 @@
     <Color x:Key="SubtextColor">#A0A6B3</Color>
     <Color x:Key="AccentColor">#CCFF00</Color>
     <Color x:Key="AccentTextColor">#12160A</Color>
-    <Color x:Key="Accent2Color">#2E9BFF</Color>
     <Color x:Key="SuccessColor">#7BE04A</Color>
     <Color x:Key="DangerColor">#E5484D</Color>
     <Color x:Key="WarningColor">#FF9F2E</Color>
     <Color x:Key="NavColor">#0A0B0E</Color>
     <Color x:Key="HoverColor">#272B36</Color>
-    <Color x:Key="OverlayColor">#B3000000</Color>
     <Color x:Key="Chart1Color">#CCFF00</Color>
     <Color x:Key="Chart2Color">#2E9BFF</Color>
     <Color x:Key="Chart3Color">#FF8A2B</Color>
@@ -31,13 +29,11 @@
     <SolidColorBrush x:Key="SubtextBrush" Color="{StaticResource SubtextColor}"/>
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
     <SolidColorBrush x:Key="AccentTextBrush" Color="{StaticResource AccentTextColor}"/>
-    <SolidColorBrush x:Key="Accent2Brush" Color="{StaticResource Accent2Color}"/>
     <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
     <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
     <SolidColorBrush x:Key="NavBrush" Color="{StaticResource NavColor}"/>
     <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}"/>
-    <SolidColorBrush x:Key="OverlayBrush" Color="{StaticResource OverlayColor}"/>
     <SolidColorBrush x:Key="Chart1Brush" Color="{StaticResource Chart1Color}"/>
     <SolidColorBrush x:Key="Chart2Brush" Color="{StaticResource Chart2Color}"/>
     <SolidColorBrush x:Key="Chart3Brush" Color="{StaticResource Chart3Color}"/>
