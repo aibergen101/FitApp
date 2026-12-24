@@ -23,6 +23,11 @@ public static class Strings
         ["Common_Browse"] = ["Browse…", "استعراض…", "Gözat…", "Parcourir…"],
         ["NoVideo"] = ["No video", "لا يوجد فيديو", "Video yok", "Pas de vidéo"],
 
+        // ---- Window buttons ----
+        ["Window_Minimize"] = ["Minimize", "تصغير", "Simge durumuna küçült", "Réduire"],
+        ["Window_ExitFullScreen"] = ["Exit full screen (F11)", "الخروج من وضع ملء الشاشة (F11)", "Tam ekrandan çık (F11)", "Quitter le plein écran (F11)"],
+        ["Window_Close"] = ["Close", "إغلاق", "Kapat", "Fermer"],
+
         // ---- Units ----
         ["Unit_Kg"] = ["kg", "كغ", "kg", "kg"],
         ["Unit_Lb"] = ["lb", "رطل", "lb", "lb"],

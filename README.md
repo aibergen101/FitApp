@@ -28,7 +28,7 @@ Or open `FitApp.sln` in Visual Studio and press F5. The first start creates the 
 
 ## Features
 
-- The window opens **maximized**.
+- The app opens **full screen**, over the taskbar, with its own minimize, window and close buttons in the top corner. The window button or F11 switches to a normal window; maximizing it or F11 goes back.
 - **Welcome page** with a looping intro video, language picker, Log in / Sign up.
 - **Sign up questionnaire** (5 steps): account, body data and units, goal + target weight, experience / activity / training days, and preferences (ready training plan or own; suggested meal plan or own). Each step has a short motivating line; the birth date is picked from day / month / year lists.
 - **Ready training plan**: full-body (2–3 days), upper/lower (4 days) or push/pull/legs (5–6 days), with sets and reps adjusted to the goal and experience, planned on the calendar for 4 weeks.

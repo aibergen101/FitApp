@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -68,20 +69,7 @@ internal static class StartupHook
         var main = Application.Current.MainWindow!;
         await Task.Delay(3000);
 
-        // Window: starts maximized with the title bar and its buttons on screen, also after it is restored.
-        var area = SystemParameters.WorkArea;
-        var content = (FrameworkElement)main.Content;
-        var dpi = VisualTreeHelper.GetDpi(main);
-        double top = content.PointToScreen(new System.Windows.Point(0, 0)).Y / dpi.DpiScaleY;
-        double bottom = content.PointToScreen(new System.Windows.Point(0, content.ActualHeight)).Y / dpi.DpiScaleY;
-        Check(main.WindowState == WindowState.Maximized, "The window does not start maximized");
-        Check(top >= area.Top + 15 && bottom <= area.Bottom + 1, "The title bar or the bottom of the maximized window is off screen");
-        main.WindowState = WindowState.Normal;
-        await Task.Delay(500);
-        Check(main.Top >= area.Top - 1 && main.Left >= area.Left - 1 && main.Left + main.ActualWidth <= area.Right + 1
-              && main.Top + main.ActualHeight <= area.Bottom + 1, "The restored window does not fit on the screen");
-        main.WindowState = WindowState.Maximized;
-        await Task.Delay(500);
+        await CheckWindow(main);
         Check(ThemeManager.Current == AppTheme.Performance, "Performance is not the default theme");
         CheckVideoPlays(Navigator.Host!.Content, "welcome");
         Shot("01-welcome");
@@ -193,6 +181,62 @@ internal static class StartupHook
             Shot($"30-welcome-{lang}");
         }
     }
+
+    /// <summary>Starts full screen over the taskbar with its own buttons; leaves and re-enters full screen without losing the title bar.</summary>
+    private static async Task CheckWindow(Window main)
+    {
+        CheckFullScreen(main, "at the start");
+
+        Click(main, "ExitFullScreenButton");
+        await Task.Delay(500);
+        var area = SystemParameters.WorkArea;
+        Check(main.WindowState == WindowState.Normal && main.WindowStyle == WindowStyle.SingleBorderWindow, "The window button did not leave full screen");
+        Check(!Named<Button>(main, "CloseButton").IsVisible, "The full screen buttons stay in the normal window");
+        Check(main.Top >= area.Top - 1 && main.Left >= area.Left - 1 && main.Left + main.ActualWidth <= area.Right + 1
+              && main.Top + main.ActualHeight <= area.Bottom + 1, "The normal window does not fit on the screen");
+        Shot("00-window");
+
+        main.WindowState = WindowState.Maximized; // what the maximize button of the title bar does
+        await Task.Delay(800);
+        CheckFullScreen(main, "after maximizing");
+
+        Invoke(main, "Minimize_Click");
+        await Task.Delay(500);
+        Check(main.WindowState == WindowState.Minimized, "The minimize button did not minimize");
+        main.WindowState = WindowState.Maximized; // what a click on the taskbar icon does
+        await Task.Delay(800);
+        CheckFullScreen(main, "after minimizing");
+
+        foreach (bool full in new[] { false, true })
+        {
+            main.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(main)!, 0, Key.F11) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+            await Task.Delay(500);
+            Check(main.WindowStyle == WindowStyle.None == full, $"F11 did not switch full screen to {full}");
+        }
+        CheckFullScreen(main, "after F11");
+    }
+
+    /// <summary>The app is the topmost window in every corner of the screen, also where the taskbar is, and the close button is on screen.</summary>
+    private static void CheckFullScreen(Window main, string when)
+    {
+        main.Activate();
+        var dpi = VisualTreeHelper.GetDpi(main);
+        int right = (int)(SystemParameters.PrimaryScreenWidth * dpi.DpiScaleX) - 2, bottom = (int)(SystemParameters.PrimaryScreenHeight * dpi.DpiScaleY) - 2;
+        var handle = new System.Windows.Interop.WindowInteropHelper(main).Handle;
+        foreach (var (x, y) in new[] { (1, 1), (right, 1), (1, bottom), (right / 2, bottom), (right, bottom) })
+            Check(WindowFromPoint(new ScreenPoint { X = x, Y = y }) == handle, $"FitApp does not cover the screen at {x},{y} {when}");
+        var close = Named<Button>(main, "CloseButton");
+        Check(close.IsVisible, $"No close button {when}");
+        if (!close.IsVisible) return;
+        var corner = close.PointToScreen(new System.Windows.Point(close.ActualWidth, 0));
+        Check(Math.Abs(corner.X - right - 2) <= 1 && Math.Abs(corner.Y) <= 1, $"The close button is not in the top right corner {when}: {corner}");
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ScreenPoint { public int X, Y; }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr WindowFromPoint(ScreenPoint point);
 
     /// <summary>A database from an earlier version: saved workouts get the new exercise, finished workouts keep the old one.</summary>
     private static void CheckOldExercises()
@@ -378,11 +422,10 @@ internal static class StartupHook
     {
         var win = Application.Current.MainWindow!;
         win.Activate();
-        var area = SystemParameters.WorkArea; // the window is maximized
         var dpi = VisualTreeHelper.GetDpi(win);
-        using var bmp = new System.Drawing.Bitmap((int)(area.Width * dpi.DpiScaleX), (int)(area.Height * dpi.DpiScaleY));
+        using var bmp = new System.Drawing.Bitmap((int)(SystemParameters.PrimaryScreenWidth * dpi.DpiScaleX), (int)(SystemParameters.PrimaryScreenHeight * dpi.DpiScaleY));
         using (var g = System.Drawing.Graphics.FromImage(bmp))
-            g.CopyFromScreen((int)(area.Left * dpi.DpiScaleX), (int)(area.Top * dpi.DpiScaleY), 0, 0, bmp.Size);
+            g.CopyFromScreen(0, 0, 0, 0, bmp.Size);
         bmp.Save(Path.Combine(_out, name + ".png"), System.Drawing.Imaging.ImageFormat.Png);
     }
 
