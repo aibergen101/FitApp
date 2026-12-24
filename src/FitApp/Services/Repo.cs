@@ -24,12 +24,6 @@ public static class Repo
     public static List<MealEntry> Meals(AppDbContext db, DateTime date)
         => db.MealEntries.Include(m => m.Food).Where(m => m.UserId == Session.UserId && m.Date == date.Date).ToList();
 
-    public static double CaloriesOn(DateTime date)
-    {
-        using var db = new AppDbContext();
-        return Totals(Meals(db, date)).Kcal;
-    }
-
     /// <summary>Logs today's weigh-in (replacing an earlier one from today) and updates the profile weight.</summary>
     public static void LogWeight(double kg)
     {

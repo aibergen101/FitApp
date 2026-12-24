@@ -7,4 +7,5 @@ obj/
 *.db-shm
 *.db-wal
 tools/__pycache__/
-tools/frames/
+.vscode/
+screenshots/
