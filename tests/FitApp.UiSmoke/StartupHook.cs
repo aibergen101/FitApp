@@ -321,13 +321,15 @@ internal static class StartupHook
             Check(decor.Children.Count > 0 == (theme == AppTheme.NewYear), $"{decor.Kind} has {decor.Children.Count} parts in {theme}");
     }
 
-    /// <summary>The window icon is lime in Performance and gold in New Year (more green than blue), and blue in the other themes.</summary>
+    /// <summary>The window icon is lime in Performance, red in New Year and blue in the other themes.</summary>
     private static void CheckIcon(Window window, AppTheme theme)
     {
         var icon = new FormatConvertedBitmap((BitmapSource)window.Icon, PixelFormats.Bgra32, null, 0);
         var pixel = new byte[4];
         icon.CopyPixels(new Int32Rect(icon.PixelWidth / 2, icon.PixelHeight / 6, 1, 1), pixel, 4, 0);
-        Check(pixel[1] > pixel[0] == (theme is AppTheme.Performance or AppTheme.NewYear), $"Wrong window icon in {theme}: blue {pixel[0]}, green {pixel[1]}");
+        string color = pixel[0] > pixel[2] ? "blue" : pixel[1] > pixel[2] ? "lime" : "red";
+        string want = theme switch { AppTheme.Performance => "lime", AppTheme.NewYear => "red", _ => "blue" };
+        Check(color == want, $"The window icon in {theme} is {color}, expected {want}");
     }
 
     /// <summary>The video opened, so Windows can decode it (yuv444p files, for example, only show "No video").</summary>

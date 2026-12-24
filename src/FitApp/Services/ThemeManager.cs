@@ -27,13 +27,13 @@ public static class ThemeManager
 
     private static BitmapFrame? _icon;
 
-    /// <summary>Lime icon for Performance, gold for New Year, blue for Dark and Light.</summary>
+    /// <summary>Lime icon for Performance, red for New Year, blue for Dark and Light.</summary>
     private static BitmapFrame LoadIcon(AppTheme theme)
     {
         string file = theme switch
         {
             AppTheme.Performance => "icon-lime",
-            AppTheme.NewYear => "icon-gold",
+            AppTheme.NewYear => "icon-red",
             _ => "icon-blue",
         };
         return BitmapFrame.Create(new Uri($"pack://application:,,,/Assets/Images/{file}.ico"));

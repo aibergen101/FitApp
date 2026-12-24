@@ -47,15 +47,15 @@ public class NewYearDecor : Canvas
 
     private void AddSnow(Random random)
     {
-        int count = (int)Math.Clamp(ActualWidth * ActualHeight / 18000, 20, 90);
+        int count = (int)Math.Clamp(ActualWidth * ActualHeight / 12000, 30, 140);
         for (int i = 0; i < count; i++)
         {
-            double size = 2 + random.NextDouble() * 3;
+            double size = 2 + random.NextDouble() * 3.5;
             double x = random.NextDouble() * ActualWidth, start = random.NextDouble();
             var move = new TranslateTransform(x, start * ActualHeight);
             Children.Add(new Ellipse
             {
-                Width = size, Height = size, Fill = Brushes.White, Opacity = 0.15 + random.NextDouble() * 0.3, RenderTransform = move,
+                Width = size, Height = size, Fill = Brushes.White, Opacity = 0.2 + random.NextDouble() * 0.35, RenderTransform = move,
             });
             if (!SystemParameters.ClientAreaAnimation) continue;
 
