@@ -280,31 +280,66 @@ internal static class StartupHook
         }
     }
 
-    /// <summary>The extra fields and the password form start hidden, open and close with their buttons, and saving keeps hidden answers.</summary>
+    /// <summary>
+    /// "More details" opens a small window and leaves the page as it is: Cancel changes nothing, Save stores the answers
+    /// and updates the daily targets. The password form opens and closes in place. Saving the page keeps the other answers.
+    /// </summary>
     private static async Task CheckProfile(ShellView shell)
     {
         shell.Go("Profile");
         await Task.Delay(300);
         var profile = Descendants<ProfileView>(shell).First();
-        foreach (var (button, panel) in new[] { ("MoreButton", "MorePanel"), ("PasswordToggle", "PasswordPanel") })
-        {
-            var fields = Named<StackPanel>(profile, panel);
-            Check(!fields.IsVisible, $"{panel} does not start hidden");
-            Click(profile, button);
-            await Task.Delay(300);
-            Check(fields.IsVisible, $"{button} did not open {panel}");
-        }
-        Shot("15-profile-open");
-        Click(profile, "MoreButton");
+
+        var password = Named<StackPanel>(profile, "PasswordPanel");
+        Check(!password.IsVisible, "The password form does not start hidden");
         Click(profile, "PasswordToggle");
         await Task.Delay(300);
-        Check(!Named<StackPanel>(profile, "MorePanel").IsVisible && !Named<StackPanel>(profile, "PasswordPanel").IsVisible, "The profile fields did not close again");
+        Check(password.IsVisible, "The password form did not open");
+        Click(profile, "PasswordToggle");
+        await Task.Delay(300);
+        Check(!password.IsVisible, "The password form did not close again");
 
-        var before = HiddenAnswers();
+        string before = HiddenAnswers(), targets = Named<TextBlock>(profile, "TargetsText").Text;
+        double height = profile.ActualHeight, card = Named<Button>(profile, "MoreButton").TranslatePoint(default, profile).Y;
+        var name = Named<System.Windows.Controls.TextBox>(profile, "NameBox");
+        string oldName = name.Text;
+        name.Text = "Not saved yet";
+        foreach (bool save in new[] { false, true })
+        {
+            await WithDialog<ProfileDetailsWindow>(() => Click(profile, "MoreButton"), async dlg =>
+            {
+                Check(profile.ActualHeight == height && Named<Button>(profile, "MoreButton").TranslatePoint(default, profile).Y == card, "The profile page moved");
+                Check(dlg.ActualWidth < 600 && dlg.ActualHeight <= SystemParameters.WorkArea.Height, $"The details window is {dlg.ActualWidth}x{dlg.ActualHeight}");
+                if (!save) Shot("15-profile-details");
+                Ui.Check(Named<WrapPanel>(dlg, "ActivityPanel"), Session.User!.ActivityLevel == ActivityLevel.Sedentary ? ActivityLevel.Active : ActivityLevel.Sedentary);
+                Ui.Check(Named<WrapPanel>(dlg, "DaysPanel"), Session.User!.TrainingDaysPerWeek == 5 ? 4 : 5);
+                await Task.Delay(100);
+                if (save) Click(dlg, "SaveButton");
+                else dlg.Close();
+            });
+            Check(before == HiddenAnswers() != save, save ? "The details window did not save" : "Cancel changed the details");
+            Check(targets == Named<TextBlock>(profile, "TargetsText").Text != save, save ? "The daily targets did not follow the details" : "Cancel changed the daily targets");
+        }
+        Check(name.Text == "Not saved yet", "The details window dropped what was typed on the page");
+        name.Text = oldName;
+
+        before = HiddenAnswers();
         var closed = Task.Run(CloseMessageBox);
         Invoke(profile, "Save_Click");
         Check(await closed, "Saving the profile did not confirm");
         Check(before == HiddenAnswers(), "Saving the profile changed a hidden answer");
+
+        foreach (var theme in new[] { AppTheme.Dark, AppTheme.Light, AppTheme.NewYear })
+        {
+            ThemeManager.Apply(theme);
+            await WithDialog<ProfileDetailsWindow>(() => Click(profile, "MoreButton"), dlg =>
+            {
+                Shot($"15-profile-details-{theme}");
+                dlg.Close();
+                return Task.CompletedTask;
+            });
+        }
+        ThemeManager.Apply(AppTheme.Performance);
     }
 
     private static string HiddenAnswers()
