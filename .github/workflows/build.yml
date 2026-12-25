@@ -37,18 +37,3 @@ jobs:
         with:
           name: screenshots
           path: screenshots
-      - name: Preview (temporary)
-        if: always()
-        shell: pwsh
-        run: |
-          Add-Type -AssemblyName System.Drawing
-          $enc = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq "image/jpeg"
-          $q = New-Object Drawing.Imaging.EncoderParameters 1
-          $q.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality, [long]88)
-          foreach ($n in "1920x1080/15-profile-details-NewYear","1024x768/15-profile-details-NewYear","1920x1080/15-profile-details-Light","1920x1080/15-profile-details") {
-            $src = [Drawing.Image]::FromFile("$pwd/screenshots/$n.png")
-            $ms = New-Object IO.MemoryStream
-            $src.Save($ms, $enc, $q)
-            $b = [Convert]::ToBase64String($ms.ToArray())
-            for ($i = 0; $i -lt $b.Length; $i += 8000) { Write-Host "B64 $n $($b.Substring($i, [Math]::Min(8000, $b.Length - $i)))" }
-          }
