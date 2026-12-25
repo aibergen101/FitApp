@@ -310,6 +310,7 @@ internal static class StartupHook
             {
                 Check(profile.ActualHeight == height && Named<Button>(profile, "MoreButton").TranslatePoint(default, profile).Y == card, "The profile page moved");
                 Check(dlg.ActualWidth < 600 && dlg.ActualHeight <= SystemParameters.WorkArea.Height, $"The details window is {dlg.ActualWidth}x{dlg.ActualHeight}");
+                CheckOnTop(dlg);
                 if (!save) Shot("15-profile-details");
                 Ui.Check(Named<WrapPanel>(dlg, "ActivityPanel"), Session.User!.ActivityLevel == ActivityLevel.Sedentary ? ActivityLevel.Active : ActivityLevel.Sedentary);
                 Ui.Check(Named<WrapPanel>(dlg, "DaysPanel"), Session.User!.TrainingDaysPerWeek == 5 ? 4 : 5);
@@ -332,15 +333,28 @@ internal static class StartupHook
         foreach (var theme in new[] { AppTheme.Dark, AppTheme.Light, AppTheme.NewYear })
         {
             ThemeManager.Apply(theme);
-            await WithDialog<ProfileDetailsWindow>(() => Click(profile, "MoreButton"), dlg =>
+            await WithDialog<ProfileDetailsWindow>(() => Click(profile, "MoreButton"), async dlg =>
             {
+                CheckOnTop(dlg);
+                await Task.Delay(1000);
                 Shot($"15-profile-details-{theme}");
+                CheckOnTop(dlg);
                 dlg.Close();
-                return Task.CompletedTask;
             });
         }
         ThemeManager.Apply(AppTheme.Performance);
     }
+
+    /// <summary>Nothing covers the middle of the dialog, so the user can see and click it.</summary>
+    private static void CheckOnTop(Window dlg)
+    {
+        var p = dlg.PointToScreen(new System.Windows.Point(dlg.ActualWidth / 2, dlg.ActualHeight / 2));
+        var hit = WindowFromPoint(new System.Drawing.Point((int)p.X, (int)p.Y));
+        Check(hit == new System.Windows.Interop.WindowInteropHelper(dlg).Handle, $"{dlg.Title} is covered by another window");
+    }
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr WindowFromPoint(System.Drawing.Point point);
 
     private static string HiddenAnswers()
     {
