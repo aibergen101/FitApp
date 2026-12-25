@@ -11,6 +11,7 @@ public partial class ProfileDetailsWindow : Window
     public ProfileDetailsWindow()
     {
         InitializeComponent();
+        Owner = Application.Current.MainWindow;
         FlowDirection = Loc.Flow;
         MaxHeight = SystemParameters.WorkArea.Height; // the fields scroll on a small screen
 

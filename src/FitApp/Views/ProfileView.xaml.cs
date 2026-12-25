@@ -37,7 +37,7 @@ public partial class ProfileView : UserControl
 
     private void More_Click(object sender, RoutedEventArgs e)
     {
-        if (new ProfileDetailsWindow { Owner = Window.GetWindow(this) }.ShowDialog() == true) Recalculate();
+        if (new ProfileDetailsWindow().ShowDialog() == true) Recalculate();
     }
 
     private void PasswordToggle_Click(object sender, RoutedEventArgs e) => TogglePassword(!PasswordPanel.IsVisible);
