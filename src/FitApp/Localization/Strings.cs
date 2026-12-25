@@ -249,7 +249,6 @@ public static class Strings
         ["Profile_ChangePhoto"] = ["Change photo", "تغيير الصورة", "Fotoğrafı değiştir", "Changer la photo"],
         ["Profile_RemovePhoto"] = ["Remove photo", "إزالة الصورة", "Fotoğrafı kaldır", "Retirer la photo"],
         ["Profile_ShowMore"] = ["More details", "المزيد من التفاصيل", "Daha fazla ayrıntı", "Plus de détails"],
-        ["Profile_ShowLess"] = ["Show less", "عرض أقل", "Daha az göster", "Afficher moins"],
         ["Profile_Bmi"] = ["BMI", "مؤشر كتلة الجسم", "VKİ", "IMC"],
         ["Profile_Targets"] = ["Daily targets", "الأهداف اليومية", "Günlük hedefler", "Objectifs quotidiens"],
         ["Profile_RebuildPlan"] = ["Rebuild my ready training plan with these answers", "أعد بناء خطة التدريب الجاهزة بهذه الإجابات", "Hazır antrenman planımı bu cevaplarla yeniden oluştur", "Reconstruire mon programme prêt avec ces réponses"],

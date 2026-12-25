@@ -1,0 +1,44 @@
+<Window x:Class="FitApp.Views.ProfileDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:FitApp.Controls"
+        Title="{DynamicResource L_Profile_ShowMore}" Width="560" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize"
+        Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="14">
+    <Grid Margin="24,16,24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource L_Field_Sex}" Style="{StaticResource FieldLabel}"/>
+                <WrapPanel x:Name="SexPanel"/>
+                <TextBlock Text="{DynamicResource L_Field_BirthDate}" Style="{StaticResource FieldLabel}"/>
+                <c:BirthDateInput x:Name="BirthPicker" HorizontalAlignment="Left"/>
+                <TextBlock Text="{DynamicResource L_Field_Experience}" Style="{StaticResource FieldLabel}"/>
+                <WrapPanel x:Name="ExperiencePanel"/>
+                <TextBlock Text="{DynamicResource L_Field_Activity}" Style="{StaticResource FieldLabel}"/>
+                <WrapPanel x:Name="ActivityPanel"/>
+                <TextBlock Text="{DynamicResource L_Field_DaysPerWeek}" Style="{StaticResource FieldLabel}"/>
+                <WrapPanel x:Name="DaysPanel"/>
+                <TextBlock Text="{DynamicResource L_Field_WorkoutPlanPref}" Style="{StaticResource FieldLabel}"/>
+                <WrapPanel x:Name="WorkoutPrefPanel">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="pwp" Tag="ready" Content="{DynamicResource L_Pref_ReadyWorkout}"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="pwp" Tag="own" Content="{DynamicResource L_Pref_OwnWorkout}"/>
+                </WrapPanel>
+                <TextBlock Text="{DynamicResource L_Field_MealPlanPref}" Style="{StaticResource FieldLabel}"/>
+                <WrapPanel x:Name="MealPrefPanel">
+                    <RadioButton Style="{StaticResource Chip}" GroupName="pmp" Tag="ready" Content="{DynamicResource L_Pref_ReadyMeal}"/>
+                    <RadioButton Style="{StaticResource Chip}" GroupName="pmp" Tag="own" Content="{DynamicResource L_Pref_OwnMeal}"/>
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <TextBlock x:Name="ErrorText" Grid.Row="1" Foreground="{DynamicResource DangerBrush}" Margin="0,10,0,0" Visibility="Collapsed"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{DynamicResource L_Common_Cancel}" Style="{StaticResource SecondaryButton}" IsCancel="True" MinWidth="100" Margin="0,0,8,0"/>
+            <Button x:Name="SaveButton" Content="{DynamicResource L_Common_Save}" IsDefault="True" MinWidth="100" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
