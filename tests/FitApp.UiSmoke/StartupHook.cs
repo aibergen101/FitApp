@@ -310,7 +310,7 @@ internal static class StartupHook
             {
                 Check(profile.ActualHeight == height && Named<Button>(profile, "MoreButton").TranslatePoint(default, profile).Y == card, "The profile page moved");
                 Check(dlg.ActualWidth < 600 && dlg.ActualHeight <= SystemParameters.WorkArea.Height, $"The details window is {dlg.ActualWidth}x{dlg.ActualHeight}");
-                CheckOnTop(dlg);
+                CheckOnTop(dlg, save ? "second time" : "first time");
                 if (!save) Shot("15-profile-details");
                 Ui.Check(Named<WrapPanel>(dlg, "ActivityPanel"), Session.User!.ActivityLevel == ActivityLevel.Sedentary ? ActivityLevel.Active : ActivityLevel.Sedentary);
                 Ui.Check(Named<WrapPanel>(dlg, "DaysPanel"), Session.User!.TrainingDaysPerWeek == 5 ? 4 : 5);
@@ -335,10 +335,11 @@ internal static class StartupHook
             ThemeManager.Apply(theme);
             await WithDialog<ProfileDetailsWindow>(() => Click(profile, "MoreButton"), async dlg =>
             {
-                CheckOnTop(dlg);
+                CheckOnTop(dlg, $"{theme}, just opened");
                 await Task.Delay(1000);
+                CheckOnTop(dlg, $"{theme}, after a second");
                 Shot($"15-profile-details-{theme}");
-                CheckOnTop(dlg);
+                CheckOnTop(dlg, $"{theme}, after the screenshot");
                 dlg.Close();
             });
         }
@@ -346,11 +347,11 @@ internal static class StartupHook
     }
 
     /// <summary>Nothing covers the middle of the dialog, so the user can see and click it.</summary>
-    private static void CheckOnTop(Window dlg)
+    private static void CheckOnTop(Window dlg, string when)
     {
         var p = dlg.PointToScreen(new System.Windows.Point(dlg.ActualWidth / 2, dlg.ActualHeight / 2));
         var hit = WindowFromPoint(new System.Drawing.Point((int)p.X, (int)p.Y));
-        Check(hit == new System.Windows.Interop.WindowInteropHelper(dlg).Handle, $"{dlg.Title} is covered by another window");
+        Check(hit == new System.Windows.Interop.WindowInteropHelper(dlg).Handle, $"{dlg.Title} is covered by another window ({when})");
     }
 
     [DllImport("user32.dll")]
@@ -486,7 +487,8 @@ internal static class StartupHook
     private static void Shot(string name)
     {
         var win = Application.Current.MainWindow!;
-        win.Activate();
+        // An open dialog, not the window behind it: activating the disabled owner can put it in front of its dialog.
+        (win.OwnedWindows.OfType<Window>().LastOrDefault(w => w.IsVisible) ?? win).Activate();
         var dpi = VisualTreeHelper.GetDpi(win);
         using var bmp = new System.Drawing.Bitmap((int)(SystemParameters.PrimaryScreenWidth * dpi.DpiScaleX), (int)(SystemParameters.PrimaryScreenHeight * dpi.DpiScaleY));
         using (var g = System.Drawing.Graphics.FromImage(bmp))
