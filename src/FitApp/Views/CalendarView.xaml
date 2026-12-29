@@ -17,14 +17,11 @@
                     </StackPanel>
                     <TextBlock x:Name="MonthText" Style="{StaticResource H1}" FontSize="24"/>
                 </DockPanel>
-                <!-- Weekday names, Monday first -->
                 <UniformGrid x:Name="DayNames" DockPanel.Dock="Top" Columns="7" Margin="0,0,0,6"/>
-                <!-- 6 weeks x 7 days = 42 day squares -->
                 <UniformGrid x:Name="DaysGrid" Columns="7" Rows="6"/>
             </DockPanel>
         </Border>
 
-        <!-- Side panel for the selected day -->
         <Border Grid.Column="1" Style="{StaticResource Card}">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="SidePanel">

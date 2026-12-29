@@ -10,7 +10,6 @@ using FitApp.ViewModels;
 
 namespace FitApp.Views;
 
-/// <summary>A running workout: timer, set table per exercise, add/remove exercises, notes, save as template, finish.</summary>
 public partial class WorkoutSessionView : UserControl
 {
     private readonly ObservableCollection<SessionExerciseVm> _exercises = new();
@@ -19,7 +18,6 @@ public partial class WorkoutSessionView : UserControl
     private readonly DateTime _startedAt = DateTime.Now;
     private readonly int? _plannedWorkoutId;
 
-    /// <summary>Starts a workout from a list of exercises with default sets/reps.</summary>
     public WorkoutSessionView(string name, IEnumerable<(Exercise exercise, int sets, int reps)> exercises, int? plannedWorkoutId = null)
     {
         InitializeComponent();

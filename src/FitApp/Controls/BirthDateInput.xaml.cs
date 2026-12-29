@@ -3,10 +3,6 @@ using FitApp.Services;
 
 namespace FitApp.Controls;
 
-/// <summary>
-/// Date of birth as three lists: day, month, year. Nothing has to be typed in a fixed format, and
-/// a focused list also jumps to what is typed (for example "1998").
-/// </summary>
 public partial class BirthDateInput : UserControl
 {
     private const int MinAge = 10;
@@ -26,7 +22,6 @@ public partial class BirthDateInput : UserControl
         _updating = false;
     }
 
-    /// <summary>The chosen date, or null until day, month and year are all chosen.</summary>
     public DateTime? SelectedDate
     {
         get => DayBox.SelectedItem is int day && MonthBox.SelectedIndex >= 0 && YearBox.SelectedItem is int year
@@ -44,7 +39,6 @@ public partial class BirthDateInput : UserControl
         }
     }
 
-    /// <summary>Shows only the days the chosen month has (29 February needs a leap year).</summary>
     private void FillDays()
     {
         int month = MonthBox.SelectedIndex + 1;

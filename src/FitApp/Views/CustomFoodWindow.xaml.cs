@@ -6,7 +6,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Create a custom food with calories, macros and fiber per 100 g.</summary>
 public partial class CustomFoodWindow : Window
 {
     private readonly Dictionary<string, TextBox> _boxes = new();

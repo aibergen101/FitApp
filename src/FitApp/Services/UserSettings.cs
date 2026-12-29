@@ -3,7 +3,6 @@ using FitApp.Models;
 
 namespace FitApp.Services;
 
-/// <summary>Applies a setting immediately and saves it to the logged-in user's row.</summary>
 public static class UserSettings
 {
     public static void Save(Action<User> change)

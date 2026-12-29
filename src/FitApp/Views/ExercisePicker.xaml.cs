@@ -6,7 +6,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Dialog to choose an exercise (search + muscle group filter).</summary>
 public partial class ExercisePicker : Window
 {
     private record Item(Exercise Exercise, string Name, string Detail);

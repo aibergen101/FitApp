@@ -1,11 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- Shapes are the same in every theme; the theme files only hold colors. -->
     <CornerRadius x:Key="CardRadius">12</CornerRadius>
     <CornerRadius x:Key="ControlRadius">8</CornerRadius>
 
-    <!-- ===== Text ===== -->
-    <!-- No Foreground here: text takes the color of its window or button (e.g. AccentTextBrush on accent buttons). -->
     <Style TargetType="TextBlock">
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
@@ -34,7 +31,6 @@
         <Setter Property="Margin" Value="0,10,0,4"/>
     </Style>
 
-    <!-- ===== Card ===== -->
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
@@ -44,7 +40,6 @@
         <Setter Property="Margin" Value="8"/>
     </Style>
 
-    <!-- ===== Buttons ===== -->
     <Style TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
@@ -101,7 +96,6 @@
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
     </Style>
 
-    <!-- Window buttons shown in full screen, sized and drawn like the Windows ones -->
     <Style x:Key="CaptionButton" TargetType="Button">
         <Setter Property="Width" Value="46"/>
         <Setter Property="Height" Value="32"/>
@@ -134,7 +128,6 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Left navigation items -->
     <Style x:Key="NavButton" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource SubtextBrush}"/>
         <Setter Property="FontSize" Value="15"/>
@@ -161,7 +154,6 @@
         </Setter>
     </Style>
 
-    <!-- Chip-style choice used in onboarding, settings and filters -->
     <Style x:Key="Chip" TargetType="RadioButton">
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="FontSize" Value="14"/>
@@ -189,7 +181,6 @@
         </Setter>
     </Style>
 
-    <!-- ===== Inputs ===== -->
     <Style TargetType="TextBox">
         <Setter Property="Background" Value="{DynamicResource Surface2Brush}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
@@ -239,7 +230,6 @@
         </Setter>
     </Style>
 
-    <!-- ComboBox with a themed drop-down -->
     <Style x:Key="ComboToggle" TargetType="ToggleButton">
         <Setter Property="Template">
             <Setter.Value>
@@ -272,7 +262,6 @@
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                           ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
-                        <!-- Placeholder (the Tag text) while nothing is selected -->
                         <TextBlock x:Name="Hint" Text="{TemplateBinding Tag}" Visibility="Collapsed" IsHitTestVisible="False" Margin="10,6,28,6"
                                    VerticalAlignment="Center" TextWrapping="NoWrap" Foreground="{DynamicResource SubtextBrush}"/>
                         <Popup IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True"
@@ -322,7 +311,6 @@
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     </Style>
 
-    <!-- ListBox used for lists of items -->
     <Style TargetType="ListBox">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
@@ -375,7 +363,6 @@
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
     </Style>
 
-    <!-- Slim scroll bars in theme colors -->
     <Style x:Key="ScrollThumb" TargetType="Thumb">
         <Setter Property="Template">
             <Setter.Value>

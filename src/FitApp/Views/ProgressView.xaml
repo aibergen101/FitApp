@@ -12,7 +12,6 @@
                 <TextBlock Text="{DynamicResource L_Nav_Progress}" Style="{StaticResource H1}"/>
             </DockPanel>
 
-            <!-- Weight -->
             <Border Style="{StaticResource Card}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -43,7 +42,6 @@
                     <ColumnDefinition/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
-                <!-- Muscle focus -->
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="{DynamicResource L_Progress_MuscleFocus}" Style="{StaticResource H2}"/>
@@ -72,7 +70,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Workout history -->
                 <Border Grid.Column="1" Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="{DynamicResource L_Progress_History}" Style="{StaticResource H2}"/>
@@ -99,7 +96,6 @@
                 </Border>
             </Grid>
 
-            <!-- Calories -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Text="{DynamicResource L_Progress_Calories}" Style="{StaticResource H2}"/>

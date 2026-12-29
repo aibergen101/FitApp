@@ -10,15 +10,10 @@ namespace FitApp.Controls;
 
 public enum DecorKind { Snow, Garland, Tree }
 
-/// <summary>
-/// Quiet decoration of the New Year theme; empty in every other theme. Never takes clicks.
-/// Stands still when animations are turned off in Windows.
-/// </summary>
 public class NewYearDecor : Canvas
 {
     private static readonly Color[] Bulbs = [Rgb(0xD9B25F), Rgb(0xC9524F), Rgb(0x4FA37A), Rgb(0x7FB4CF)];
 
-    /// <summary>The tree is left out below this height, where it would run into the navigation items.</summary>
     private const double MinTreeSpace = 610;
 
     public DecorKind Kind { get; set; }
@@ -36,7 +31,7 @@ public class NewYearDecor : Canvas
     {
         Children.Clear();
         if (!IsLoaded || ThemeManager.Current != AppTheme.NewYear || ActualWidth < 1 || ActualHeight < 1) return;
-        var random = new Random(2027); // the same picture every time the window is resized
+        var random = new Random(2027);
         switch (Kind)
         {
             case DecorKind.Snow: AddSnow(random); break;
@@ -69,7 +64,6 @@ public class NewYearDecor : Canvas
         }
     }
 
-    /// <summary>A thin wire along the top edge with small bulbs that slowly dim in turn.</summary>
     private void AddGarland()
     {
         const double sag = 10;
@@ -88,7 +82,6 @@ public class NewYearDecor : Canvas
         }
     }
 
-    /// <summary>A small flat fir tree at the bottom, centered.</summary>
     private void AddTree()
     {
         if (ActualHeight < MinTreeSpace) return;
@@ -119,7 +112,7 @@ public class NewYearDecor : Canvas
     private static void Animate(IAnimatable target, DependencyProperty property, DoubleAnimation animation)
     {
         animation.RepeatBehavior = RepeatBehavior.Forever;
-        Timeline.SetDesiredFrameRate(animation, 30); // slow movement; saves processor time
+        Timeline.SetDesiredFrameRate(animation, 30);
         target.BeginAnimation(property, animation);
     }
 

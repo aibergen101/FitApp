@@ -1,8 +1,5 @@
 namespace FitApp.Models;
 
-// All body measurements are stored in metric (kg, cm). Units are converted only for display,
-// so switching kg/lb or cm/in never changes what is saved and never causes rounding drift.
-
 public class User
 {
     public int Id { get; set; }
@@ -23,7 +20,6 @@ public class User
     public bool WantsReadyWorkoutPlan { get; set; } = true;
     public bool WantsReadyMealPlan { get; set; } = true;
 
-    // Settings (applied and saved instantly from the Settings page)
     public AppTheme Theme { get; set; } = AppTheme.Performance;
     public AppLanguage Language { get; set; } = AppLanguage.English;
     public WeightUnit WeightUnit { get; set; } = WeightUnit.Kg;
@@ -46,19 +42,15 @@ public class User
 public class Exercise
 {
     public int Id { get; set; }
-    /// <summary>Stable key for built-in exercises (also the video file name). Null for custom ones.</summary>
     public string? Key { get; set; }
     public MuscleGroup MuscleGroup { get; set; }
     public string Equipment { get; set; } = "";
     public bool IsCustom { get; set; }
-    /// <summary>Owner of a custom exercise. Built-in exercises have no owner.</summary>
     public int? UserId { get; set; }
-    /// <summary>Optional path of a video file for a custom exercise.</summary>
     public string? CustomVideoPath { get; set; }
     public List<ExerciseText> Texts { get; set; } = new();
 }
 
-/// <summary>Name and technique of an exercise in one language ("en", "ar", "tr", "fr").</summary>
 public class ExerciseText
 {
     public int Id { get; set; }
@@ -66,7 +58,6 @@ public class ExerciseText
     public Exercise? Exercise { get; set; }
     public string Lang { get; set; } = "en";
     public string Name { get; set; } = "";
-    /// <summary>One step per line.</summary>
     public string Steps { get; set; } = "";
     public string Tips { get; set; } = "";
     public string Mistakes { get; set; } = "";
@@ -82,15 +73,12 @@ public class Food
     public bool IsCustom { get; set; }
     public int? UserId { get; set; }
 
-    // Nutrition per 100 g
     public double Kcal { get; set; }
     public double Protein { get; set; }
     public double Carbs { get; set; }
     public double Fat { get; set; }
     public double Fiber { get; set; }
 
-    // Not used by the app any more. Databases made by earlier versions have these as NOT NULL columns,
-    // so they stay mapped; otherwise saving a custom food there would fail.
     public double VitaminA { get; set; }
     public double VitaminC { get; set; }
     public double VitaminD { get; set; }
@@ -118,7 +106,6 @@ public class WeightEntry
     public double WeightKg { get; set; }
 }
 
-/// <summary>A reusable workout ("Save as a workout").</summary>
 public class WorkoutTemplate
 {
     public int Id { get; set; }
@@ -139,7 +126,6 @@ public class TemplateExercise
     public int Reps { get; set; } = 10;
 }
 
-/// <summary>A workout planned on a calendar day.</summary>
 public class PlannedWorkout
 {
     public int Id { get; set; }
@@ -149,7 +135,6 @@ public class PlannedWorkout
     public WorkoutTemplate? WorkoutTemplate { get; set; }
 }
 
-/// <summary>A finished workout.</summary>
 public class WorkoutSession
 {
     public int Id { get; set; }
@@ -181,7 +166,6 @@ public class SetEntry
     public double WeightKg { get; set; }
 }
 
-/// <summary>Small key/value store for app-wide settings used before anyone logs in.</summary>
 public class AppSetting
 {
     public string Key { get; set; } = "";

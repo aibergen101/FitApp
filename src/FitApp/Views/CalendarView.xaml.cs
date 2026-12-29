@@ -9,10 +9,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitApp.Views;
 
-/// <summary>
-/// Custom month grid (42 day squares, Monday first). The standard WPF Calendar can't show text inside a day,
-/// so each square is built here: planned workout, ✓ when done, or "Missed" for a past plan never done.
-/// </summary>
 public partial class CalendarView : UserControl
 {
     private DateTime _month;
@@ -114,7 +110,6 @@ public partial class CalendarView : UserControl
         SideDate.Text = $"{Loc.T("Day_" + date.DayOfWeek)}, {Loc.Date(date)}";
         bool futureOrToday = date >= DateTime.Today;
 
-        // Planned workouts
         PlannedList.Children.Clear();
         var plans = _plans.Where(p => p.Date == date).ToList();
         NoPlanText.Visibility = plans.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -149,7 +144,6 @@ public partial class CalendarView : UserControl
             PlannedList.Children.Add(row);
         }
 
-        // Plan a workout (today and later only)
         PlanSection.Visibility = futureOrToday ? Visibility.Visible : Visibility.Collapsed;
         if (futureOrToday)
         {
@@ -162,7 +156,6 @@ public partial class CalendarView : UserControl
             PlanButton.IsEnabled = templates.Count > 0;
         }
 
-        // Finished workouts
         FinishedList.Children.Clear();
         var done2 = _sessions.Where(s => s.StartedAt.Date == date).OrderBy(s => s.StartedAt).ToList();
         NoFinishedText.Visibility = done2.Count == 0 ? Visibility.Visible : Visibility.Collapsed;

@@ -6,7 +6,6 @@ using Microsoft.Win32;
 
 namespace FitApp.Views;
 
-/// <summary>Lets the user add their own exercise (with an optional video file).</summary>
 public partial class CustomExerciseWindow : Window
 {
     public Exercise? Created { get; private set; }
@@ -37,7 +36,6 @@ public partial class CustomExerciseWindow : Window
         string? video = null;
         if (File.Exists(VideoBox.Text))
         {
-            // Copy the video into the app's data folder so it keeps working if the original is moved.
             var dir = Path.Combine(AppDbContext.DataFolder, "videos");
             Directory.CreateDirectory(dir);
             video = Path.Combine(dir, $"{Guid.NewGuid():N}{Path.GetExtension(VideoBox.Text)}");

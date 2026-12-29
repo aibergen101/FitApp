@@ -7,7 +7,6 @@ using FitApp.Models;
 
 namespace FitApp.Services;
 
-/// <summary>Swaps the color dictionary (Dark / Light / Performance / NewYear) at runtime.</summary>
 public static class ThemeManager
 {
     public static AppTheme Current { get; private set; } = AppTheme.Performance;
@@ -17,7 +16,6 @@ public static class ThemeManager
     {
         var dicts = Application.Current.Resources.MergedDictionaries;
         var dict = new ResourceDictionary { Source = new Uri($"pack://application:,,,/Themes/{theme}.xaml") };
-        // Index 0 is always the color dictionary (see App.xaml).
         dicts[0] = dict;
         Current = theme;
         _icon = LoadIcon(theme);
@@ -27,7 +25,6 @@ public static class ThemeManager
 
     private static BitmapFrame? _icon;
 
-    /// <summary>Lime icon for Performance, red for New Year, blue for Dark and Light.</summary>
     private static BitmapFrame LoadIcon(AppTheme theme)
     {
         string file = theme switch
@@ -39,14 +36,12 @@ public static class ThemeManager
         return BitmapFrame.Create(new Uri($"pack://application:,,,/Assets/Images/{file}.ico"));
     }
 
-    /// <summary>Gives a window the icon (title bar and taskbar) and the title bar of the current theme.</summary>
     public static void StyleWindow(Window window)
     {
         window.Icon = _icon;
         StyleTitleBar(window);
     }
 
-    /// <summary>Makes the Windows title bar dark or light to match the theme (Windows 10 2004 and newer; ignored elsewhere).</summary>
     private static void StyleTitleBar(Window window)
     {
         var handle = new WindowInteropHelper(window).Handle;

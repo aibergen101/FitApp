@@ -2,7 +2,6 @@ using System.Windows.Controls;
 
 namespace FitApp.Services;
 
-/// <summary>Swaps the page shown in the main window (welcome, login, sign up, or the app shell).</summary>
 public static class Navigator
 {
     public static ContentControl? Host { get; set; }

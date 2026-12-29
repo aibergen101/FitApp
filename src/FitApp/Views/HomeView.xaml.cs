@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitApp.Views;
 
-/// <summary>Home: greeting, three ways to train, today's calories, recent workouts.</summary>
 public partial class HomeView : UserControl
 {
     private record RecentItem(string Title, string Stats, string Notes)
@@ -33,7 +32,6 @@ public partial class HomeView : UserControl
 
         using var db = new AppDbContext();
 
-        // Today's planned workout (skipped if it was already done today)
         _planned = db.PlannedWorkouts.Include(p => p.WorkoutTemplate).ThenInclude(t => t!.Exercises).ThenInclude(e => e.Exercise).ThenInclude(e => e!.Texts)
             .FirstOrDefault(p => p.UserId == user.Id && p.Date == DateTime.Today);
         bool doneToday = _planned != null && db.WorkoutSessions.Any(s => s.PlannedWorkoutId == _planned.Id);
@@ -52,7 +50,6 @@ public partial class HomeView : UserControl
             PlannedText.Text = $"{_planned.WorkoutTemplate.Name}\n{Loc.F("Home_ExerciseCount", _planned.WorkoutTemplate.Exercises.Count)}";
         }
 
-        // Saved workouts
         var templates = Repo.Templates(db);
         TemplateCombo.ItemsSource = templates;
         TemplateCombo.SelectedIndex = templates.Count > 0 ? 0 : -1;
@@ -60,7 +57,6 @@ public partial class HomeView : UserControl
         NoTemplatesText.Visibility = templates.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
         StartSavedButton.IsEnabled = templates.Count > 0;
 
-        // Calories
         var targets = NutritionCalculator.For(user);
         var totals = Repo.Totals(Repo.Meals(db, DateTime.Today));
         CaloriesText.Text = $"{Units.Num(totals.Kcal)} / {Units.Num(targets.Kcal)} {Loc.T("Unit_Kcal")}";
@@ -68,7 +64,6 @@ public partial class HomeView : UserControl
         CaloriesBar.Value = Math.Min(totals.Kcal, targets.Kcal);
         MacrosText.Text = Loc.F("Home_MacrosLine", Units.Num(totals.Protein), targets.Protein, Units.Num(totals.Carbs), targets.Carbs, Units.Num(totals.Fat), targets.Fat);
 
-        // Recent workouts with their notes
         var recent = db.WorkoutSessions.Include(s => s.Exercises).ThenInclude(e => e.Sets)
             .Where(s => s.UserId == user.Id).OrderByDescending(s => s.StartedAt).Take(6).ToList();
         RecentList.ItemsSource = recent.Select(s => new RecentItem(

@@ -6,7 +6,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Search the food database and add an amount in grams to a meal.</summary>
 public partial class AddFoodWindow : Window
 {
     private record Item(Food Food, string Name, string Per100);
@@ -49,7 +48,7 @@ public partial class AddFoodWindow : Window
 
     private void UpdatePreview()
     {
-        if (!IsInitialized) return; // GramsBox raises TextChanged while the XAML is still loading
+        if (!IsInitialized) return;
         AddButton.IsEnabled = List.SelectedItem != null;
         if (List.SelectedItem is not Item item || !Units.TryParse(GramsBox.Text, out double g))
         {

@@ -3,7 +3,6 @@ using FitApp.Models;
 
 namespace FitApp.Services;
 
-/// <summary>Converts between the stored metric values and the units the user picked.</summary>
 public static class Units
 {
     public const double KgPerLb = 0.45359237;
@@ -24,7 +23,6 @@ public static class Units
 
     public static string Num(double v, int decimals = 0) => Math.Round(v, decimals).ToString("0." + new string('#', Math.Max(decimals, 0)), CultureInfo.InvariantCulture).TrimEnd('.');
 
-    /// <summary>Parses numbers typed with either "." or "," as the decimal separator.</summary>
     public static bool TryParse(string? text, out double value)
     {
         text = (text ?? "").Trim().Replace(',', '.');

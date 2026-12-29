@@ -2,7 +2,6 @@ using System.Security.Cryptography;
 
 namespace FitApp.Services;
 
-/// <summary>PBKDF2 (SHA-256) with a random 16-byte salt per user. Passwords are never stored.</summary>
 public static class PasswordHasher
 {
     private const int Iterations = 100_000;

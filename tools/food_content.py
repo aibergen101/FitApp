@@ -1,5 +1,3 @@
-# Basic foods, approximate values per 100 g (USDA FoodData Central averages).
-# Columns: en, ar, tr, fr, kcal, protein, carbs, fat, fiber
 FOODS = [
  ("Chicken breast (cooked)", "صدر دجاج (مطبوخ)", "Tavuk göğsü (pişmiş)", "Blanc de poulet (cuit)", 165, 31, 0, 3.6, 0),
  ("Beef, lean (cooked)", "لحم بقري قليل الدهن (مطبوخ)", "Yağsız dana eti (pişmiş)", "Bœuf maigre (cuit)", 217, 26, 0, 12, 0),

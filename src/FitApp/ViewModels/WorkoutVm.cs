@@ -20,7 +20,6 @@ public abstract class Observable : INotifyPropertyChanged
     protected void Raise(string name) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 
-/// <summary>One row of the set table: reps and weight (weight is shown in the user's unit).</summary>
 public class SetVm : Observable
 {
     private int _number;

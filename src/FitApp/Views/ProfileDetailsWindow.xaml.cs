@@ -5,7 +5,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>The rarely changed profile answers in a small window. Save stores them right away, Cancel changes nothing.</summary>
 public partial class ProfileDetailsWindow : Window
 {
     public ProfileDetailsWindow()
@@ -13,7 +12,7 @@ public partial class ProfileDetailsWindow : Window
         InitializeComponent();
         Owner = Application.Current.MainWindow;
         FlowDirection = Loc.Flow;
-        MaxHeight = SystemParameters.WorkArea.Height; // the fields scroll on a small screen
+        MaxHeight = SystemParameters.WorkArea.Height;
 
         var u = Session.User!;
         Ui.FillChips(SexPanel, "psex", u.Sex);

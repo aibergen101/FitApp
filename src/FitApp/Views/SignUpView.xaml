@@ -9,7 +9,6 @@
                 <ProgressBar x:Name="StepProgress" Maximum="5" Margin="0,6,0,14"/>
                 <TextBlock x:Name="MotivationText" FontSize="15" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,10"/>
 
-                <!-- Step 1: account -->
                 <StackPanel x:Name="Step1">
                     <TextBlock Text="{DynamicResource L_SignUp_AccountTitle}" Style="{StaticResource H1}"/>
                     <TextBlock Text="{DynamicResource L_Field_FullName}" Style="{StaticResource FieldLabel}"/>
@@ -22,7 +21,6 @@
                     <PasswordBox x:Name="ConfirmBox"/>
                 </StackPanel>
 
-                <!-- Step 2: body -->
                 <StackPanel x:Name="Step2" Visibility="Collapsed">
                     <TextBlock Text="{DynamicResource L_SignUp_BodyTitle}" Style="{StaticResource H1}"/>
                     <TextBlock Text="{DynamicResource L_Field_Sex}" Style="{StaticResource FieldLabel}"/>
@@ -51,7 +49,6 @@
                     </Grid>
                 </StackPanel>
 
-                <!-- Step 3: goal -->
                 <StackPanel x:Name="Step3" Visibility="Collapsed">
                     <TextBlock Text="{DynamicResource L_SignUp_GoalTitle}" Style="{StaticResource H1}"/>
                     <TextBlock Text="{DynamicResource L_SignUp_GoalHint}" Style="{StaticResource Sub}" Margin="0,4,0,8"/>
@@ -60,7 +57,6 @@
                     <TextBox x:Name="TargetBox" Width="200" HorizontalAlignment="Left"/>
                 </StackPanel>
 
-                <!-- Step 4: experience -->
                 <StackPanel x:Name="Step4" Visibility="Collapsed">
                     <TextBlock Text="{DynamicResource L_SignUp_ExperienceTitle}" Style="{StaticResource H1}"/>
                     <TextBlock Text="{DynamicResource L_Field_Experience}" Style="{StaticResource FieldLabel}"/>
@@ -71,7 +67,6 @@
                     <WrapPanel x:Name="DaysPanel"/>
                 </StackPanel>
 
-                <!-- Step 5: preferences -->
                 <StackPanel x:Name="Step5" Visibility="Collapsed">
                     <TextBlock Text="{DynamicResource L_SignUp_PrefsTitle}" Style="{StaticResource H1}"/>
                     <TextBlock Text="{DynamicResource L_Field_WorkoutPlanPref}" Style="{StaticResource FieldLabel}"/>

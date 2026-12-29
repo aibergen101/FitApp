@@ -6,7 +6,6 @@ namespace FitApp.Services;
 
 public record NutritionTotals(double Kcal, double Protein, double Carbs, double Fat, double Fiber);
 
-/// <summary>Common database queries used by several pages.</summary>
 public static class Repo
 {
     public static NutritionTotals Totals(IEnumerable<MealEntry> entries)
@@ -24,7 +23,6 @@ public static class Repo
     public static List<MealEntry> Meals(AppDbContext db, DateTime date)
         => db.MealEntries.Include(m => m.Food).Where(m => m.UserId == Session.UserId && m.Date == date.Date).ToList();
 
-    /// <summary>Logs today's weigh-in (replacing an earlier one from today) and updates the profile weight.</summary>
     public static void LogWeight(double kg)
     {
         using var db = new AppDbContext();
@@ -43,7 +41,7 @@ public static class Repo
 
     public static List<Exercise> Exercises(AppDbContext db)
     {
-        var builtIn = DbSeeder.Defaults.Keys.ToList(); // leaves out exercises that only old workouts still use
+        var builtIn = DbSeeder.Defaults.Keys.ToList();
         return db.Exercises.Include(e => e.Texts).Where(e => e.IsCustom ? e.UserId == Session.UserId : builtIn.Contains(e.Key!)).ToList();
     }
 

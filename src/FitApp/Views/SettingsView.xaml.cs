@@ -6,7 +6,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Theme, units and language. Every change applies and saves instantly.</summary>
 public partial class SettingsView : UserControl
 {
     private static readonly Dictionary<AppLanguage, string> LanguageNames = new()
@@ -26,7 +25,7 @@ public partial class SettingsView : UserControl
         {
             UserSettings.Save(x => x.Theme = t);
             AppSettings.LastTheme = t;
-            Dispatcher.BeginInvoke(() => ThemeManager.Apply(t)); // the page is rebuilt after the theme changes
+            Dispatcher.BeginInvoke(() => ThemeManager.Apply(t));
         });
         Ui.FillChips(WeightUnitPanel, "wu", u.WeightUnit, w => UserSettings.Save(x => x.WeightUnit = w));
         Ui.FillChips(HeightUnitPanel, "hu", u.HeightUnit, h => UserSettings.Save(x => x.HeightUnit = h));

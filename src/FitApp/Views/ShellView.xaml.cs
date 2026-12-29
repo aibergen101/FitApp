@@ -6,12 +6,10 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>The main app layout after login: side navigation and the current page.</summary>
 public partial class ShellView : UserControl, IDisposable
 {
     public static ShellView? Current { get; private set; }
 
-    /// <summary>The running workout (kept alive while the user looks at other pages).</summary>
     public WorkoutSessionView? ActiveWorkout { get; private set; }
 
     private string _page = "Home";
@@ -34,7 +32,6 @@ public partial class ShellView : UserControl, IDisposable
         if (Current == this) Current = null;
     }
 
-    /// <summary>Updates the name and photo in the side bar.</summary>
     public void RefreshUser()
     {
         var u = Session.User!;
@@ -52,13 +49,12 @@ public partial class ShellView : UserControl, IDisposable
     {
         var img = new BitmapImage();
         img.BeginInit();
-        img.CacheOption = BitmapCacheOption.OnLoad; // don't lock the file
+        img.CacheOption = BitmapCacheOption.OnLoad;
         img.UriSource = new Uri(path);
         img.EndInit();
         return img;
     }
 
-    /// <summary>Re-creates the current page so code-generated text and chart colors follow the new language/theme.</summary>
     private void Reload() => Go(_page);
 
     public void Go(string page, object? parameter = null)
@@ -91,7 +87,6 @@ public partial class ShellView : UserControl, IDisposable
         Go((string)((RadioButton)sender).Tag);
     }
 
-    /// <summary>Starts a workout session and shows it.</summary>
     public void StartWorkout(WorkoutSessionView session)
     {
         if (ActiveWorkout != null && !Ui.Confirm(Loc.T("Workout_ReplaceRunning"))) return;
@@ -101,7 +96,6 @@ public partial class ShellView : UserControl, IDisposable
         Go("Workout");
     }
 
-    /// <summary>Called when a workout is finished or discarded.</summary>
     public void EndWorkout(string nextPage = "Home")
     {
         ActiveWorkout = null;

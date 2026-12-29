@@ -4,7 +4,6 @@ using System.Windows.Media;
 
 namespace FitApp.Controls;
 
-/// <summary>A muted video that plays in a loop (intro background and exercise technique clips).</summary>
 public partial class LoopingVideo : UserControl
 {
     public static readonly DependencyProperty SourcePathProperty = DependencyProperty.Register(

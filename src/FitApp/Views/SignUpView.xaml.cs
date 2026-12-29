@@ -6,7 +6,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Sign up: five short steps with questions about the user, their goal, experience and preferences.</summary>
 public partial class SignUpView : UserControl
 {
     private int _step = 1;

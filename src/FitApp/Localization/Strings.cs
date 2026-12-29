@@ -1,14 +1,9 @@
 namespace FitApp.Services;
 
-/// <summary>
-/// Every interface text in English, Arabic, Turkish and French (in that order).
-/// To add a text: add a line here, then use {DynamicResource L_Key} in XAML or Loc.T("Key") in code.
-/// </summary>
 public static class Strings
 {
     public static readonly Dictionary<string, string[]> All = new()
     {
-        // ---- Common ----
         ["Common_Ok"] = ["OK", "موافق", "Tamam", "OK"],
         ["Common_Yes"] = ["Yes", "نعم", "Evet", "Oui"],
         ["Common_No"] = ["No", "لا", "Hayır", "Non"],
@@ -23,12 +18,10 @@ public static class Strings
         ["Common_Browse"] = ["Browse…", "استعراض…", "Gözat…", "Parcourir…"],
         ["NoVideo"] = ["No video", "لا يوجد فيديو", "Video yok", "Pas de vidéo"],
 
-        // ---- Window buttons ----
         ["Window_Minimize"] = ["Minimize", "تصغير", "Simge durumuna küçült", "Réduire"],
         ["Window_ExitFullScreen"] = ["Exit full screen (F11)", "الخروج من وضع ملء الشاشة (F11)", "Tam ekrandan çık (F11)", "Quitter le plein écran (F11)"],
         ["Window_Close"] = ["Close", "إغلاق", "Kapat", "Fermer"],
 
-        // ---- Units ----
         ["Unit_Kg"] = ["kg", "كغ", "kg", "kg"],
         ["Unit_Lb"] = ["lb", "رطل", "lb", "lb"],
         ["Unit_Cm"] = ["cm", "سم", "cm", "cm"],
@@ -38,7 +31,6 @@ public static class Strings
         ["Fmt_Minutes"] = ["{0} min", "{0} دقيقة", "{0} dk", "{0} min"],
         ["Fmt_Sets"] = ["{0} sets", "{0} مجموعات", "{0} set", "{0} séries"],
 
-        // ---- Welcome / login ----
         ["Welcome_Tagline"] = ["Stronger than yesterday.", "أقوى من الأمس.", "Dünden daha güçlü.", "Plus fort qu'hier."],
         ["Welcome_Subtitle"] = ["Your training plan, nutrition and progress in one place, built around your goal.", "خطة تدريبك وتغذيتك وتقدمك في مكان واحد، مصممة حول هدفك.", "Antrenman planın, beslenmen ve gelişimin tek yerde, hedefine göre hazırlandı.", "Ton programme, ta nutrition et tes progrès au même endroit, construits autour de ton objectif."],
         ["Welcome_SignUp"] = ["Sign up", "إنشاء حساب", "Kayıt ol", "S'inscrire"],
@@ -49,7 +41,6 @@ public static class Strings
         ["Login_Error"] = ["Wrong username or password.", "اسم المستخدم أو كلمة المرور غير صحيحة.", "Kullanıcı adı veya şifre yanlış.", "Nom d'utilisateur ou mot de passe incorrect."],
         ["Login_NoAccount"] = ["No account yet? Sign up", "ليس لديك حساب؟ أنشئ حساباً", "Hesabın yok mu? Kayıt ol", "Pas encore de compte ? Inscris-toi"],
 
-        // ---- Fields ----
         ["Field_FullName"] = ["Full name", "الاسم الكامل", "Ad soyad", "Nom complet"],
         ["Field_Name"] = ["Name", "الاسم", "Ad", "Nom"],
         ["Field_Username"] = ["Username", "اسم المستخدم", "Kullanıcı adı", "Nom d'utilisateur"],
@@ -79,7 +70,6 @@ public static class Strings
         ["Field_Video"] = ["Technique video (optional)", "فيديو الأداء (اختياري)", "Teknik videosu (isteğe bağlı)", "Vidéo de technique (facultatif)"],
         ["Field_Grams"] = ["Amount (g)", "الكمية (غ)", "Miktar (g)", "Quantité (g)"],
 
-        // ---- Errors ----
         ["Err_NameRequired"] = ["Please enter a name.", "يرجى إدخال الاسم.", "Lütfen bir ad gir.", "Merci de saisir un nom."],
         ["Err_UsernameShort"] = ["The username needs at least 3 characters.", "يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل.", "Kullanıcı adı en az 3 karakter olmalı.", "Le nom d'utilisateur doit contenir au moins 3 caractères."],
         ["Err_UsernameTaken"] = ["This username is already taken.", "اسم المستخدم هذا مستخدم بالفعل.", "Bu kullanıcı adı zaten alınmış.", "Ce nom d'utilisateur est déjà pris."],
@@ -91,7 +81,6 @@ public static class Strings
         ["Err_Weight"] = ["Please enter a valid weight.", "يرجى إدخال وزن صحيح.", "Lütfen geçerli bir kilo gir.", "Merci de saisir un poids valide."],
         ["Err_FoodFields"] = ["Enter a name, calories, protein, carbs and fat.", "أدخل الاسم والسعرات والبروتين والكربوهيدرات والدهون.", "Ad, kalori, protein, karbonhidrat ve yağ gir.", "Saisis un nom, les calories, protéines, glucides et lipides."],
 
-        // ---- Sign up ----
         ["SignUp_Step"] = ["Step {0} of {1}", "الخطوة {0} من {1}", "Adım {0} / {1}", "Étape {0} sur {1}"],
         ["SignUp_Motivation1"] = ["Every result starts with a first step. Take yours.", "كل نتيجة تبدأ بخطوة أولى. ابدأ خطوتك الآن.", "Her sonuç bir ilk adımla başlar. Şimdi sıra sende.", "Chaque résultat commence par un premier pas. Fais le tien."],
         ["SignUp_Motivation2"] = ["No two athletes are the same. Your calories and macros start from your body.", "لا يوجد رياضيان متشابهان. سعراتك ومغذياتك تبدأ من جسمك.", "Hiçbir sporcu bir diğerinin aynısı değildir. Kalorilerin ve makroların senin vücuduna göre hesaplanır.", "Aucun athlète ne ressemble à un autre. Tes calories et tes macros partent de ton corps."],
@@ -115,7 +104,6 @@ public static class Strings
         ["Pref_ReadyMeal"] = ["Suggest a meal plan", "اقترح خطة وجبات", "Beslenme planı öner", "Propose-moi un plan de repas"],
         ["Pref_OwnMeal"] = ["I'll log my own meals", "سأسجل وجباتي بنفسي", "Öğünlerimi kendim gireceğim", "Je noterai mes repas moi-même"],
 
-        // ---- Navigation ----
         ["Nav_Home"] = ["Home", "الرئيسية", "Ana sayfa", "Accueil"],
         ["Nav_Exercises"] = ["Exercises", "التمارين", "Egzersizler", "Exercices"],
         ["Nav_Calendar"] = ["Calendar", "التقويم", "Takvim", "Calendrier"],
@@ -128,7 +116,6 @@ public static class Strings
         ["Logout_Confirm"] = ["Are you sure you want to log out? Your progress is saved on this computer.", "هل تريد بالتأكيد تسجيل الخروج؟ تقدمك محفوظ على هذا الجهاز.", "Çıkış yapmak istediğine emin misin? İlerlemen bu bilgisayarda kayıtlı.", "Veux-tu vraiment te déconnecter ? Tes progrès sont enregistrés sur cet ordinateur."],
         ["Nav_WorkoutInProgress"] = ["Workout in progress", "تمرين جارٍ", "Devam eden antrenman", "Séance en cours"],
 
-        // ---- Home ----
         ["Home_GoodMorning"] = ["Good morning, {0}!", "صباح الخير يا {0}!", "Günaydın, {0}!", "Bonjour, {0} !"],
         ["Home_GoodAfternoon"] = ["Good afternoon, {0}!", "مساء الخير يا {0}!", "İyi günler, {0}!", "Bon après-midi, {0} !"],
         ["Home_GoodEvening"] = ["Good evening, {0}!", "مساء الخير يا {0}!", "İyi akşamlar, {0}!", "Bonsoir, {0} !"],
@@ -148,7 +135,6 @@ public static class Strings
         ["Home_Recent"] = ["Recent workouts", "التمارين الأخيرة", "Son antrenmanlar", "Séances récentes"],
         ["Home_NoRecent"] = ["No workouts yet. Start one above!", "لا توجد تمارين بعد. ابدأ واحداً من الأعلى!", "Henüz antrenman yok. Yukarıdan bir tane başlat!", "Aucune séance pour l'instant. Lance-en une ci-dessus !"],
 
-        // ---- Workout session ----
         ["Workout_Name"] = ["Workout name", "اسم التمرين", "Antrenman adı", "Nom de la séance"],
         ["Workout_Timer"] = ["Time", "الوقت", "Süre", "Temps"],
         ["Workout_Pause"] = ["Pause", "إيقاف مؤقت", "Duraklat", "Pause"],
@@ -173,7 +159,6 @@ public static class Strings
         ["Workout_ReplaceRunning"] = ["A workout is already running. Discard it and start a new one?", "هناك تمرين جارٍ بالفعل. هل تريد تجاهله وبدء تمرين جديد؟", "Zaten devam eden bir antrenman var. Ondan vazgeçip yenisini başlatmak ister misin?", "Une séance est déjà en cours. L'abandonner et en commencer une nouvelle ?"],
         ["Workout_DiscardOnLogout"] = ["A workout is running and will be lost. Log out anyway?", "هناك تمرين جارٍ وسيضيع. هل تريد تسجيل الخروج على أي حال؟", "Devam eden antrenman kaybolacak. Yine de çıkış yapılsın mı?", "La séance en cours sera perdue. Se déconnecter quand même ?"],
 
-        // ---- Exercises ----
         ["Exercises_AddCustom"] = ["+ Add custom exercise", "+ إضافة تمرين مخصص", "+ Özel egzersiz ekle", "+ Ajouter un exercice perso"],
         ["Exercises_Custom"] = ["custom", "مخصص", "özel", "perso"],
         ["Exercises_Steps"] = ["Step by step", "خطوة بخطوة", "Adım adım", "Étape par étape"],
@@ -181,7 +166,6 @@ public static class Strings
         ["Exercises_Mistakes"] = ["Common mistakes", "أخطاء شائعة", "Sık yapılan hatalar", "Erreurs fréquentes"],
         ["Exercises_DeleteConfirm"] = ["Delete this custom exercise? It will also be removed from saved workouts.", "حذف هذا التمرين المخصص؟ سيُزال أيضاً من التمارين المحفوظة.", "Bu özel egzersiz silinsin mi? Kayıtlı antrenmanlardan da kaldırılacak.", "Supprimer cet exercice perso ? Il sera aussi retiré des séances enregistrées."],
 
-        // ---- Nutrition ----
         ["Nutrition_AddFood"] = ["+ Add food", "+ إضافة طعام", "+ Yiyecek ekle", "+ Ajouter un aliment"],
         ["Nutrition_CustomFood"] = ["+ Custom food", "+ طعام مخصص", "+ Özel yiyecek", "+ Aliment perso"],
         ["Nutrition_MealSummary"] = ["{0} kcal · P {1} g · C {2} g · F {3} g", "{0} سعرة · ب {1} غ · ك {2} غ · د {3} غ", "{0} kcal · P {1} g · K {2} g · Y {3} g", "{0} kcal · P {1} g · G {2} g · L {3} g"],
@@ -200,7 +184,6 @@ public static class Strings
         ["Macro_Fat"] = ["Fat", "الدهون", "Yağ", "Lipides"],
         ["Macro_Fiber"] = ["Fiber", "الألياف", "Lif", "Fibres"],
 
-        // ---- Calculator ----
         ["Calc_Title"] = ["Calorie & macro calculator", "حاسبة السعرات والمغذيات", "Kalori ve makro hesaplayıcı", "Calculateur de calories et macros"],
         ["Calc_Subtitle"] = ["Find your daily calories, protein, carbs and fats.", "اعرف سعراتك اليومية والبروتين والكربوهيدرات والدهون.", "Günlük kalori, protein, karbonhidrat ve yağ ihtiyacını bul.", "Trouve tes calories, protéines, glucides et lipides quotidiens."],
         ["Calc_UseProfile"] = ["Fill from my profile", "املأ من ملفي الشخصي", "Profilimden doldur", "Remplir depuis mon profil"],
@@ -213,7 +196,6 @@ public static class Strings
                            "Mifflin–St Jeor denklemi × aktivite katsayısı, hedefine göre ayarlanır. Protein 1,6–2,2 g/kg, yağ kalorinin ≥%25'i, kalan karbonhidrat.",
                            "Équation de Mifflin–St Jeor × facteur d'activité, ajustée à ton objectif. Protéines 1,6–2,2 g/kg, lipides ≥25 % des calories, le reste en glucides."],
 
-        // ---- Calendar ----
         ["Cal_Planned"] = ["Planned", "المخطط", "Planlanan", "Prévu"],
         ["Cal_NothingPlanned"] = ["Nothing planned.", "لا شيء مخطط.", "Plan yok.", "Rien de prévu."],
         ["Cal_PlanWorkout"] = ["Plan a workout", "خطط لتمرين", "Antrenman planla", "Planifier une séance"],
@@ -227,7 +209,6 @@ public static class Strings
         ["Cal_Duration"] = ["Duration", "المدة", "Süre", "Durée"],
         ["Cal_Volume"] = ["Volume", "الحجم", "Hacim", "Volume"],
 
-        // ---- Progress ----
         ["Progress_Last7"] = ["Last 7 days", "آخر 7 أيام", "Son 7 gün", "7 derniers jours"],
         ["Progress_Last30"] = ["Last 30 days", "آخر 30 يوماً", "Son 30 gün", "30 derniers jours"],
         ["Progress_Weight"] = ["Weight", "الوزن", "Kilo", "Poids"],
@@ -245,7 +226,6 @@ public static class Strings
         ["Progress_Calories"] = ["Calories per day", "السعرات اليومية", "Günlük kalori", "Calories par jour"],
         ["Progress_NoData"] = ["No data for this period yet.", "لا توجد بيانات لهذه الفترة بعد.", "Bu dönem için henüz veri yok.", "Pas encore de données pour cette période."],
 
-        // ---- Profile ----
         ["Profile_ChangePhoto"] = ["Change photo", "تغيير الصورة", "Fotoğrafı değiştir", "Changer la photo"],
         ["Profile_RemovePhoto"] = ["Remove photo", "إزالة الصورة", "Fotoğrafı kaldır", "Retirer la photo"],
         ["Profile_ShowMore"] = ["More details", "المزيد من التفاصيل", "Daha fazla ayrıntı", "Plus de détails"],
@@ -264,7 +244,6 @@ public static class Strings
         ["Bmi_Obese"] = ["Obesity", "سمنة", "Obez", "Obésité"],
         ["Bmi_Unknown"] = ["—", "—", "—", "—"],
 
-        // ---- Settings ----
         ["Settings_Instant"] = ["Changes apply and save instantly.", "تُطبَّق التغييرات وتُحفظ فوراً.", "Değişiklikler anında uygulanır ve kaydedilir.", "Les modifications s'appliquent et s'enregistrent immédiatement."],
         ["Settings_Theme"] = ["Theme", "المظهر", "Tema", "Thème"],
         ["Settings_ThemeHint"] = ["Performance is the base theme: calm, dark and minimal, made for training.", "مظهر الأداء هو المظهر الأساسي: داكن وهادئ وبسيط، مصمم للتدريب.", "Performans temel temadır: koyu, sakin ve sade, antrenman için tasarlandı.", "Performance est le thème de base : sombre, calme et minimaliste, pensé pour l'entraînement."],
@@ -274,7 +253,6 @@ public static class Strings
         ["Settings_About"] = ["About", "حول التطبيق", "Hakkında", "À propos"],
         ["Settings_AboutText"] = ["FitApp works offline. Your data is stored in:\n{0}", "يعمل FitApp دون إنترنت. بياناتك مخزنة في:\n{0}", "FitApp çevrimdışı çalışır. Verilerin burada saklanır:\n{0}", "FitApp fonctionne hors ligne. Tes données sont stockées ici :\n{0}"],
 
-        // ---- Ready plan workout names ----
         ["Plan_FullBodyA"] = ["Full Body A", "الجسم كامل أ", "Tüm Vücut A", "Full body A"],
         ["Plan_FullBodyB"] = ["Full Body B", "الجسم كامل ب", "Tüm Vücut B", "Full body B"],
         ["Plan_UpperA"] = ["Upper Body A", "الجزء العلوي أ", "Üst Vücut A", "Haut du corps A"],
@@ -285,7 +263,6 @@ public static class Strings
         ["Plan_Pull"] = ["Pull Day", "يوم السحب", "Çekiş Günü", "Jour tirage"],
         ["Plan_Legs"] = ["Leg Day", "يوم الأرجل", "Bacak Günü", "Jour jambes"],
 
-        // ---- Enums ----
         ["Sex_Male"] = ["Male", "ذكر", "Erkek", "Homme"],
         ["Sex_Female"] = ["Female", "أنثى", "Kadın", "Femme"],
         ["Goal_BuildMuscle"] = ["Build muscle", "بناء العضلات", "Kas yapmak", "Prendre du muscle"],
@@ -320,7 +297,6 @@ public static class Strings
         ["AppTheme_Performance"] = ["Performance", "الأداء", "Performans", "Performance"],
         ["AppTheme_NewYear"] = ["New Year", "رأس السنة", "Yılbaşı", "Nouvel An"],
 
-        // ---- Dates ----
         ["Month_1"] = ["January", "يناير", "Ocak", "janvier"],
         ["Month_2"] = ["February", "فبراير", "Şubat", "février"],
         ["Month_3"] = ["March", "مارس", "Mart", "mars"],
