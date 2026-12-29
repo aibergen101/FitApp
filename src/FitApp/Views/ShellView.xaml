@@ -8,7 +8,6 @@
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
 
-        <!-- Side navigation -->
         <Border Background="{DynamicResource NavBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,24,20,20">
@@ -46,7 +45,6 @@
             </DockPanel>
         </Border>
 
-        <!-- Drawn only in the New Year theme: behind the page, and in the empty space above "Log out" -->
         <c:NewYearDecor Kind="Snow" Grid.Column="1"/>
         <c:NewYearDecor Kind="Garland" Grid.Column="1"/>
         <c:NewYearDecor Kind="Tree" Margin="0,0,0,66"/>

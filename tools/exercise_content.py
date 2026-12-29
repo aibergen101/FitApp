@@ -1,9 +1,4 @@
-# Source of the built-in exercise library (names + technique in 4 languages).
-# Run tools/build_seed.py to regenerate src/FitApp/Data/Seed/exercises.json.
-# Each language entry: (name, [steps], [tips], [mistakes])
-
 EXERCISES = [
- # ---------------- CHEST ----------------
  dict(key="bench_press", group="Chest", equipment="Barbell", sets=4, reps=8,
   en=("Barbell Bench Press",
       ["Lie on the bench with eyes under the bar and feet flat on the floor.",
@@ -108,7 +103,6 @@ EXERCISES = [
        "Contracte les pectoraux pour rapprocher les haltères."],
       ["Garde la même légère flexion des coudes tout le temps.", "Utilise une charge plus légère que pour le développé."],
       ["Transformer le mouvement en développé en pliant les coudes.", "Descendre trop bas et forcer sur les épaules."])),
- # ---------------- BACK ----------------
  dict(key="deadlift", group="Back", equipment="Barbell", sets=3, reps=5,
   en=("Deadlift",
       ["Stand with mid-foot under the bar, feet hip-width apart.",
@@ -238,7 +232,6 @@ EXERCISES = [
        "Laisse remonter la barre lentement jusqu'à tendre les bras."],
       ["Pense à tirer avec les coudes, pas avec les mains.", "Garde la poitrine sortie."],
       ["Tirer la barre derrière la nuque.", "Se pencher très en arrière et utiliser l'élan."])),
- # ---------------- LEGS ----------------
  dict(key="squat", group="Legs", equipment="Barbell", sets=4, reps=8,
   en=("Barbell Back Squat",
       ["Place the bar on your upper back and stand with feet shoulder-width apart.",
@@ -343,7 +336,6 @@ EXERCISES = [
        "Redescends lentement avec contrôle, puis change de jambe."],
       ["C'est la jambe posée sur la box qui travaille.", "Garde la poitrine haute et regarde devant toi."],
       ["Sauter avec le pied arrière.", "Se laisser tomber à la descente."])),
- # ---------------- SHOULDERS ----------------
  dict(key="overhead_press", group="Shoulders", equipment="Barbell", sets=4, reps=6,
   en=("Overhead Press",
       ["Stand with the bar on your front shoulders, hands just outside shoulder width.",
@@ -419,7 +411,6 @@ EXERCISES = [
        "Redescends-les lentement à hauteur d'épaules."],
       ["Garde le dos et la tête contre le banc.", "Garde les poignets droits au-dessus des coudes."],
       ["Cambrer le bas du dos.", "Laisser redescendre les haltères trop vite."])),
- # ---------------- ARMS ----------------
  dict(key="biceps_curl", group="Arms", equipment="Dumbbells", sets=3, reps=12,
   en=("Dumbbell Biceps Curl",
       ["Stand with dumbbells at your sides, palms facing forward.",
@@ -520,7 +511,6 @@ EXERCISES = [
        "Pousse pour remonter jusqu'à tendre les bras."],
       ["Garde les coudes dirigés vers l'arrière.", "Utilise un élastique ou une machine assistée si c'est trop difficile."],
       ["Descendre trop bas et forcer sur les épaules.", "Balancer les jambes pour prendre de l'élan."])),
- # ---------------- CORE ----------------
  dict(key="plank", group="Core", equipment="Bodyweight", sets=3, reps=30,
   en=("Plank",
       ["Rest on your forearms with elbows under the shoulders.",

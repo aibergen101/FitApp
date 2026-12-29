@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FitApp.Services;
 
-/// <summary>Builds the ready-made training plan from the onboarding answers.</summary>
 public static class PlanGenerator
 {
     private static readonly Dictionary<string, string[]> Workouts = new()
@@ -20,7 +19,6 @@ public static class PlanGenerator
         ["Plan_Legs"] = ["squat", "romanian_deadlift", "reverse_lunge", "step_up", "plank", "hanging_leg_raise"],
     };
 
-    /// <summary>Which workouts rotate, depending on training days per week.</summary>
     private static string[] Split(int days) => days switch
     {
         <= 3 => ["Plan_FullBodyA", "Plan_FullBodyB"],
@@ -28,7 +26,6 @@ public static class PlanGenerator
         _ => ["Plan_Push", "Plan_Pull", "Plan_Legs"],
     };
 
-    /// <summary>Training weekdays (Monday = 0).</summary>
     private static int[] Weekdays(int days) => days switch
     {
         <= 2 => [0, 3],
@@ -38,13 +35,11 @@ public static class PlanGenerator
         _ => [0, 1, 2, 3, 4, 5],
     };
 
-    /// <summary>Creates the plan's workouts and plans them on the calendar for the next 4 weeks.</summary>
     public static void CreateReadyPlan(int userId, Goal goal, Experience experience, int daysPerWeek, int weeks = 4)
     {
         using var db = new AppDbContext();
         var exercises = db.Exercises.Where(e => e.Key != null).ToDictionary(e => e.Key!, e => e.Id);
 
-        // Remove an old ready plan (future plans only) before creating a new one.
         var oldTemplates = db.WorkoutTemplates.Where(t => t.UserId == userId && t.IsFromReadyPlan).ToList();
         if (oldTemplates.Count > 0)
         {

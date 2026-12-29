@@ -1,5 +1,3 @@
-"""Builds the JSON seed files the app loads into its SQLite database on first run.
-Usage: python tools/build_seed.py"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from exercise_content import EXERCISES

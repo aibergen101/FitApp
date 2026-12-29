@@ -5,7 +5,6 @@ namespace FitApp.Services;
 
 public record MealPlanItem(MealType Meal, Food Food, double Grams);
 
-/// <summary>Builds a simple ready meal plan from the food database, scaled to the user's calorie target.</summary>
 public static class MealPlanGenerator
 {
     private static readonly (MealType meal, string food, double grams)[] BaseDay =

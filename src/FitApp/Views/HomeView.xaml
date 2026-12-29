@@ -6,7 +6,6 @@
             <TextBlock x:Name="Greeting" Style="{StaticResource H1}" Margin="8,8,8,0"/>
             <TextBlock x:Name="DateText" Style="{StaticResource Sub}" Margin="8,2,8,8"/>
 
-            <!-- Three ways to train -->
             <UniformGrid Columns="3">
                 <Border Style="{StaticResource Card}">
                     <DockPanel>
@@ -41,7 +40,6 @@
                 </Border>
             </UniformGrid>
 
-            <!-- Calories today -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <DockPanel>
@@ -54,7 +52,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Recent workouts -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Text="{DynamicResource L_Home_Recent}" Style="{StaticResource H2}"/>

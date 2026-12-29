@@ -3,7 +3,6 @@ using FitApp.Models;
 
 namespace FitApp.Services;
 
-/// <summary>App-wide settings stored in the database (used on the welcome screen before login).</summary>
 public static class AppSettings
 {
     public static string? Get(string key)

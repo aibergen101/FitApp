@@ -20,18 +20,11 @@ using FitApp.Views;
 using Button = System.Windows.Controls.Button;
 using ListBox = System.Windows.Controls.ListBox;
 
-/// <summary>
-/// Runs inside the real FitApp.exe on Windows (as a .NET startup hook), walks through every page in every
-/// theme and saves screenshots. Any unhandled exception or failed check ends the run with exit code 1.
-/// Uses the normal database path, so run it on a build machine, not on a PC with your own FitApp data.
-/// Usage: set DOTNET_STARTUP_HOOKS to FitApp.UiSmoke.dll and FITAPP_SMOKE_OUT to a folder, then start FitApp.exe.
-/// </summary>
 internal static class StartupHook
 {
     private static readonly List<string> Failures = new();
     private static string _out = "";
 
-    /// <summary>Called by .NET before the app's own Main.</summary>
     public static void Initialize()
     {
         _out = Environment.GetEnvironmentVariable("FITAPP_SMOKE_OUT") ?? Path.GetFullPath("screenshots");
@@ -39,7 +32,6 @@ internal static class StartupHook
         new Thread(Attach) { IsBackground = true }.Start();
     }
 
-    // Separate method, so WPF is loaded only after the app itself has started.
     private static void Attach()
     {
         while (Application.Current == null) Thread.Sleep(50);
@@ -74,7 +66,6 @@ internal static class StartupHook
         CheckVideoPlays(Navigator.Host!.Content, "welcome");
         Shot("01-welcome");
 
-        // Sign up through the real form
         Navigator.Go(new SignUpView());
         var signUp = (SignUpView)Navigator.Host!.Content;
         await Task.Delay(300);
@@ -114,7 +105,6 @@ internal static class StartupHook
         SeedHistory();
         var shell = (ShellView)Navigator.Host.Content;
 
-        // Add food: pick a food in the dialog, then press Add
         shell.Go("Nutrition");
         await Task.Delay(300);
         var nutrition = Descendants<NutritionView>(shell).First();
@@ -163,7 +153,6 @@ internal static class StartupHook
         }
         Loc.Apply(AppLanguage.English);
 
-        // Every built-in exercise has a video file
         shell.Go("Exercises");
         using (var db = new AppDbContext())
             foreach (var ex in db.Exercises.Where(e => !e.IsCustom).ToList())
@@ -171,7 +160,6 @@ internal static class StartupHook
 
         CheckOldExercises();
 
-        // Log out: "No" stays, "Yes" leaves
         await AnswerLogout(shell, "Common_No");
         Check(Session.User != null && Navigator.Host.Content is ShellView, "\"No\" logged out anyway");
         await AnswerLogout(shell, "Common_Yes");
@@ -189,7 +177,6 @@ internal static class StartupHook
         Shot("31-welcome-NewYear");
     }
 
-    /// <summary>Starts full screen over the taskbar with its own buttons; leaves and re-enters full screen without losing the title bar.</summary>
     private static async Task CheckWindow(Window main)
     {
         CheckFullScreen(main, "at the start");
@@ -203,14 +190,14 @@ internal static class StartupHook
               && main.Top + main.ActualHeight <= area.Bottom + 1, "The normal window does not fit on the screen");
         Shot("00-window");
 
-        main.WindowState = WindowState.Maximized; // what the maximize button of the title bar does
+        main.WindowState = WindowState.Maximized;
         await Task.Delay(800);
         CheckFullScreen(main, "after maximizing");
 
         Invoke(main, "Minimize_Click");
         await Task.Delay(500);
         Check(main.WindowState == WindowState.Minimized, "The minimize button did not minimize");
-        main.WindowState = WindowState.Maximized; // what a click on the taskbar icon does
+        main.WindowState = WindowState.Maximized;
         await Task.Delay(800);
         CheckFullScreen(main, "after minimizing");
 
@@ -223,7 +210,6 @@ internal static class StartupHook
         CheckFullScreen(main, "after F11");
     }
 
-    /// <summary>The app is the topmost window in every corner of the screen, also where the taskbar is, and the close button is on screen.</summary>
     private static void CheckFullScreen(Window main, string when)
     {
         main.Activate();
@@ -245,7 +231,6 @@ internal static class StartupHook
     [DllImport("user32.dll")]
     private static extern IntPtr WindowFromPoint(ScreenPoint point);
 
-    /// <summary>A database from an earlier version: saved workouts get the new exercise, finished workouts keep the old one.</summary>
     private static void CheckOldExercises()
     {
         int templateId, sessionId;
@@ -280,10 +265,6 @@ internal static class StartupHook
         }
     }
 
-    /// <summary>
-    /// "More details" opens a small window and leaves the page as it is: Cancel changes nothing, Save stores the answers
-    /// and updates the daily targets. The password form opens and closes in place. Saving the page keeps the other answers.
-    /// </summary>
     private static async Task CheckProfile(ShellView shell)
     {
         shell.Go("Profile");
@@ -334,7 +315,7 @@ internal static class StartupHook
         {
             ThemeManager.Apply(theme);
             await Task.Delay(300);
-            profile = Descendants<ProfileView>(shell).First(); // a theme change builds the page again
+            profile = Descendants<ProfileView>(shell).First();
             await WithDialog<ProfileDetailsWindow>(() => Click(profile, "MoreButton"), dlg =>
             {
                 Shot($"15-profile-details-{theme}");
@@ -346,7 +327,6 @@ internal static class StartupHook
         ThemeManager.Apply(AppTheme.Performance);
     }
 
-    /// <summary>Nothing covers the middle of the dialog, so the user can see and click it.</summary>
     private static void CheckOnTop(Window dlg)
     {
         var p = dlg.PointToScreen(new System.Windows.Point(dlg.ActualWidth / 2, dlg.ActualHeight / 2));
@@ -364,14 +344,13 @@ internal static class StartupHook
         return $"{u.Sex} {u.BirthDate:d} {u.Experience} {u.ActivityLevel} {u.TrainingDaysPerWeek} {u.WantsReadyWorkoutPlan} {u.WantsReadyMealPlan}";
     }
 
-    /// <summary>Closes the next Windows message box of the app. False if none opens within 10 seconds.</summary>
     private static bool CloseMessageBox()
     {
         for (int i = 0; i < 50; i++)
         {
             Thread.Sleep(200);
             var box = FindWindow("#32770", "FitApp");
-            if (box != IntPtr.Zero) return PostMessage(box, 0x0010 /* WM_CLOSE */, IntPtr.Zero, IntPtr.Zero);
+            if (box != IntPtr.Zero) return PostMessage(box, 0x0010, IntPtr.Zero, IntPtr.Zero);
         }
         return false;
     }
@@ -392,7 +371,6 @@ internal static class StartupHook
         Check(input.SelectedDate == new DateTime(2003, 1, 31), "31 January cannot be chosen");
     }
 
-    /// <summary>The corner of each chart must have the card color of the theme, not white.</summary>
     private static void CheckChartBackground(ShellView shell, AppTheme theme)
     {
         foreach (var name in new[] { "WeightChart", "MuscleChart" })
@@ -408,14 +386,12 @@ internal static class StartupHook
         }
     }
 
-    /// <summary>Snow, garland and tree show in the New Year theme and nowhere else.</summary>
     private static void CheckDecor(DependencyObject root, AppTheme theme)
     {
         foreach (var decor in Descendants<NewYearDecor>(root))
             Check(decor.Children.Count > 0 == (theme == AppTheme.NewYear), $"{decor.Kind} has {decor.Children.Count} parts in {theme}");
     }
 
-    /// <summary>The window icon is lime in Performance, red in New Year and blue in the other themes.</summary>
     private static void CheckIcon(Window window, AppTheme theme)
     {
         var icon = new FormatConvertedBitmap((BitmapSource)window.Icon, PixelFormats.Bgra32, null, 0);
@@ -426,7 +402,6 @@ internal static class StartupHook
         Check(color == want, $"The window icon in {theme} is {color}, expected {want}");
     }
 
-    /// <summary>The video opened, so Windows can decode it (yuv444p files, for example, only show "No video").</summary>
     private static void CheckVideoPlays(object root, string what)
         => Check(Descendants<MediaElement>((DependencyObject)root).First().NaturalVideoWidth > 0, $"The {what} video did not open");
 
@@ -438,7 +413,6 @@ internal static class StartupHook
             Descendants<Button>(dlg).First(b => (string)b.Content == Loc.T(answerKey)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         });
 
-    /// <summary>Runs an action that opens a modal dialog and drives the dialog while it is open.</summary>
     private static async Task WithDialog<T>(Action open, Func<T, Task> drive) where T : Window
     {
         var done = new TaskCompletionSource();

@@ -21,7 +21,6 @@
                     <ColumnDefinition Width="2*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Meals -->
                 <ItemsControl x:Name="MealsList">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -56,13 +55,11 @@
                 </ItemsControl>
 
                 <StackPanel Grid.Column="1">
-                    <!-- Daily totals -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel x:Name="TotalsPanel">
                             <TextBlock Text="{DynamicResource L_Nutrition_DailyTotals}" Style="{StaticResource H2}"/>
                         </StackPanel>
                     </Border>
-                    <!-- Ready meal plan -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="{DynamicResource L_Nutrition_MealPlan}" Style="{StaticResource H2}"/>

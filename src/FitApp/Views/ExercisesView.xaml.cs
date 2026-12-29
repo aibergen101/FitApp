@@ -7,7 +7,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Exercise library grouped by muscle, with technique steps, tips, mistakes and a looping video.</summary>
 public partial class ExercisesView : UserControl
 {
     private record Item(Exercise Exercise, string Name, string Group);

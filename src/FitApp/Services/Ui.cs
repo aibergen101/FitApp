@@ -4,10 +4,8 @@ using System.Windows.Media;
 
 namespace FitApp.Services;
 
-/// <summary>Small helpers shared by the pages.</summary>
 public static class Ui
 {
-    /// <summary>Reads the value of the checked chip (RadioButton whose Tag is the enum name) inside a panel.</summary>
     public static T? Checked<T>(Panel panel) where T : struct, Enum
     {
         foreach (var rb in panel.Children.OfType<RadioButton>())
@@ -24,7 +22,6 @@ public static class Ui
             rb.IsChecked = rb.Tag?.ToString() == value.ToString();
     }
 
-    /// <summary>Fills a panel with chips for every value of an enum, labelled from the translations.</summary>
     public static void FillChips<T>(Panel panel, string group, T selected, Action<T>? changed = null) where T : struct, Enum
     {
         panel.Children.Clear();
@@ -43,7 +40,6 @@ public static class Ui
         }
     }
 
-    /// <summary>Asks a yes/no question in a themed dialog. "No" is the default, so Enter or Esc never confirms by accident.</summary>
     public static bool Confirm(string message, string title = "FitApp")
     {
         var no = new Button { Content = Loc.T("Common_No"), IsDefault = true, IsCancel = true, MinWidth = 100 };
@@ -66,7 +62,6 @@ public static class Ui
     public static void Info(string message)
         => MessageBox.Show(Application.Current.MainWindow, message, "FitApp", MessageBoxButton.OK, MessageBoxImage.Information);
 
-    /// <summary>Asks for a line of text in a small themed dialog. Returns null when cancelled.</summary>
     public static string? Prompt(string title, string initial = "")
     {
         var box = new TextBox { Text = initial, Margin = new Thickness(0, 10, 0, 16), MinWidth = 320 };
@@ -87,7 +82,6 @@ public static class Ui
         return win.ShowDialog() == true ? box.Text.Trim() : null;
     }
 
-    /// <summary>Creates a themed modal window around some content.</summary>
     public static Window Dialog(UIElement content, string title, double width = double.NaN, double height = double.NaN)
     {
         var win = new Window

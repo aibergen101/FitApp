@@ -5,7 +5,6 @@
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}" FontFamily="Segoe UI" FontSize="14">
     <DockPanel>
-        <!-- Replaces the Windows title bar, which is hidden in full screen -->
         <Border x:Name="FullScreenBar" DockPanel.Dock="Top" Background="{DynamicResource NavBrush}" Visibility="Collapsed">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click"

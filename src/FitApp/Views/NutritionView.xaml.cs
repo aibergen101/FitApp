@@ -6,7 +6,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Meals split into breakfast, lunch, dinner and snacks, with macros, fiber and a ready meal plan.</summary>
 public partial class NutritionView : UserControl
 {
     private record EntryRow(int Id, string Name, string Grams, string Macros);
@@ -41,7 +40,6 @@ public partial class NutritionView : UserControl
                     $"{Units.Num(e.Food!.Kcal * e.Grams / 100)} {Loc.T("Unit_Kcal")}")).ToList());
         }).ToList();
 
-        // Totals vs targets
         var total = Repo.Totals(entries);
         while (TotalsPanel.Children.Count > 1) TotalsPanel.Children.RemoveAt(1);
         AddBar(TotalsPanel, Loc.T("Macro_Calories"), total.Kcal, targets.Kcal, Loc.T("Unit_Kcal"), "Accent");

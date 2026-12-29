@@ -2,7 +2,6 @@ using FitApp.Models;
 
 namespace FitApp.Services;
 
-/// <summary>Picks the right language for database content (exercise and food names).</summary>
 public static class Display
 {
     public static ExerciseText Text(Exercise e)
@@ -19,7 +18,6 @@ public static class Display
         _ => f.NameEn,
     };
 
-    /// <summary>Full path of the exercise's looping technique video, or null if there is none.</summary>
     public static string? VideoPath(Exercise e)
     {
         if (!string.IsNullOrWhiteSpace(e.CustomVideoPath) && File.Exists(e.CustomVideoPath)) return e.CustomVideoPath;

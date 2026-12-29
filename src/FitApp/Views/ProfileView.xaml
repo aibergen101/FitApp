@@ -12,7 +12,6 @@
 
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
-                        <!-- Photo and name -->
                         <StackPanel Orientation="Horizontal">
                             <Grid Width="96" Height="96" FlowDirection="LeftToRight">
                                 <Ellipse Fill="{DynamicResource Surface2Brush}" Stroke="{DynamicResource BorderBrush}"/>
@@ -50,7 +49,6 @@
                         </Grid>
                         <TextBlock Text="{DynamicResource L_Field_Goal}" Style="{StaticResource FieldLabel}"/>
                         <WrapPanel x:Name="GoalPanel"/>
-                        <!-- Rarely changed answers open in a small window -->
                         <Button x:Name="MoreButton" Content="{DynamicResource L_Profile_ShowMore}" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="More_Click"/>
                         <CheckBox x:Name="RebuildPlanCheck" Content="{DynamicResource L_Profile_RebuildPlan}" Margin="0,12,0,0"/>
                         <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" Margin="0,10,0,0" Visibility="Collapsed"/>
@@ -59,7 +57,6 @@
                 </Border>
 
                 <StackPanel Grid.Column="1">
-                    <!-- BMI and daily targets, recalculated live while typing -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Text="{DynamicResource L_Profile_Bmi}" Style="{StaticResource H2}"/>
@@ -69,7 +66,6 @@
                             <TextBlock x:Name="TargetsText" LineHeight="24"/>
                         </StackPanel>
                     </Border>
-                    <!-- Change password -->
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Button x:Name="PasswordToggle" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left" Click="PasswordToggle_Click"/>

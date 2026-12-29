@@ -8,7 +8,6 @@ using Microsoft.Win32;
 
 namespace FitApp.Views;
 
-/// <summary>Edit photo, name, body numbers and goal; the other onboarding answers open in <see cref="ProfileDetailsWindow"/>. BMI and targets update live; password change checks the old one.</summary>
 public partial class ProfileView : UserControl
 {
     private bool _ready;
@@ -42,7 +41,6 @@ public partial class ProfileView : UserControl
 
     private void PasswordToggle_Click(object sender, RoutedEventArgs e) => TogglePassword(!PasswordPanel.IsVisible);
 
-    /// <summary>Shows or hides the password form and turns the arrow on its button.</summary>
     private void TogglePassword(bool open)
     {
         PasswordPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
@@ -65,7 +63,6 @@ public partial class ProfileView : UserControl
         return heightCm > 0 && weightKg > 0;
     }
 
-    /// <summary>Live BMI and daily targets while the user types.</summary>
     private void Recalculate()
     {
         if (!_ready) return;
@@ -119,7 +116,6 @@ public partial class ProfileView : UserControl
         if (!Units.TryParse(TargetBox.Text, out var target) || Units.DisplayToKg(target) < 30 || Units.DisplayToKg(target) > 300) { ShowError(Loc.T("Err_Weight")); return; }
 
         var old = Session.User!;
-        // Keep the stored metric value when the displayed number was not changed, so no rounding drift.
         double heightCm = Units.Num(Units.CmToDisplay(old.HeightCm), 1) == HeightBox.Text.Trim() ? old.HeightCm : cm;
         double weightKg = Units.Num(Units.KgToDisplay(old.WeightKg), 1) == WeightBox.Text.Trim() ? old.WeightKg : kg;
         double targetKg = Units.Num(Units.KgToDisplay(old.TargetWeightKg), 1) == TargetBox.Text.Trim() ? old.TargetWeightKg : Units.DisplayToKg(target);
@@ -165,7 +161,6 @@ public partial class ProfileView : UserControl
             PwdMessage.Foreground = ThemeManager.Brush("Danger");
             return;
         }
-        // New random salt + PBKDF2 hash
         var (hash, salt) = PasswordHasher.Hash(NewPwd.Password);
         UserSettings.Save(x => { x.PasswordHash = hash; x.PasswordSalt = salt; });
         CurrentPwd.Clear(); NewPwd.Clear(); ConfirmPwd.Clear();

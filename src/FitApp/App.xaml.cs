@@ -12,7 +12,6 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
 
-        // Every window (dialogs too) gets an icon and a title bar that match the theme.
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
             new RoutedEventHandler((s, _) => ThemeManager.StyleWindow((Window)s)));
 

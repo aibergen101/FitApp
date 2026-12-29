@@ -15,7 +15,6 @@ jobs:
           dotnet-version: 8.0.x
       - run: dotnet build FitApp.sln -c Release
 
-      # Opens the app at a small and at a full HD resolution, walks through every page and takes screenshots.
       - name: UI smoke test
         shell: pwsh
         timeout-minutes: 10

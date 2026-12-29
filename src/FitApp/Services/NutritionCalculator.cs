@@ -4,10 +4,6 @@ namespace FitApp.Services;
 
 public record DailyTargets(double Bmr, double Tdee, double Kcal, double Protein, double Carbs, double Fat, int WaterMl);
 
-/// <summary>
-/// Calorie and macro maths used by the calculator, the profile page and the daily targets.
-/// BMR uses the Mifflin–St Jeor equation; the goal then adjusts calories and protein.
-/// </summary>
 public static class NutritionCalculator
 {
     public static double ActivityFactor(ActivityLevel level) => level switch
@@ -19,7 +15,6 @@ public static class NutritionCalculator
         _ => 1.9,
     };
 
-    /// <summary>Calorie change relative to maintenance (TDEE).</summary>
     public static double GoalFactor(Goal goal) => goal switch
     {
         Goal.BuildMuscle => 1.10,
@@ -29,7 +24,6 @@ public static class NutritionCalculator
         _ => 1.0,
     };
 
-    /// <summary>Grams of protein per kg of body weight.</summary>
     public static double ProteinPerKg(Goal goal) => goal switch
     {
         Goal.BuildMuscle => 2.0,
@@ -55,13 +49,11 @@ public static class NutritionCalculator
 
     public static DailyTargets For(User u) => Calculate(u.Sex, u.Age, u.HeightCm, u.WeightKg, u.ActivityLevel, u.Goal);
 
-    /// <summary>Water goal: 35 ml per kg of body weight, rounded to 50 ml.</summary>
     public static int WaterGoalMl(double weightKg) => (int)(Math.Round(weightKg * 35 / 50) * 50);
 
     public static double Bmi(double weightKg, double heightCm)
         => heightCm <= 0 ? 0 : weightKg / Math.Pow(heightCm / 100, 2);
 
-    /// <summary>Returns the localization key of the BMI category.</summary>
     public static string BmiCategoryKey(double bmi) => bmi switch
     {
         <= 0 => "Bmi_Unknown",
@@ -71,6 +63,5 @@ public static class NutritionCalculator
         _ => "Bmi_Obese",
     };
 
-    /// <summary>14 g of fiber per 1000 kcal.</summary>
-    public static double FiberTarget(double kcal) => Math.Round(kcal / 1000 * 14); // g
+    public static double FiberTarget(double kcal) => Math.Round(kcal / 1000 * 14);
 }

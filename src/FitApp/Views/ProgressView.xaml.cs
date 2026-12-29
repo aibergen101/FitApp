@@ -14,7 +14,6 @@ using SkiaSharp;
 
 namespace FitApp.Views;
 
-/// <summary>Progress charts: weight line, muscle-focus donut, workout history and calorie bars. Colors follow the theme.</summary>
 public partial class ProgressView : UserControl
 {
     private record LegendRow(string Name, string Value, Brush Color);
@@ -57,7 +56,7 @@ public partial class ProgressView : UserControl
 
     private void StyleChart(CartesianChart chart)
     {
-        chart.Background = ThemeManager.Brush("Surface"); // without this the chart canvas is painted white
+        chart.Background = ThemeManager.Brush("Surface");
         chart.LegendTextPaint = new SolidColorPaint(Sk("Text"));
         chart.TooltipTextPaint = new SolidColorPaint(Sk("Text"));
         chart.TooltipBackgroundPaint = new SolidColorPaint(Sk("Surface2"));
@@ -73,7 +72,6 @@ public partial class ProgressView : UserControl
 
         using var db = new AppDbContext();
 
-        // ---- Weight: every weigh-in in the range + dashed target line ----
         var weights = db.WeightEntries.Where(w => w.UserId == user.Id && w.Date >= from).OrderBy(w => w.Date).ToList();
         WeightEmpty.Visibility = weights.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         var wLabels = weights.Select(w => DayLabel(w.Date)).ToList();
@@ -109,10 +107,8 @@ public partial class ProgressView : UserControl
         CurrentWeightText.Text = $"{Loc.T("Progress_Current")}: {Units.FormatWeight(user.WeightKg)}";
         TargetWeightText.Text = $"{Loc.T("Progress_Target")}: {Units.FormatWeight(user.TargetWeightKg)}";
 
-        // ---- Workouts in range ----
         var sessions = Repo.Sessions(db, from, DateTime.Today.AddDays(1));
 
-        // Muscle focus: sets per muscle group
         var perGroup = Enum.GetValues<MuscleGroup>()
             .Select(g => (group: g, sets: sessions.SelectMany(s => s.Exercises).Where(e => e.Exercise?.MuscleGroup == g).Sum(e => e.Sets.Count)))
             .ToList();
@@ -134,7 +130,6 @@ public partial class ProgressView : UserControl
             totalSets == 0 ? "0" : $"{p.sets} ({Math.Round(p.sets * 100.0 / totalSets)}%)",
             ThemeManager.Brush(Palette[(int)p.group % Palette.Length]))).ToList();
 
-        // Workout history
         int count = sessions.Count;
         int totalSec = sessions.Sum(s => s.DurationSeconds);
         CountText.Text = count.ToString();
@@ -142,7 +137,6 @@ public partial class ProgressView : UserControl
         AvgTimeText.Text = count == 0 ? "—" : Display.Duration(totalSec / count);
         VolumeText.Text = Units.FormatWeight(sessions.Sum(Repo.Volume));
 
-        // ---- Calories per day as bars + dashed target ----
         var targets = NutritionCalculator.For(user);
         var meals = db.MealEntries.Where(m => m.UserId == user.Id && m.Date >= from).Select(m => new { m.Date, m.Grams, m.Food!.Kcal }).ToList();
         var perDay = days.Select(d => Math.Round(meals.Where(m => m.Date == d).Sum(m => m.Kcal * m.Grams / 100))).ToArray();
@@ -192,7 +186,6 @@ public partial class ProgressView : UserControl
         Load();
     }
 
-    /// <summary>Keeps the ring equally thick at any window size.</summary>
     private void FitDonut()
     {
         double inner = 0.22 * Math.Min(MuscleChart.ActualWidth, MuscleChart.ActualHeight);

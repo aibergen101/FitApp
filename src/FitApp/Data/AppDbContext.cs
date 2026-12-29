@@ -19,7 +19,6 @@ public class AppDbContext : DbContext
     public DbSet<SetEntry> SetEntries => Set<SetEntry>();
     public DbSet<AppSetting> AppSettings => Set<AppSetting>();
 
-    /// <summary>The database lives in %LocalAppData%\FitApp\fitapp.db, so it works fully offline.</summary>
     public static string DataFolder
     {
         get

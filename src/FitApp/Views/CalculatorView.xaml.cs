@@ -5,7 +5,6 @@ using FitApp.Services;
 
 namespace FitApp.Views;
 
-/// <summary>Calories, protein, carbs and fats calculator (Mifflin–St Jeor + goal adjustment).</summary>
 public partial class CalculatorView : UserControl
 {
     private bool _ready;

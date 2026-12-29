@@ -4,7 +4,6 @@ using FitApp.Models;
 
 namespace FitApp.Data;
 
-/// <summary>Creates the database on first run and fills it with the basic foods and exercises.</summary>
 public static class DbSeeder
 {
     private record SeedText(string Name, List<string> Steps, List<string> Tips, List<string> Mistakes);
@@ -14,10 +13,8 @@ public static class DbSeeder
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
-    /// <summary>Default sets/reps for each built-in exercise (used by the ready-made plans).</summary>
     public static Dictionary<string, (int sets, int reps)> Defaults { get; } = new();
 
-    /// <summary>Exercises of earlier versions without real footage, and what took their place.</summary>
     private static readonly Dictionary<string, string> Replaced = new()
     {
         ["barbell_row"] = "seated_row",
@@ -75,10 +72,6 @@ public static class DbSeeder
         ReplaceOldExercises(db);
     }
 
-    /// <summary>
-    /// Databases from earlier versions still have the exercises in <see cref="Replaced"/>. Saved workouts get the new exercise.
-    /// An old one that was already trained stays in the database, so the history keeps its name (Repo.Exercises hides it).
-    /// </summary>
     private static void ReplaceOldExercises(AppDbContext db)
     {
         var byKey = db.Exercises.Where(e => !e.IsCustom).ToDictionary(e => e.Key!);
@@ -97,10 +90,6 @@ public static class DbSeeder
         db.SaveChanges();
     }
 
-    /// <summary>
-    /// Creates the database, or replaces one whose tables don't match this version of the app
-    /// (for example a fitapp.db left by an older build). The old file is kept as a renamed backup.
-    /// </summary>
     private static void EnsureCompatibleDatabase()
     {
         using (var db = new AppDbContext())
@@ -119,7 +108,6 @@ public static class DbSeeder
         fresh.Database.EnsureCreated();
     }
 
-    /// <summary>Runs a tiny query against every table; an old or foreign schema throws "no such table/column".</summary>
     private static bool SchemaMatches(AppDbContext db)
     {
         try
